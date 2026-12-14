@@ -1,35 +1,40 @@
 //Maya ASCII 2027 scene
 //Name: Bear Rig.ma
-//Last modified: Fri, Dec 04, 2026 07:13:30 PM
+//Last modified: Fri, Dec 11, 2026 06:31:13 AM
 //Codeset: 1252
 requires "fbxmaya" "2020.3.9";
 file -rdi 1 -ns "Bear_Enemie" -rfn "Bear_EnemieRN" -op "fbx" -typ "FBX" "C:/Users/Seanshine/Documents/GitHub/MONOLITH/Sean Content/Characters/Bear_Enemie.fbx";
 file -r -ns "Bear_Enemie" -dr 1 -rfn "Bear_EnemieRN" -op "fbx" -typ "FBX" "C:/Users/Seanshine/Documents/GitHub/MONOLITH/Sean Content/Characters/Bear_Enemie.fbx";
 requires maya "2027";
+requires "stereoCamera" "10.0";
 requires "mtoa" "5.6.2";
 requires -nodeType "UsdDefaultSettings" -dataType "pxrUsdStageData" "mayaUsdPlugin" "0.37.0";
+requires "stereoCamera" "10.0";
 currentUnit -l centimeter -a degree -t film;
 fileInfo "application" "maya";
 fileInfo "product" "Maya 2027";
 fileInfo "version" "2027";
 fileInfo "cutIdentifier" "202607171511-52c21617ee";
 fileInfo "osv" "Windows 11 Home v2009 (Build: 26300)";
-fileInfo "UUID" "AE0D02E8-422E-66C3-A637-A5BF945B4920";
+fileInfo "UUID" "527ED8D4-4146-6519-BEB4-24B7CE7578E2";
 createNode transform -s -n "persp";
 	rename -uid "AF4416F8-41AC-3DA3-EA8C-E184927479C6";
 	setAttr ".v" no;
-	setAttr ".t" -type "double3" 2.2358574355964622 8.5686567329935457 25.502163583113902 ;
-	setAttr ".r" -type "double3" -5.4000000000032617 2523.5999999989863 7.4691637231112151e-17 ;
-	setAttr ".rpt" -type "double3" 1.0054187890210326e-18 1.4495525770703536e-17 -7.2005069684971317e-17 ;
+	setAttr ".t" -type "double3" 1.3160307512316509 4.9613099894146018 10.650253916682251 ;
+	setAttr ".r" -type "double3" -28.200000000000035 -360.80000000001223 -2.4850505776603666e-17 ;
+	setAttr ".rp" -type "double3" 0 0 -1.7763568394002505e-15 ;
+	setAttr ".rpt" -type "double3" -7.0149561666464202e-16 -4.9892808353576634e-16 1.5569683284996978e-16 ;
 createNode camera -s -n "perspShape" -p "persp";
 	rename -uid "93BE10D8-46CB-2CD4-2C78-25B4A3E281F7";
 	setAttr -k off ".v" no;
+	setAttr ".pze" yes;
+	setAttr ".pn" -type "double2" 0.0065845296167198033 -0.0016461324041783707 ;
 	setAttr ".fl" 34.999999999999979;
-	setAttr ".coi" 23.666890401479542;
+	setAttr ".coi" 9.0519162781654074;
 	setAttr ".imn" -type "string" "persp";
 	setAttr ".den" -type "string" "persp_depth";
 	setAttr ".man" -type "string" "persp_mask";
-	setAttr ".tp" -type "double3" -4.4341329488989469 9.0361947008513965 4.9259076926567342 ;
+	setAttr ".tp" -type "double3" 8.7180771034894242 7.662549840019139 2.6782838102552398 ;
 	setAttr ".hc" -type "string" "viewSet -p %camera";
 createNode transform -s -n "top";
 	rename -uid "24FBAA69-42F1-D9C7-F621-8D9DE23CB3AF";
@@ -69,18 +74,19 @@ createNode camera -s -n "frontShape" -p "front";
 createNode transform -s -n "side";
 	rename -uid "D0373017-4314-8CCF-4501-13B402C8896B";
 	setAttr ".v" no;
-	setAttr ".t" -type "double3" 1000.152718269384 9.0361947008513965 4.9259076926567342 ;
+	setAttr ".t" -type "double3" 1006.8294097674227 0.32608277877667263 3.0167325814788608 ;
 	setAttr ".r" -type "double3" 0 90 0 ;
+	setAttr ".rpt" -type "double3" -5.2441875349237615e-15 8.1016046355814525e-15 2.1246615301610003e-14 ;
 createNode camera -s -n "sideShape" -p "side";
 	rename -uid "A9472E60-4BBD-11B4-276D-CEB7CE5DF17B";
 	setAttr -k off ".v" no;
 	setAttr ".rnd" no;
 	setAttr ".coi" 1004.586851218283;
-	setAttr ".ow" 2.4084684242941181;
+	setAttr ".ow" 5.1961524227066338;
 	setAttr ".imn" -type "string" "side";
 	setAttr ".den" -type "string" "side_depth";
 	setAttr ".man" -type "string" "side_mask";
-	setAttr ".tp" -type "double3" -4.4341329488989469 9.0361947008513965 4.9259076926567342 ;
+	setAttr ".tp" -type "double3" 2.2425585491397442 0.59904207509842333 2.8728085888728723 ;
 	setAttr ".hc" -type "string" "viewSet -s %camera";
 	setAttr ".o" yes;
 	setAttr ".ai_translator" -type "string" "orthographic";
@@ -96,7 +102,15 @@ createNode transform -n "WorldTransform_Ctrl" -p "WorldTransform_Ctrl_GRP";
 	rename -uid "EA3354A2-494C-C8DA-8B9C-25AF023CDD96";
 	addAttr -ci true -sn "Follow" -ln "Follow" -min 0 -max 3 -en "WorldTransform:Cog:Geo:Clav" 
 		-at "enum";
+	addAttr -ci true -sn "L_Arm_IKFK" -ln "L_Arm_IKFK" -min 0 -max 1 -at "double";
+	addAttr -ci true -sn "RArmIKFK" -ln "RArmIKFK" -min 0 -max 1 -at "double";
+	addAttr -ci true -sn "LLegIKFK" -ln "LLegIKFK" -min 0 -max 1 -at "double";
+	addAttr -ci true -sn "RLegIKFK" -ln "RLegIKFK" -min 0 -max 1 -at "double";
 	setAttr -k on ".Follow";
+	setAttr -k on ".L_Arm_IKFK";
+	setAttr -k on ".RArmIKFK";
+	setAttr -k on ".LLegIKFK";
+	setAttr -k on ".RLegIKFK";
 createNode nurbsCurve -n "WorldTransform_CtrlShape" -p "WorldTransform_Ctrl";
 	rename -uid "55E95B0A-458A-EAD2-523B-1BB65A376249";
 	setAttr -k off ".v";
@@ -151,10 +165,13 @@ createNode nurbsCurve -n "Cog_CtrlShape" -p "Cog_Ctrl";
 		;
 createNode transform -n "Spine_Ctrl_GRP_1" -p "Cog_Ctrl";
 	rename -uid "010B23E1-4D00-9E9B-3207-CFBB59841566";
-	setAttr ".t" -type "double3" 0 0 1.1102230246251565e-16 ;
-	setAttr ".s" -type "double3" 1.3599074695420896 1.3599074695420896 1.3599074695420896 ;
 createNode transform -n "Spine_Ctrl_1" -p "Spine_Ctrl_GRP_1";
 	rename -uid "81ED04A2-46CA-CD86-29F2-589E9A04557F";
+	addAttr -ci true -sn "FollowTranslate" -ln "FollowTranslate" -dv 1 -min 0 -max 
+		1 -at "double";
+	addAttr -ci true -sn "FollowRotate" -ln "FollowRotate" -dv 1 -min 0 -max 1 -at "double";
+	setAttr -k on ".FollowTranslate";
+	setAttr -k on ".FollowRotate";
 createNode nurbsCurve -n "Spine_Ctrl_Shape1" -p "Spine_Ctrl_1";
 	rename -uid "8E3F6D61-4FEE-AEB8-BCDF-4CB8B8735863";
 	setAttr -k off ".v";
@@ -164,17 +181,17 @@ createNode nurbsCurve -n "Spine_Ctrl_Shape1" -p "Spine_Ctrl_1";
 		3 8 2 no 3
 		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
 		11
-		3.1324578666303622 0.33822279136180322 -3.0773492803963776
-		0.02586465401984573 0.47973214952020349 -4.3778937425154876
-		-3.0958797221294061 0.34022092079606792 -3.1139274248973314
+		3.4011746757834236 0.37559729635402322 -3.4100363341154671
+		-0.040959791859921289 0.53239099474809237 -4.8510518174400712
+		-3.4998818910573064 0.3778112425406614 -3.4505652618933569
 		-4.4040997445311048 0.0014128908726604205 -0.025864654019846913
-		-3.1324578666303609 -0.33822279136179723 3.0773492803963789
-		-0.025864654019845987 -0.47973214952019805 4.377893742515492
-		3.0958797221294074 -0.3402209207960622 3.1139274248973314
-		4.4040997445311039 -0.0014128908726548329 0.025864654019844842
-		3.1324578666303622 0.33822279136180322 -3.0773492803963776
-		0.02586465401984573 0.47973214952020349 -4.3778937425154876
-		-3.0958797221294061 0.34022092079606792 -3.1139274248973314
+		-3.5404108188351944 -0.37391076486439112 3.409427497860563
+		-0.09827635119185163 -0.5307044632584611 4.8504429811851644
+		3.3606457480055352 -0.37612471105102968 3.4499564256384496
+		4.8101658242391494 -0.00072223061693888033 0.028353861538510904
+		3.4011746757834236 0.37559729635402322 -3.4100363341154671
+		-0.040959791859921289 0.53239099474809237 -4.8510518174400712
+		-3.4998818910573064 0.3778112425406614 -3.4505652618933569
 		;
 createNode transform -n "Spine_Ctrl_GRP_2" -p "Spine_Ctrl_1";
 	rename -uid "5CC8223F-43E7-8818-CB51-018EC860708D";
@@ -192,17 +209,17 @@ createNode nurbsCurve -n "Spine_Ctrl_Shape2" -p "Spine_Ctrl_2";
 		3 8 2 no 3
 		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
 		11
-		2.7456940671412302 -1.6306400674181979e-16 -2.7456940671412347
-		1.0963452368173417e-15 1.0408340855860838e-16 -3.8829977878784656
-		-2.7456940671412302 2.2551405187698482e-16 -2.7456940671412298
-		-3.8829977878784745 -4.6837533851373772e-16 -1.0269562977782694e-15
-		-2.7456940671412302 2.2551405187698482e-16 2.7456940671412293
-		3.6082248300317573e-16 -1.8561541192951828e-15 3.882997787878474
-		2.7456940671412307 -1.353084311261909e-16 2.7456940671412293
-		3.882997787878474 -1.1622647289044602e-15 -2.7755575615628904e-16
-		2.7456940671412302 -1.6306400674181979e-16 -2.7456940671412347
-		1.0963452368173417e-15 1.0408340855860838e-16 -3.8829977878784656
-		-2.7456940671412302 2.2551405187698482e-16 -2.7456940671412298
+		4.1321505040816593 0.71151642453390362 -3.6830349444013604
+		0.17697236656597415 0.71151642453390362 -5.321323370561907
+		-3.7782057709497159 0.71151642453390362 -3.6830349444013537
+		-5.4164941971102802 0.71151642453390229 0.27214319311433349
+		-3.7782057709497159 0.71151642453390362 4.2273213306300246
+		0.17697236656597315 0.71151642453390074 5.8656097567905832
+		4.1321505040816611 0.71151642453390362 4.2273213306300246
+		5.7704389302422197 0.71151642453390074 0.2721431931143346
+		4.1321505040816593 0.71151642453390362 -3.6830349444013604
+		0.17697236656597415 0.71151642453390362 -5.321323370561907
+		-3.7782057709497159 0.71151642453390362 -3.6830349444013537
 		;
 createNode transform -n "Spine_Ctrl_GRP_3" -p "Spine_Ctrl_2";
 	rename -uid "9B4C1FEE-49D4-1F0F-352E-E5BED0C104D7";
@@ -220,17 +237,17 @@ createNode nurbsCurve -n "Spine_Ctrl_Shape3" -p "Spine_Ctrl_3";
 		3 8 2 no 3
 		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
 		11
-		1.9770008312395899 0.30545610613162399 -2.0348642681926545
-		-0.023831975501866904 -0.0050783917113663953 -2.8534040296361209
-		-2.0107043342124755 -0.31263803656487948 -2.0004584094487869
-		-2.8197333638637798 -0.43705855971239321 0.024328616030333445
-		-1.9770008312395895 -0.30545610613163576 2.034864268192655
-		0.023831975501868569 0.0050783917113512685 2.8534040296361241
-		2.0107043342124769 0.31263803656486427 2.0004584094487887
-		2.8197333638637807 0.43705855971238144 -0.024328616030332612
-		1.9770008312395899 0.30545610613162399 -2.0348642681926545
-		-0.023831975501866904 -0.0050783917113663953 -2.8534040296361209
-		-2.0107043342124755 -0.31263803656487948 -2.0004584094487869
+		3.2983123818035165 0.50960507503668462 -3.3948483506004199
+		-0.039759871942675003 -0.0084724912587576581 -4.7604521417099619
+		-3.3545413319430666 -0.52158698708190021 -3.3374476312338412
+		-4.7042779752323192 -0.72916289982980009 0.040588437909091321
+		-3.2983123818035156 -0.50960507503668917 3.3948483506004203
+		0.039759871942675329 0.008472491258746679 4.7604521417099672
+		3.3545413319430688 0.521586987081888 3.3374476312338444
+		4.7042779752323201 0.72916289982979388 -0.040588437909092306
+		3.2983123818035165 0.50960507503668462 -3.3948483506004199
+		-0.039759871942675003 -0.0084724912587576581 -4.7604521417099619
+		-3.3545413319430666 -0.52158698708190021 -3.3374476312338412
 		;
 createNode transform -n "Head_Ctrl_GRP" -p "Spine_Ctrl_3";
 	rename -uid "B2F1F0AA-4886-DFEC-1260-3C86A1704BD6";
@@ -239,6 +256,7 @@ createNode transform -n "Head_Ctrl_GRP" -p "Spine_Ctrl_3";
 	setAttr ".s" -type "double3" 1 0.99999999999999989 0.99999999999999967 ;
 createNode transform -n "Head_Ctrl" -p "Head_Ctrl_GRP";
 	rename -uid "DD1243B4-4275-A604-DFE7-20A294308C9C";
+	setAttr ".t" -type "double3" -0.3963886319108717 2.21138721149073 -0.0095208033198546649 ;
 	setAttr ".rp" -type "double3" 0 0 -6.9388939039072284e-18 ;
 	setAttr ".sp" -type "double3" 0 0 -6.9388939039072284e-18 ;
 createNode nurbsCurve -n "Head_CtrlShape" -p "Head_Ctrl";
@@ -250,17 +268,17 @@ createNode nurbsCurve -n "Head_CtrlShape" -p "Head_Ctrl";
 		3 8 2 no 3
 		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
 		11
-		1.7464281834393418 0.19759608172432205 -1.7585816479122938
-		-0.00024643499774634753 -0.0041488070420692127 -2.4862919680656739
-		-1.7467766951553987 -0.20346338091089203 -1.7575661733454759
-		-2.4700688577282737 -0.28359186568839928 0.00071804895231963861
-		-1.7464281834393398 -0.19759608172433188 1.7585816479122938
-		0.00024643499774790184 0.0041488070420592936 2.4862919680656748
-		1.7467766951554022 0.20346338091087526 1.7575661733454762
-		2.4700688577282759 0.28359186568838224 -0.0007180489523190835
-		1.7464281834393418 0.19759608172432205 -1.7585816479122938
-		-0.00024643499774634753 -0.0041488070420692127 -2.4862919680656739
-		-1.7467766951553987 -0.20346338091089203 -1.7575661733454759
+		2.443980315155009 -1.5823597683091037 -2.1202723974205586
+		0.36443794769495319 -2.0370184976868146 -3.0012723992526098
+		-1.7152250100572251 -2.4887322566799779 -2.1190430166210126
+		-2.5767702026152546 -2.6728932515809238 0.0096177432526791864
+		-1.7155161407759629 -2.4816224692368016 2.13776927692588
+		0.36402622668409151 -2.026963739859089 3.0187692787579321
+		2.4436891844362747 -1.5752499808659353 2.1365398961263344
+		3.3052343769942962 -1.3910889859649889 0.0078791362526423464
+		2.443980315155009 -1.5823597683091037 -2.1202723974205586
+		0.36443794769495319 -2.0370184976868146 -3.0012723992526098
+		-1.7152250100572251 -2.4887322566799779 -2.1190430166210126
 		;
 createNode transform -n "L_Ear_Ctrl_GRP" -p "Head_Ctrl";
 	rename -uid "AD468130-4EE6-929C-A4F6-E9A54D63DAF3";
@@ -269,6 +287,7 @@ createNode transform -n "L_Ear_Ctrl_GRP" -p "Head_Ctrl";
 	setAttr ".s" -type "double3" 1.0000000000000002 1.0000000000000002 1.0000000000000002 ;
 createNode transform -n "L_Ear_Ctrl" -p "L_Ear_Ctrl_GRP";
 	rename -uid "E89676EC-45FC-CB72-BA4B-879A29C7C987";
+	setAttr ".t" -type "double3" 0.47294288541573598 0.61115906346875759 0.34860111553248696 ;
 createNode nurbsCurve -n "L_Ear_CtrlShape" -p "L_Ear_Ctrl";
 	rename -uid "51D940D7-4DCF-8E26-415D-9E81AFF9365B";
 	setAttr -k off ".v";
@@ -278,23 +297,23 @@ createNode nurbsCurve -n "L_Ear_CtrlShape" -p "L_Ear_Ctrl";
 		3 8 2 no 3
 		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
 		11
-		0.52687775224798272 -0.72635543166374161 -0.11927294080607742
-		0.2601919170539963 -0.072004130561085872 -0.44215421361324497
-		-0.15891081433035992 0.62452621367734695 -0.50602754474618161
-		-0.48492574588773407 0.95521757200109769 -0.27347680310116385
-		-0.52687775224796196 0.72635543166368566 0.11927294080608079
-		-0.26019191705397204 0.072004130561029944 0.44215421361324619
-		0.15891081433038262 -0.62452621367741012 0.5060275447461855
-		0.48492574588775816 -0.95521757200116086 0.27347680310116668
-		0.52687775224798272 -0.72635543166374161 -0.11927294080607742
-		0.2601919170539963 -0.072004130561085872 -0.44215421361324497
-		-0.15891081433035992 0.62452621367734695 -0.50602754474618161
+		0.67329550093107371 -0.92820742976800275 -0.15241853368246527
+		0.3324984711987452 -0.092013862700376189 -0.56502754476411932
+		-0.20307165349348083 0.79808017721076796 -0.6466510832373209
+		-0.61968515770274368 1.2206696731729616 -0.34947518727335347
+		-0.67329550093105039 0.9282074297679459 0.15241853368246849
+		-0.33249847119872111 0.092013862700320553 0.56502754476412098
+		0.20307165349350426 -0.7980801772108338 0.64665108323732567
+		0.61968515770277088 -1.2206696731730249 0.34947518727335686
+		0.67329550093107371 -0.92820742976800275 -0.15241853368246527
+		0.3324984711987452 -0.092013862700376189 -0.56502754476411932
+		-0.20307165349348083 0.79808017721076796 -0.6466510832373209
 		;
 createNode transform -n "R_Ear_Ctrl_GRP" -p "Head_Ctrl";
 	rename -uid "02A85AB0-4DE0-E8FD-0C09-C480A2BDD736";
-	setAttr ".t" -type "double3" 0.68545669070285076 1.6714696833912868 -1.2232662041267568 ;
+	setAttr ".t" -type "double3" 0.96496024776408529 2.2449311092298512 -1.7005205194825792 ;
 	setAttr ".r" -type "double3" 1.8409000982855355 6.5255740240912692 10.427872928740141 ;
-	setAttr ".s" -type "double3" 1.0000000000000002 1 1 ;
+	setAttr ".s" -type "double3" 1.3999999966863343 1.3999999966863343 1.3999999966863343 ;
 createNode transform -n "R_Ear_Ctrl" -p "R_Ear_Ctrl_GRP";
 	rename -uid "A178532F-458F-0150-30E6-C5846F0AC5D8";
 createNode nurbsCurve -n "R_Ear_CtrlShape" -p "R_Ear_Ctrl";
@@ -320,13 +339,14 @@ createNode nurbsCurve -n "R_Ear_CtrlShape" -p "R_Ear_Ctrl";
 		;
 createNode transform -n "L_Arm_Clav_Ctrl_GRP" -p "Spine_Ctrl_3";
 	rename -uid "A0584867-442A-3332-1125-7492BA76F05D";
-	setAttr ".t" -type "double3" -0.0078822461944074718 -0.6254236367858006 2.8386834670696759 ;
+	setAttr ".t" -type "double3" -0.19713711483890944 0.46383398505846712 3.5324807183225602 ;
 	setAttr ".r" -type "double3" 97.751213822843468 25.512611139653476 100.58853092268805 ;
 	setAttr ".s" -type "double3" 1 0.99999999999999978 1 ;
 createNode transform -n "L_Arm_Clav_Ctrl" -p "L_Arm_Clav_Ctrl_GRP";
 	rename -uid "E2A2C58C-48E2-5E86-84CC-6DB40816CAE4";
 	addAttr -ci true -sn "Follow" -ln "Follow" -min 0 -max 3 -en "WorldTransform:Cog:Geo:Clav" 
 		-at "enum";
+	setAttr ".t" -type "double3" -0.0066584654508948281 0.14088124944244401 -0.00029524973700262579 ;
 	setAttr ".r" -type "double3" -0.11994444931706399 0.30988325017434504 2.7053060173832399 ;
 	setAttr -k on ".Follow";
 createNode nurbsCurve -n "L_Arm_Clav_CtrlShape" -p "L_Arm_Clav_Ctrl";
@@ -352,8 +372,7 @@ createNode nurbsCurve -n "L_Arm_Clav_CtrlShape" -p "L_Arm_Clav_Ctrl";
 		;
 createNode transform -n "L_Arm_Ctrl_GRP_1_FK" -p "L_Arm_Clav_Ctrl";
 	rename -uid "CF346A5E-4AFC-8FEE-E39F-108C4FA7879C";
-	setAttr ".v" no;
-	setAttr ".t" -type "double3" -8.8817841970012523e-16 0.62216196818413572 8.8817841970012523e-16 ;
+	setAttr ".t" -type "double3" 0.046002979304853676 1.0312751295489349 -0.073670160844605398 ;
 	setAttr ".r" -type "double3" -0.33786498012223087 -0.057607134681051025 12.836242371323184 ;
 	setAttr ".s" -type "double3" 0.99999999999999967 1 0.99999999999999989 ;
 createNode transform -n "L_Arm_Ctrl_1" -p "L_Arm_Ctrl_GRP_1_FK";
@@ -367,21 +386,21 @@ createNode nurbsCurve -n "L_Arm_Ctrl_Shape1" -p "L_Arm_Ctrl_1";
 		3 8 2 no 3
 		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
 		11
-		0.439930462517925 -8.8817841970012484e-16 -0.43993046251794077
-		-1.643130076445231e-14 -8.8817841970012484e-16 -0.62215562659394097
-		-0.43993046251795498 -8.8817841970012484e-16 -0.43993046251794743
-		-0.62215562659395562 -1.7763568394002497e-15 -7.1054273576009987e-15
-		-0.4399304625179552 -8.8817841970012484e-16 0.43993046251793611
-		-1.3988810110276966e-14 -4.4408920985006242e-16 0.62215562659393675
-		0.43993046251792822 -8.8817841970012484e-16 0.43993046251793211
-		0.62215562659392187 -1.3322676295501873e-15 -4.4408920985006246e-15
-		0.439930462517925 -8.8817841970012484e-16 -0.43993046251794077
-		-1.643130076445231e-14 -8.8817841970012484e-16 -0.62215562659394097
-		-0.43993046251795498 -8.8817841970012484e-16 -0.43993046251794743
+		0.74420141648149074 -1.5024729914041401e-15 -0.74420141648150406
+		-1.5509858906896284e-14 -1.5024729914041401e-15 -1.0524597363254131
+		-0.74420141648151628 -1.5024729914041401e-15 -0.74420141648151594
+		-1.0524597363254258 -3.0049459828082801e-15 -1.0791194787825095e-14
+		-0.74420141648151661 -1.5024729914041401e-15 0.74420141648149762
+		-1.1378058180534889e-14 -7.5123649570207003e-16 1.0524597363254065
+		0.74420141648149662 -1.5024729914041401e-15 0.74420141648149085
+		1.0524597363253938 -2.2537094871062119e-15 -6.2837758136126718e-15
+		0.74420141648149074 -1.5024729914041401e-15 -0.74420141648150406
+		-1.5509858906896284e-14 -1.5024729914041401e-15 -1.0524597363254131
+		-0.74420141648151628 -1.5024729914041401e-15 -0.74420141648151594
 		;
 createNode transform -n "L_Arm_Ctrl_GRP_2" -p "L_Arm_Ctrl_1";
 	rename -uid "CE77C3CD-47E4-FEE5-DC89-EAA78540CACF";
-	setAttr ".t" -type "double3" 8.8817841970012523e-16 1.542202515389075 4.4408920985006262e-16 ;
+	setAttr ".t" -type "double3" -0.0055841542886917745 2.6546686219436859 -0.086208876781401086 ;
 	setAttr ".r" -type "double3" -4.3196043230751089 1.2302298979687343 25.54339928333092 ;
 	setAttr ".s" -type "double3" 1.0000000000000004 1.0000000000000002 1.0000000000000002 ;
 createNode transform -n "L_Arm_Ctrl_2" -p "L_Arm_Ctrl_GRP_2";
@@ -395,21 +414,21 @@ createNode nurbsCurve -n "L_Arm_Ctrl_Shape2" -p "L_Arm_Ctrl_2";
 		3 8 2 no 3
 		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
 		11
-		0.60689857676731229 7.105427357600994e-15 -0.60689857676735026
-		-2.9143354396410328e-14 7.105427357600994e-15 -0.8582841982493169
-		-0.60689857676737557 6.2172489379008695e-15 -0.60689857676735404
-		-0.85828419824933377 6.2172489379008735e-15 -9.3258734068513102e-15
-		-0.60689857676736714 5.3290705182007451e-15 0.60689857676733605
-		-2.5812685322534861e-14 6.2172489379008695e-15 0.8582841982492998
-		0.60689857676732051 6.2172489379008695e-15 0.60689857676733605
-		0.8582841982492776 6.2172489379008695e-15 -7.5495165674510566e-15
-		0.60689857676731229 7.105427357600994e-15 -0.60689857676735026
-		-2.9143354396410328e-14 7.105427357600994e-15 -0.8582841982493169
-		-0.60689857676737557 6.2172489379008695e-15 -0.60689857676735404
+		1.0731864716834041 8.1290255208340511e-15 -1.0731864716834456
+		-3.2427398503449725e-14 8.1290255208340511e-15 -1.5177148632100617
+		-1.0731864716834774 6.5584483256452166e-15 -1.0731864716834527
+		-1.5177148632100792 6.5584483256452214e-15 -9.6670727945956542e-15
+		-1.0731864716834618 4.9878711304563822e-15 1.0731864716834332
+		-2.6537734021491601e-14 6.5584483256452166e-15 1.5177148632100466
+		1.073186471683419 6.5584483256452166e-15 1.0731864716834332
+		1.5177148632100197 6.5584483256452166e-15 -6.5259184042179766e-15
+		1.0731864716834041 8.1290255208340511e-15 -1.0731864716834456
+		-3.2427398503449725e-14 8.1290255208340511e-15 -1.5177148632100617
+		-1.0731864716834774 6.5584483256452166e-15 -1.0731864716834527
 		;
 createNode transform -n "L_Arm_Ctrl_GRP_3" -p "L_Arm_Ctrl_2";
 	rename -uid "1D46775A-47DA-0AE5-62DF-FC9385CF466A";
-	setAttr ".t" -type "double3" -1.7763568394002505e-15 1.8392527225555351 0 ;
+	setAttr ".t" -type "double3" -0.15050212827487955 2.137837263633084 0.0054225833447835306 ;
 	setAttr ".r" -type "double3" 1.2007403774612633 -0.3929891241593696 2.2064276443512165 ;
 	setAttr ".s" -type "double3" 0.99999999999999967 0.99999999999999956 0.99999999999999956 ;
 createNode transform -n "L_Arm_Ctrl_3" -p "L_Arm_Ctrl_GRP_3";
@@ -423,25 +442,332 @@ createNode nurbsCurve -n "L_Arm_Ctrl_Shape3" -p "L_Arm_Ctrl_3";
 		3 8 2 no 3
 		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
 		11
-		0.74053114247530905 1.3322676295501864e-14 -0.74053114247534857
-		-4.6185277824406462e-14 1.2434497875801739e-14 -1.0472691850482849
-		-0.7405311424753902 1.2434497875801742e-14 -0.74053114247535601
-		-1.047269185048322 1.3322676295501866e-14 -2.6645352591003733e-15
-		-0.74053114247538931 1.4210854715201991e-14 0.74053114247534357
-		-4.1744385725905842e-14 1.3322676295501864e-14 1.0472691850482796
-		0.74053114247530882 1.1546319456101615e-14 0.74053114247534702
-		1.0472691850482414 1.1546319456101615e-14 -6.2172489379008695e-15
-		0.74053114247530905 1.3322676295501864e-14 -0.74053114247534857
-		-4.6185277824406462e-14 1.2434497875801739e-14 -1.0472691850482849
-		-0.7405311424753902 1.2434497875801742e-14 -0.74053114247535601
+		1.2276385517024253 -0.80351289314745067 -1.3844015725959504
+		-0.18847579545956875 -0.803512893147452 -1.9709753410615745
+		-1.6045901426215425 -0.803512893147452 -1.3844015725959669
+		-2.1911639110871555 -0.80351289314745067 0.031712774566026565
+		-1.6045901426215412 -0.80351289314744889 1.4478271217280034
+		-0.18847579545956031 -0.80351289314745067 2.0344008901936261
+		1.2276385517024253 -0.80351289314745467 1.447827121728011
+		1.8142123201680407 -0.80351289314745467 0.031712774566019751
+		1.2276385517024253 -0.80351289314745067 -1.3844015725959504
+		-0.18847579545956875 -0.803512893147452 -1.9709753410615745
+		-1.6045901426215425 -0.803512893147452 -1.3844015725959669
 		;
-createNode transform -n "L_Hand_Ctrl_GRP" -p "L_Arm_Ctrl_3";
+createNode transform -n "L_Arm_IK_Ctrl_GRP" -p "L_Arm_Clav_Ctrl";
+	rename -uid "C9E6C4D9-4B2A-CF4B-A702-77A9A864FBAA";
+createNode transform -n "L_Arm_IK_Main_GRP" -p "L_Arm_IK_Ctrl_GRP";
+	rename -uid "3424C8A9-4737-A253-5C21-5CBF1F4C986B";
+	setAttr ".t" -type "double3" -7.1090303296540664 -5.0296025492445811 3.5163096824023823 ;
+	setAttr ".r" -type "double3" 179.66531570032419 6.9942989279086998 109.76579912019881 ;
+	setAttr ".s" -type "double3" 0.99999999999999922 0.99999999999999956 0.99999999999999956 ;
+createNode transform -n "L_Arm_IK_Base_CTRL_GRP" -p "L_Arm_IK_Main_GRP";
+	rename -uid "F42512F9-484A-29D7-CA36-04961D6E9295";
+createNode transform -n "L_Arm_IK_Base_CTRL" -p "L_Arm_IK_Base_CTRL_GRP";
+	rename -uid "EB7BFDDD-4012-535B-FEA7-0D855E22C672";
+	addAttr -ci true -sn "Follow" -ln "Follow" -min 0 -max 3 -en "Transform:Cog:World:Clav" 
+		-at "enum";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".rx";
+	setAttr -l on -k off ".ry";
+	setAttr -l on -k off ".rz";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+	setAttr -k on ".Follow" 3;
+createNode nurbsCurve -n "L_Arm_IK_Base_CTRLShape" -p "L_Arm_IK_Base_CTRL";
+	rename -uid "45F9A54C-4990-FFEE-E47B-77A2CE133EFC";
+	setAttr -k off ".v";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 13;
+	setAttr ".tw" yes;
+	setAttr -s 11 ".cp[0:10]" -type "double3" -0.74294136287438994 -0.78255549864028773 
+		0 4.2447092597072835e-16 3.1138935626307698e-16 0 0.74294136287439017 0.78255549864028762 
+		0 1.050677751424915 1.1067005994867356 0 0.74294136287439017 0.78255549864028762 
+		0 4.5852175750568244e-16 6.1868509408144099e-16 0 -0.74294136287438994 -0.78255549864028773 
+		0 -1.0506777514249146 -1.1067005994867354 0 0 0 0 0 0 0 0 0 0;
+createNode parentConstraint -n "L_Arm_IK_Base_CTRL_GRP_parentConstraint1" -p "L_Arm_IK_Base_CTRL_GRP";
+	rename -uid "A3DFD9EE-4D0F-9160-0AD0-EC8B970E5324";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "WorldTransform_CtrlW0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "Cog_CtrlW1" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w2" -ln "Bear_ModelW2" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w3" -ln "L_Arm_Clav_CtrlW3" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 4 ".tg";
+	setAttr ".tg[0].tot" -type "double3" 0.42127482291504909 1.1481915774957174 0.012743923635648913 ;
+	setAttr ".tg[1].tot" -type "double3" -0.038621491823309206 2.990493649315126 3.2910997837301594 ;
+	setAttr ".tg[1].tor" -type "double3" 90.000000000000142 -84.019701864368415 -93.086101517260829 ;
+	setAttr ".tg[2].tot" -type "double3" 2.8908312503913742 1.4409480966880341 0.36387565243959363 ;
+	setAttr ".tg[3].tot" -type "double3" 0.029364965355352268 0.62146687956380831 0.0014598183638243611 ;
+	setAttr ".tg[3].tor" -type "double3" 179.66531570032419 6.99429892790869 109.76579912019882 ;
+	setAttr ".lr" -type "double3" 3.5781240166464568e-15 -2.7829853462805772e-15 -6.3611093629270335e-15 ;
+	setAttr ".rst" -type "double3" 3.3104825019836395 8.6104183197021449 3.1854112148285072 ;
+	setAttr ".rsrr" -type "double3" 4.4726550208080702e-15 -5.5286985673877533e-16 -3.4787316828507215e-16 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+	setAttr -k on ".w2";
+	setAttr -k on ".w3";
+createNode scaleConstraint -n "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1" -p "L_Arm_IK_Base_CTRL_GRP";
+	rename -uid "973E4F6D-4886-E6A1-E96E-0FA82AEEB91E";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "WorldTransform_CtrlW0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "Cog_CtrlW1" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w2" -ln "Bear_ModelW2" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w3" -ln "L_Arm_Clav_CtrlW3" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 4 ".tg";
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+	setAttr -k on ".w2";
+	setAttr -k on ".w3";
+createNode transform -n "L_Arm_IK_CTRL_GRP" -p "L_Arm_IK_Main_GRP";
+	rename -uid "F79C1A58-415F-B42E-C649-339F6FD1EC36";
+createNode transform -n "L_Arm_IK_CTRL" -p "L_Arm_IK_CTRL_GRP";
+	rename -uid "FC87D746-4876-B0FC-8646-DE835DDC0EAE";
+	addAttr -ci true -sn "Follow" -ln "Follow" -min 0 -max 3 -en "Transform:Cog:World:Clav" 
+		-at "enum";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+	setAttr -k on ".Follow" 3;
+createNode nurbsCurve -n "L_Arm_IK_CTRLShape" -p "L_Arm_IK_CTRL";
+	rename -uid "DAA9EEE3-4032-3CE9-ABAE-B3917D4AFBF9";
+	setAttr -k off ".v";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 13;
+	setAttr ".cc" -type "nurbsCurve" 
+		3 8 2 no 3
+		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
+		11
+		0.1576046395434556 0.96607276729902392 -0.97884412146287003
+		-7.000978715033053e-17 9.7305525571024056e-17 -1.3842946320219678
+		-0.1576046395434556 -0.96607276729902392 -0.97884412146286981
+		-0.2228866187352781 -1.3662332097535876 -1.8240444536722393e-16
+		-0.1576046395434556 -0.96607276729902392 0.97884412146286992
+		6.1330951322826028e-17 -1.5050438424104077e-16 1.3842946320219689
+		0.1576046395434556 0.96607276729902392 0.97884412146286981
+		0.2228866187352781 1.3662332097535876 7.8133403010003287e-17
+		0.1576046395434556 0.96607276729902392 -0.97884412146287003
+		-7.000978715033053e-17 9.7305525571024056e-17 -1.3842946320219678
+		-0.1576046395434556 -0.96607276729902392 -0.97884412146286981
+		;
+createNode ikHandle -n "ikHandle1" -p "L_Arm_IK_CTRL";
+	rename -uid "548D6B7F-4F34-E1CB-634B-CEAA656074A0";
+	setAttr ".v" no;
+	setAttr ".roc" yes;
+createNode poleVectorConstraint -n "ikHandle1_poleVectorConstraint1" -p "ikHandle1";
+	rename -uid "1269096D-4076-4403-A132-1394E74A3A7F";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_Arm_PV_CTRLW0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr ".rst" -type "double3" 2.3585760368136532 3.1246142127232357 0.20550061631796801 ;
+	setAttr -k on ".w0";
+createNode parentConstraint -n "L_Arm_IK_CTRL_GRP_parentConstraint1" -p "L_Arm_IK_CTRL_GRP";
+	rename -uid "14D30414-4066-F480-71DD-B7BF12C16290";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "WorldTransform_CtrlW0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "Cog_CtrlW1" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w2" -ln "Bear_ModelW2" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w3" -ln "L_Arm_Clav_CtrlW3" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 4 ".tg";
+	setAttr ".tg[0].tot" -type "double3" 0.85884173966215005 1.1414024803597291 -0.024857449833306344 ;
+	setAttr ".tg[1].tot" -type "double3" 0.21941853429700275 2.5871198318508526 6.5193179237515597 ;
+	setAttr ".tg[1].tor" -type "double3" 90.000000000000142 -84.019701864368415 -93.086101517260829 ;
+	setAttr ".tg[2].tot" -type "double3" 6.1419985084740585 1.390504405733159 0.084493574859304754 ;
+	setAttr ".tg[3].tot" -type "double3" -1.5369558433870356 4.7708438906065345 -0.1602205763817679 ;
+	setAttr ".tg[3].tor" -type "double3" 179.66531570032419 6.99429892790869 109.76579912019882 ;
+	setAttr ".lr" -type "double3" 3.5781240166464568e-15 -2.7829853462805772e-15 -6.3611093629270335e-15 ;
+	setAttr ".rst" -type "double3" 7.7317691409809601 8.5418195675813386 2.8054774406708858 ;
+	setAttr ".rsrr" -type "double3" 4.4726550208080702e-15 -5.5286985673877533e-16 -3.4787316828507215e-16 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+	setAttr -k on ".w2";
+	setAttr -k on ".w3";
+createNode scaleConstraint -n "L_Arm_IK_CTRL_GRP_scaleConstraint1" -p "L_Arm_IK_CTRL_GRP";
+	rename -uid "BF10E851-4B05-3190-8D8D-A4BEB8DFA885";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "WorldTransform_CtrlW0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "Cog_CtrlW1" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w2" -ln "Bear_ModelW2" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w3" -ln "L_Arm_Clav_CtrlW3" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 4 ".tg";
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+	setAttr -k on ".w2";
+	setAttr -k on ".w3";
+createNode transform -n "L_Arm_PV_CTRL_GRP" -p "L_Arm_IK_Main_GRP";
+	rename -uid "F5B54BA6-4B25-D1D4-F208-1A8089E08EE3";
+createNode transform -n "L_Arm_PV_CTRL_OFFSET_GRP" -p "L_Arm_PV_CTRL_GRP";
+	rename -uid "9412F6EA-4F64-4282-EBF6-BA8B05B9519B";
+	setAttr ".t" -type "double3" 3 0 0 ;
+createNode transform -n "L_Arm_PV_CTRL" -p "L_Arm_PV_CTRL_OFFSET_GRP";
+	rename -uid "3C9B9148-491D-DC62-F1AF-C69DECCB94A0";
+	addAttr -ci true -sn "Follow" -ln "Follow" -min 0 -max 4 -en "Transform:Cog:World:Clav:IK_Jnt" 
+		-at "enum";
+	setAttr -l on -k off ".v";
+	setAttr ".t" -type "double3" -3.5527136788005009e-15 0 4.4408920985006262e-16 ;
+	setAttr -l on -k off ".rx";
+	setAttr -l on -k off ".ry";
+	setAttr -l on -k off ".rz";
+	setAttr ".s" -type "double3" 0.99999999999999989 1 1 ;
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+	setAttr -k on ".Follow" 3;
+createNode nurbsCurve -n "L_Arm_PV_CTRLShape" -p "L_Arm_PV_CTRL";
+	rename -uid "6F068CEB-43B8-831D-D80C-99841A5C5EEF";
+	setAttr -k off ".v";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 13;
+	setAttr ".cc" -type "nurbsCurve" 
+		3 8 2 no 3
+		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
+		11
+		-0.020830456165858144 -0.13833666743960005 -0.10731372850510849
+		-0.30560758758433648 -1.0567484465017627 0.13409355150908989
+		-0.047932400558278847 -0.099435707895177375 0.13748528197645796
+		-0.12045107255854899 0.17289026325331799 1.0879774139755949
+		0.020830456165861405 0.13833666743959855 0.10731372850510962
+		0.30560758758433976 1.056748446501762 -0.13409355150908625
+		0.047932400558282441 0.099435707895176167 -0.13748528197645651
+		0.12045107255855159 -0.17289026325331991 -1.0879774139755936
+		-0.020830456165858144 -0.13833666743960005 -0.10731372850510849
+		-0.30560758758433648 -1.0567484465017627 0.13409355150908989
+		-0.047932400558278847 -0.099435707895177375 0.13748528197645796
+		;
+createNode parentConstraint -n "L_Arm_PV_CTRL_GRP_parentConstraint1" -p "L_Arm_PV_CTRL_GRP";
+	rename -uid "0D8DDE8C-44AD-C739-F04D-0CB77A85CBF2";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "WorldTransform_CtrlW0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "Cog_CtrlW1" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w2" -ln "Bear_ModelW2" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w3" -ln "L_Arm_Clav_CtrlW3" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w4" -ln "L_Arm_IK_CTRLW4" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 5 ".tg";
+	setAttr ".tg[0].tot" -type "double3" 0.57115369681587491 1.1743738490949378 0.00064267954008667694 ;
+	setAttr ".tg[0].tor" -type "double3" -171.89815710535075 -6.2725566529085341 73.555762721877556 ;
+	setAttr ".tg[1].tot" -type "double3" 0.055331492967628737 3.0629952731104551 4.4189228352967316 ;
+	setAttr ".tg[1].tor" -type "double3" 95.520254610257467 -22.283058274796748 93.694968804586239 ;
+	setAttr ".tg[2].tot" -type "double3" 4.0044467200597555 1.6354850712802236 0.2739621624572206 ;
+	setAttr ".tg[2].tor" -type "double3" -171.89815710535075 -6.2725566529085341 73.555762721877556 ;
+	setAttr ".tg[3].tot" -type "double3" -0.23577224185604351 2.1394611938098214 -0.060055397162942725 ;
+	setAttr ".tg[3].tor" -type "double3" 1.235062220781131 7.8847324613955569 35.383202776171871 ;
+	setAttr ".tg[4].tot" -type "double3" -2.235279587652486 0.25618105911394196 0.19813099671056067 ;
+	setAttr ".tg[4].tor" -type "double3" -171.89815710535075 -6.2725566529085341 73.555762721877556 ;
+	setAttr ".lr" -type "double3" -171.89815710535075 -6.2725566529085333 73.555762721877556 ;
+	setAttr ".rst" -type "double3" 4.8248964973832944 8.8749706045521819 3.0631371881888816 ;
+	setAttr ".rsrr" -type "double3" -171.89815710535075 -6.2725566529085333 73.555762721877571 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+	setAttr -k on ".w2";
+	setAttr -k on ".w3";
+	setAttr -k on ".w4";
+createNode scaleConstraint -n "L_Arm_PV_CTRL_GRP_scaleConstraint1" -p "L_Arm_PV_CTRL_GRP";
+	rename -uid "C2F9AB59-4C96-FA43-625B-7AB3781C1009";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "WorldTransform_CtrlW0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "Cog_CtrlW1" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w2" -ln "Bear_ModelW2" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w3" -ln "L_Arm_Clav_CtrlW3" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w4" -ln "L_Arm_IK_CTRLW4" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 5 ".tg";
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+	setAttr -k on ".w2";
+	setAttr -k on ".w3";
+	setAttr -k on ".w4";
+createNode transform -n "L_Hand_Ctrl_GRP" -p "L_Arm_Clav_Ctrl_GRP";
 	rename -uid "9D8E04FB-4B3D-8EC5-5760-84BDE9BFAFEB";
-	setAttr ".t" -type "double3" 0 1.1518661813320836 1.7763568394002505e-15 ;
-	setAttr ".r" -type "double3" 4.061717219609382 -3.8771411461062817 20.747578152989281 ;
-	setAttr ".s" -type "double3" 1.0000000000000004 1.0000000000000007 1.0000000000000002 ;
+	setAttr ".t" -type "double3" -3.0344053639453188 6.0687704584730824 -0.40622505879470783 ;
+	setAttr ".r" -type "double3" 1.4968001759407106 -1.3795381393749464 64.217645025956998 ;
+	setAttr ".s" -type "double3" 1.0000000000000004 1.0000000000000002 0.99999999999999956 ;
 createNode transform -n "L_Hand_Ctrl" -p "L_Hand_Ctrl_GRP";
 	rename -uid "AD2B47B2-4681-24DE-2A52-8AAD4176C942";
+	setAttr ".t" -type "double3" 0 8.3266726846886741e-17 0 ;
+	setAttr ".r" -type "double3" -1.192708005548819e-15 3.0811623476677818e-15 -6.3611093629270335e-15 ;
+	setAttr ".s" -type "double3" 1 0.99999999999999989 1 ;
 createNode nurbsCurve -n "L_Hand_CtrlShape" -p "L_Hand_Ctrl";
 	rename -uid "11B204AB-40FA-A449-1298-B5ADD2670E20";
 	setAttr -k off ".v";
@@ -465,7 +791,7 @@ createNode nurbsCurve -n "L_Hand_CtrlShape" -p "L_Hand_Ctrl";
 		;
 createNode transform -n "L_HandClaw_Ctrl_GRP_1" -p "L_Hand_Ctrl";
 	rename -uid "F7BDF3C8-4ED4-7B05-4638-9A9765374EBA";
-	setAttr ".t" -type "double3" 0.37211651480192032 -0.13790871866911392 -0.017727499658205303 ;
+	setAttr ".t" -type "double3" 0.66492084694494502 -0.21142418296402571 0.045951184913336149 ;
 	setAttr ".r" -type "double3" 7.1361371675775631 -10.163996525465599 -65.794308834144658 ;
 	setAttr ".s" -type "double3" 0.99999999999999978 0.99999999999999956 1.0000000000000002 ;
 createNode transform -n "L_HandClaw_Ctrl_1" -p "L_HandClaw_Ctrl_GRP_1";
@@ -479,21 +805,21 @@ createNode nurbsCurve -n "L_HandClaw_Ctrl_Shape1" -p "L_HandClaw_Ctrl_1";
 		3 8 2 no 3
 		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
 		11
-		0.001023400705239651 0.17971657979418224 -0.083694197487697589
-		-0.082670796782443726 0.1797165797941849 -0.11836146917902811
-		-0.16636499427012977 0.17971657979418312 -0.083694197487695812
-		-0.20103226596146206 0.17971657979418046 -1.3322676295501864e-14
-		-0.1663649942701351 0.17971657979418224 0.083694197487669167
-		-0.082670796782442837 0.17971657979418401 0.11836146917900457
-		0.0010234007052360983 0.17971657979418224 0.083694197487670943
-		0.035690672396568382 0.1797165797941849 -1.5987211554602235e-14
-		0.001023400705239651 0.17971657979418224 -0.083694197487697589
-		-0.082670796782443726 0.1797165797941849 -0.11836146917902811
-		-0.16636499427012977 0.17971657979418312 -0.083694197487695812
+		0.051458049546842431 0.17971657979417774 -0.26768824668462909
+		-0.082670796782440562 0.17971657979418204 -0.32324623393967455
+		-0.21679964311172784 0.17971657979417929 -0.2676882466846261
+		-0.27235763036677629 0.17971657979417499 -0.13355940035534453
+		-0.21679964311173627 0.17971657979417774 0.00056944597393707944
+		-0.08267079678243916 0.17971657979418063 0.056127433228990393
+		0.051458049546836741 0.17971657979417774 0.00056944597393990617
+		0.10701603680188509 0.17971657979418204 -0.1335594003553488
+		0.051458049546842431 0.17971657979417774 -0.26768824668462909
+		-0.082670796782440562 0.17971657979418204 -0.32324623393967455
+		-0.21679964311172784 0.17971657979417929 -0.2676882466846261
 		;
 createNode transform -n "L_HandClaw_Ctrl_GRP_2" -p "L_Hand_Ctrl";
 	rename -uid "44E82A78-414D-912C-15A6-8492D1C1473F";
-	setAttr ".t" -type "double3" -0.033413158343535088 0.16262867165005412 -0.050667764791394454 ;
+	setAttr ".t" -type "double3" 0.062355262928435636 0.20830487408396878 -0.05091141614706815 ;
 	setAttr ".r" -type "double3" -3.4072653965651303 -11.218477884770373 -16.058783026514892 ;
 	setAttr ".s" -type "double3" 0.99999999999999956 0.99999999999999933 1 ;
 createNode transform -n "L_HandClaw_Ctrl_2" -p "L_HandClaw_Ctrl_GRP_2";
@@ -507,21 +833,21 @@ createNode nurbsCurve -n "L_HandClaw_Ctrl_Shape2" -p "L_HandClaw_Ctrl_2";
 		3 8 2 no 3
 		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
 		11
-		0.11020481409808484 0.19377665480170578 -0.11020481409812481
-		-3.5083047578154934e-14 0.19377665480170583 -0.1558531427363769
-		-0.11020481409816968 0.19377665480170761 -0.11020481409812571
-		-0.15585314273642487 0.19377665480170583 3.996802888650562e-15
-		-0.11020481409816968 0.19377665480170583 0.11020481409813282
-		-4.1300296516055804e-14 0.19377665480170583 0.15585314273638268
-		0.11020481409809284 0.193776654801704 0.11020481409813103
-		0.15585314273634887 0.193776654801704 4.8849813083506856e-15
-		0.11020481409808484 0.19377665480170578 -0.11020481409812481
-		-3.5083047578154934e-14 0.19377665480170583 -0.1558531427363769
-		-0.11020481409816968 0.19377665480170761 -0.11020481409812571
+		0.21356013994269085 0.26215878450287755 -0.2242402223634169
+		0.0028159734664487015 0.26215878450287755 -0.31153331430889991
+		-0.20792819300982143 0.2621587845028811 -0.22424022236341867
+		-0.29522128495531058 0.26215878450287755 -0.013496055887157734
+		-0.20792819300982143 0.26215878450287755 0.19724811058910158
+		0.0028159734664367944 0.26215878450287755 0.28454120253457993
+		0.22226093345493494 0.24677830562054923 0.10789575591687664
+		0.26790926209319088 0.24677830562054923 -0.0023090581812495667
+		0.21356013994269085 0.26215878450287755 -0.2242402223634169
+		0.0028159734664487015 0.26215878450287755 -0.31153331430889991
+		-0.20792819300982143 0.2621587845028811 -0.22424022236341867
 		;
 createNode transform -n "L_HandClaw_Ctrl_GRP_3" -p "L_Hand_Ctrl";
 	rename -uid "DA2F61EF-4427-05D0-0D3F-1C878EE7FB38";
-	setAttr ".t" -type "double3" -0.41763238119666468 0.07692159074089211 -0.084795247715770294 ;
+	setAttr ".t" -type "double3" -0.46926622099841336 0.256749592047536 -0.11413854409691691 ;
 	setAttr ".r" -type "double3" -16.278031901900796 17.787499719479211 -6.9924637439724835 ;
 	setAttr ".s" -type "double3" 0.99999999999999956 0.99999999999999978 1.0000000000000004 ;
 createNode transform -n "L_HandClaw_Ctrl_3" -p "L_HandClaw_Ctrl_GRP_3";
@@ -547,351 +873,15 @@ createNode nurbsCurve -n "L_HandClaw_Ctrl_Shape3" -p "L_HandClaw_Ctrl_3";
 		-2.6645352591003744e-14 0.30522640860385575 -0.13304703054471595
 		-0.094078457514917571 0.30522640860385397 -0.094078457514907357
 		;
-createNode transform -n "L_Arm_Base_IK_Ctrl_GRP" -p "L_Arm_Clav_Ctrl";
-	rename -uid "DAD3A413-40C0-2EF9-A013-58848D9288BE";
-	setAttr ".rp" -type "double3" 3.3232903480529772 8.6993446350097638 3.6078367233276358 ;
-	setAttr ".rpt" -type "double3" 3.6186156291524854 -2.7276972428155002 -7.5939012568324866 ;
-	setAttr ".sp" -type "double3" 3.3232903480529785 8.6993446350097656 3.6078367233276367 ;
-	setAttr ".spt" -type "double3" -1.3322676295501877e-15 -1.7763568394002497e-15 -8.8817841970012484e-16 ;
-createNode transform -n "L_Arm_Base_IK_Ctrl" -p "L_Arm_Base_IK_Ctrl_GRP";
-	rename -uid "2B7BDAAD-4BCA-8226-64A5-578D35BB1894";
-	addAttr -ci true -sn "Follow" -ln "Follow" -min 0 -max 3 -en "Transform:Cog:World:Clav" 
-		-at "enum";
-	setAttr -l on -k off ".v";
-	setAttr ".t" -type "double3" 3.3104825019836408 8.6104183197021484 0.26167674026718102 ;
-	setAttr ".r" -type "double3" 0 0 -80.387929572752725 ;
-	setAttr -l on -k off ".rx";
-	setAttr -l on -k off ".ry";
-	setAttr -l on -k off ".rz";
-	setAttr ".s" -type "double3" 0.99999999999999967 0.99999999999999989 1 ;
-	setAttr -l on -k off ".sx";
-	setAttr -l on -k off ".sy";
-	setAttr -l on -k off ".sz";
-	setAttr -k on ".Follow" 3;
-createNode nurbsCurve -n "L_Arm_Base_IK_CtrlShape" -p "L_Arm_Base_IK_Ctrl";
-	rename -uid "B5B2F6B0-41DE-9A00-3223-DB99D7460616";
-	setAttr -k off ".v";
-	setAttr ".ove" yes;
-	setAttr ".ovc" 13;
-	setAttr ".tw" yes;
-	setAttr -s 11 ".cp[0:10]" -type "double3" 2.7783821011228462 2.5340840537069198e-14 
-		-2.7783821011228467 2.4286128663675309e-16 2.5451862839531714e-14 -3.929225648862579 
-		-2.7783821011228462 2.5340840537069198e-14 -2.7783821011228422 -3.9292256488625794 
-		2.5202062658991053e-14 -2.036917514862907e-16 -2.7783821011228462 2.503552920529728e-14 
-		2.7783821011228462 -3.9551695252271231e-16 2.4980018054066022e-14 3.9292256488625807 
-		2.7783821011228462 2.503552920529728e-14 2.7783821011228422 3.9292256488625794 2.5202062658991053e-14 
-		5.3582711441293533e-16 0 0 0 0 0 0 0 0 0;
-createNode transform -n "L_Arm_IK_PV_GRP" -p "L_Arm_Base_IK_Ctrl";
-	rename -uid "0D750BD4-47F9-BD92-E66B-8792D74E7319";
-	setAttr ".rp" -type "double3" 4.6793656349182129 8.9802942276001012 3.6502285003662109 ;
-	setAttr ".rpt" -type "double3" 3.463125561688229 -3.3065168494851358 -7.8184898454817535 ;
-	setAttr ".sp" -type "double3" 4.6793656349182129 8.9802942276000977 3.6502285003662109 ;
-	setAttr ".spt" -type "double3" 0 3.5527136788005041e-15 0 ;
-createNode transform -n "L_Arm_IK_Offset_GRP" -p "L_Arm_IK_PV_GRP";
-	rename -uid "E4B31E8C-4C1C-D865-0621-0A8D7224D509";
-	setAttr ".t" -type "double3" 0 2.0828247362580061 0 ;
-	setAttr ".r" -type "double3" 0 0 -73.646052679203223 ;
-	setAttr ".rp" -type "double3" 4.8204874992370605 8.8696298599243164 3.0091078281402588 ;
-	setAttr ".rpt" -type "double3" -3.2862601528904634e-14 -4.2632564145606011e-14 0 ;
-	setAttr ".sp" -type "double3" 4.8204874992370605 8.8696298599243164 3.0091078281402588 ;
-createNode transform -n "L_Arm_IK_PV_Ctrl" -p "L_Arm_IK_Offset_GRP";
-	rename -uid "63D4AFBF-48F0-3107-886A-D1B082488AD8";
-	addAttr -ci true -sn "Follow" -ln "Follow" -min 0 -max 4 -en "Transform:Cog:World:Clav:IK_Ctrl" 
-		-at "enum";
-	setAttr -l on -k off ".v";
-	setAttr ".t" -type "double3" 4.9849341948863239 9.4300344304795978 3.009107828140305 ;
-	setAttr ".r" -type "double3" -177.91456370793404 0.59443722114020869 74.097156884001336 ;
-	setAttr -l on -k off ".rx";
-	setAttr -l on -k off ".ry";
-	setAttr -l on -k off ".rz";
-	setAttr ".s" -type "double3" 1 1 1.0000000000000002 ;
-	setAttr -l on -k off ".sx";
-	setAttr -l on -k off ".sy";
-	setAttr -l on -k off ".sz";
-	setAttr -k on ".Follow" 3;
-createNode nurbsCurve -n "L_Arm_IK_PV_CtrlShape" -p "L_Arm_IK_PV_Ctrl";
-	rename -uid "A3445B65-4E7F-72ED-7569-32B9FDE96C4F";
-	setAttr -k off ".v";
-	setAttr ".ove" yes;
-	setAttr ".ovc" 13;
-	setAttr ".cc" -type "nurbsCurve" 
-		3 8 2 no 3
-		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
-		11
-		0.090823402652487673 -2.6645352591003757e-15 -0.090823402652485008
-		5.3290705182007514e-15 -2.6645352591003757e-15 -1.1081941875543877
-		-0.090823402652477014 -2.2204460492503131e-15 -0.090823402652484564
-		-1.1081941875543837 -1.7763568394002505e-15 4.4408920985006262e-16
-		-0.090823402652477014 -2.2204460492503131e-15 0.090823402652482343
-		5.3290705182007514e-15 -2.6645352591003757e-15 1.1081941875543873
-		0.090823402652487673 -2.6645352591003757e-15 0.090823402652482343
-		1.1081941875543926 -2.2204460492503131e-15 -1.3322676295501878e-15
-		0.090823402652487673 -2.6645352591003757e-15 -0.090823402652485008
-		5.3290705182007514e-15 -2.6645352591003757e-15 -1.1081941875543877
-		-0.090823402652477014 -2.2204460492503131e-15 -0.090823402652484564
-		;
-createNode transform -n "L_Arm_IK_Ctrl_GRP" -p "L_Arm_IK_PV_Ctrl";
-	rename -uid "FB1C281C-4C4C-9341-1DFB-18BD0C31FD12";
-	addAttr -ci true -sn "Follow" -ln "Follow" -min 0 -max 3 -en "WorldTransform:Cog:Geo:Clav" 
-		-at "enum";
-	setAttr ".rp" -type "double3" 6.5879859924316388 8.365327835083006 2.9421815872192369 ;
-	setAttr ".rpt" -type "double3" 0.034775136853307895 -16.782593302014757 -5.6487252873453988 ;
-	setAttr ".sp" -type "double3" 6.5879859924316406 8.3653278350830078 2.9421815872192383 ;
-	setAttr ".spt" -type "double3" -1.7763568394002497e-15 -1.7763568394002497e-15 -1.3322676295501867e-15 ;
-	setAttr -k on ".Follow" 3;
-createNode transform -n "L_Arm_IK_Ctrl" -p "L_Arm_IK_Ctrl_GRP";
-	rename -uid "D0A7973D-4A62-5488-0F92-76886FAAF119";
-	addAttr -ci true -sn "Follow" -ln "Follow" -min 0 -max 3 -en "Transform:Cog:World:Clav" 
-		-at "enum";
-	setAttr -l on -k off ".v";
-	setAttr ".t" -type "double3" 9.8800820746810984 11.717399676030947 2.8339907800545672 ;
-	setAttr ".r" -type "double3" -176.73802512774407 1.0670033489977864 71.906174296061906 ;
-	setAttr -l on -k off ".rx";
-	setAttr -l on -k off ".ry";
-	setAttr -l on -k off ".rz";
-	setAttr ".s" -type "double3" 0.99999999999999989 1 1.0000000000000002 ;
-	setAttr -l on -k off ".sx";
-	setAttr -l on -k off ".sy";
-	setAttr -l on -k off ".sz";
-	setAttr -l on ".Follow";
-createNode nurbsCurve -n "L_Arm_IK_CtrlShape" -p "L_Arm_IK_Ctrl";
-	rename -uid "0CB45EE7-46F0-E13D-7800-1B883ED29D98";
-	setAttr -k off ".v";
-	setAttr ".ove" yes;
-	setAttr ".ovc" 13;
-	setAttr ".cc" -type "nurbsCurve" 
-		3 8 2 no 3
-		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
-		11
-		7.3406005281461146 -5.9455739114564676e-14 -7.340600528146072
-		5.9455739114564297e-14 -1.1769675977770924e-13 -10.381176822867117
-		-7.3406005281459201 -1.1769675977770924e-13 -7.3406005281459414
-		-10.381176822867092 -1.1769675977770924e-13 -2.2622442199681188e-14
-		-7.3406005281459201 -1.509773430137918e-13 7.3406005281459388
-		5.9455739114564297e-14 -1.3433705139575036e-13 10.381176822867104
-		7.3406005281461146 -5.9455739114564676e-14 7.3406005281460418
-		10.381176822867268 -5.9455739114564676e-14 -4.7582879626743385e-14
-		7.3406005281461146 -5.9455739114564676e-14 -7.340600528146072
-		5.9455739114564297e-14 -1.1769675977770924e-13 -10.381176822867117
-		-7.3406005281459201 -1.1769675977770924e-13 -7.3406005281459414
-		;
-createNode ikHandle -n "L_Arm_ikHandle2" -p "L_Arm_IK_Ctrl";
-	rename -uid "C99C1B05-4432-7089-FB61-54893F2CCE73";
-	setAttr ".t" -type "double3" 0 -1.3322676295501878e-15 4.4408920985006262e-16 ;
-	setAttr ".r" -type "double3" 179.99999999999977 3.4318720634339437 71.875791787079351 ;
-	setAttr ".s" -type "double3" 1 1.0000000000000002 0.99999999999999989 ;
-	setAttr ".roc" yes;
-createNode poleVectorConstraint -n "L_Arm_ikHandle2_poleVectorConstraint1" -p "L_Arm_ikHandle2";
-	rename -uid "C688953B-43F5-7C69-7D98-6A982B157608";
-	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "nurbsCircle1W0" -dv 1 -min 0 -at "double";
-	setAttr -k on ".nds";
-	setAttr -k off ".v";
-	setAttr -k off ".tx";
-	setAttr -k off ".ty";
-	setAttr -k off ".tz";
-	setAttr -k off ".rx";
-	setAttr -k off ".ry";
-	setAttr -k off ".rz";
-	setAttr -k off ".sx";
-	setAttr -k off ".sy";
-	setAttr -k off ".sz";
-	setAttr ".erp" yes;
-	setAttr ".rst" -type "double3" 2.6980047299633494 0.71398580484233509 0.085595816579058681 ;
-	setAttr -k on ".w0";
-createNode parentConstraint -n "L_Arm_IK_Ctrl_GRP_parentConstraint1" -p "L_Arm_IK_Ctrl_GRP";
-	rename -uid "C5D68D23-4178-CE9C-FC6F-BDBC1FE5842E";
-	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "WorldTransform_CtrlW0" -dv 1 -min 
-		0 -at "double";
-	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "Cog_CtrlW1" -dv 1 -min 0 -at "double";
-	addAttr -dcb 0 -ci true -k true -sn "w2" -ln "GeoW2" -dv 1 -min 0 -at "double";
-	addAttr -dcb 0 -ci true -k true -sn "w3" -ln "L_Arm_Clav_CtrlW3" -dv 1 -min 0 -at "double";
-	setAttr -k on ".nds";
-	setAttr -k off ".v";
-	setAttr -k off ".tx";
-	setAttr -k off ".ty";
-	setAttr -k off ".tz";
-	setAttr -k off ".rx";
-	setAttr -k off ".ry";
-	setAttr -k off ".rz";
-	setAttr -k off ".sx";
-	setAttr -k off ".sy";
-	setAttr -k off ".sz";
-	setAttr ".erp" yes;
-	setAttr -s 4 ".tg";
-	setAttr ".tg[0].tot" -type "double3" 0.88653943097194177 1.1315052597684188 0.0009719070034508448 ;
-	setAttr ".tg[0].tor" -type "double3" -0.24824119616790249 -0.31483556259825113 -1.3697677782360544 ;
-	setAttr ".tg[1].tot" -type "double3" 0.86760388524515619 2.3939917890981333 6.4458857805781333 ;
-	setAttr ".tg[1].tor" -type "double3" 111.94696739370235 -82.276243374387718 -88.71971217178347 ;
-	setAttr ".tg[2].tot" -type "double3" 6.0853820531960787 7.8717808464606831 2.5617094593728891 ;
-	setAttr ".tg[2].tor" -type "double3" -1.1250810706088878 -17.442967452305815 -5.2779471174868053 ;
-	setAttr ".tg[3].tot" -type "double3" -1.7599024801619692 2.8983517147227955 -0.10697040537987279 ;
-	setAttr ".tg[3].tor" -type "double3" 172.09863452656796 16.536808994848855 113.06122933865441 ;
-	setAttr ".lr" -type "double3" 169.92002504949826 10.149057586333971 0.35772527618123395 ;
-	setAttr ".rst" -type "double3" -4.7565771502501475 11.291932979466333 3.0526680885734874 ;
-	setAttr ".rsrr" -type "double3" -158.44764301235196 -5.8054097834240634 3.5018456106519933 ;
-	setAttr -k on ".w0";
-	setAttr -k on ".w1";
-	setAttr -k on ".w2";
-	setAttr -k on ".w3";
-createNode scaleConstraint -n "L_Arm_IK_Ctrl_GRP_scaleConstraint1" -p "L_Arm_IK_Ctrl_GRP";
-	rename -uid "74797267-48CE-8BAC-8594-E38FC18C4C37";
-	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "WorldTransform_CtrlW0" -dv 1 -min 
-		0 -at "double";
-	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "Cog_CtrlW1" -dv 1 -min 0 -at "double";
-	addAttr -dcb 0 -ci true -k true -sn "w2" -ln "GeoW2" -dv 1 -min 0 -at "double";
-	addAttr -dcb 0 -ci true -k true -sn "w3" -ln "L_Arm_Clav_CtrlW3" -dv 1 -min 0 -at "double";
-	setAttr -k on ".nds";
-	setAttr -k off ".v";
-	setAttr -k off ".tx";
-	setAttr -k off ".ty";
-	setAttr -k off ".tz";
-	setAttr -k off ".rx";
-	setAttr -k off ".ry";
-	setAttr -k off ".rz";
-	setAttr -k off ".sx";
-	setAttr -k off ".sy";
-	setAttr -k off ".sz";
-	setAttr ".erp" yes;
-	setAttr -s 4 ".tg";
-	setAttr ".o" -type "double3" 0.61796124557135323 0.61796124557135323 0.61796124557135323 ;
-	setAttr -k on ".w0";
-	setAttr -k on ".w1";
-	setAttr -k on ".w2";
-	setAttr -k on ".w3";
-createNode parentConstraint -n "L_Arm_IK_PV_GRP_parentConstraint1" -p "L_Arm_IK_PV_GRP";
-	rename -uid "F5CA7C54-419A-D5E9-FBF7-68BA7F8741FC";
-	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "WorldTransform_CtrlW0" -dv 1 -min 
-		0 -at "double";
-	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "Cog_CtrlW1" -dv 1 -min 0 -at "double";
-	addAttr -dcb 0 -ci true -k true -sn "w2" -ln "GeoW2" -dv 1 -min 0 -at "double";
-	addAttr -dcb 0 -ci true -k true -sn "w3" -ln "L_Arm_Clav_CtrlW3" -dv 1 -min 0 -at "double";
-	addAttr -dcb 0 -ci true -k true -sn "w4" -ln "L_Arm_IK_CtrlW4" -dv 1 -min 0 -at "double";
-	setAttr -k on ".nds";
-	setAttr -k off ".v";
-	setAttr -k off ".tx";
-	setAttr -k off ".ty";
-	setAttr -k off ".tz";
-	setAttr -k off ".rx";
-	setAttr -k off ".ry";
-	setAttr -k off ".rz";
-	setAttr -k off ".sx";
-	setAttr -k off ".sy";
-	setAttr -k off ".sz";
-	setAttr ".erp" yes;
-	setAttr -s 5 ".tg";
-	setAttr ".tg[0].tot" -type "double3" 0.62978476056965371 1.2086365741054188 0.08131026803526864 ;
-	setAttr ".tg[0].tor" -type "double3" -3.6900107077391913e-16 -7.9513867036587939e-16 
-		-1.8610571349966913e-16 ;
-	setAttr ".tg[1].tot" -type "double3" -0.53198037132695974 3.3027647251282959 4.8787101896768528 ;
-	setAttr ".tg[1].tor" -type "double3" 89.999999999999886 -84.019701864368287 -93.086101517260417 ;
-	setAttr ".tg[2].tot" -type "double3" 4.6793656349182076 8.9802942276000977 3.6502285003662105 ;
-	setAttr ".tg[2].tor" -type "double3" -1.702164031824493e-16 -1.5902773407317588e-15 
-		-2.5479769268046716e-16 ;
-	setAttr ".tg[3].tot" -type "double3" -0.15682251641241063 1.9665724240953235 -0.62822890111286611 ;
-	setAttr ".tg[3].tor" -type "double3" -179.99999999999994 7.0022620710478494 112.51220739808296 ;
-	setAttr ".tg[4].tot" -type "double3" 0.014380500885099678 -2.451951999768891 -0.70097597457459804 ;
-	setAttr ".tg[4].tor" -type "double3" 179.38096455734811 4.7103386249518993 77.36655871453064 ;
-	setAttr ".lr" -type "double3" 6.1984626890177219e-14 6.8337360707275376e-15 80.387929572752725 ;
-	setAttr ".rst" -type "double3" -7.9526145773486547 -4.3946728545807732 3.5304354449294491 ;
-	setAttr ".rsrr" -type "double3" -179.99999999999275 6.6595212239148047 99.676134877765818 ;
-	setAttr -k on ".w0";
-	setAttr -k on ".w1";
-	setAttr -k on ".w2";
-	setAttr -k on ".w3";
-	setAttr -k on ".w4";
-createNode scaleConstraint -n "L_Arm_IK_PV_GRP_scaleConstraint1" -p "L_Arm_IK_PV_GRP";
-	rename -uid "EFA9716B-4931-B52C-8698-5EB9B81AB872";
-	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "WorldTransform_CtrlW0" -dv 1 -min 
-		0 -at "double";
-	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "Cog_CtrlW1" -dv 1 -min 0 -at "double";
-	addAttr -dcb 0 -ci true -k true -sn "w2" -ln "GeoW2" -dv 1 -min 0 -at "double";
-	addAttr -dcb 0 -ci true -k true -sn "w3" -ln "L_Arm_Clav_CtrlW3" -dv 1 -min 0 -at "double";
-	addAttr -dcb 0 -ci true -k true -sn "w4" -ln "L_Arm_IK_CtrlW4" -dv 1 -min 0 -at "double";
-	setAttr -k on ".nds";
-	setAttr -k off ".v";
-	setAttr -k off ".tx";
-	setAttr -k off ".ty";
-	setAttr -k off ".tz";
-	setAttr -k off ".rx";
-	setAttr -k off ".ry";
-	setAttr -k off ".rz";
-	setAttr -k off ".sx";
-	setAttr -k off ".sy";
-	setAttr -k off ".sz";
-	setAttr ".erp" yes;
-	setAttr -s 5 ".tg";
-	setAttr ".o" -type "double3" 0.61796124557135323 0.61796124557135335 0.61796124557135346 ;
-	setAttr -k on ".w0";
-	setAttr -k on ".w1";
-	setAttr -k on ".w2";
-	setAttr -k on ".w3";
-	setAttr -k on ".w4";
-createNode parentConstraint -n "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1" -p "L_Arm_Base_IK_Ctrl_GRP";
-	rename -uid "F6C9C0DD-4B7E-738F-43A5-22862BB2C870";
-	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "WorldTransform_CtrlW0" -dv 1 -min 
-		0 -at "double";
-	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "Cog_CtrlW1" -dv 1 -min 0 -at "double";
-	addAttr -dcb 0 -ci true -k true -sn "w2" -ln "GeoW2" -dv 1 -min 0 -at "double";
-	addAttr -dcb 0 -ci true -k true -sn "w3" -ln "L_Arm_Clav_CtrlW3" -dv 1 -min 0 -at "double";
-	setAttr -k on ".nds";
-	setAttr -k off ".v";
-	setAttr -k off ".tx";
-	setAttr -k off ".ty";
-	setAttr -k off ".tz";
-	setAttr -k off ".rx";
-	setAttr -k off ".ry";
-	setAttr -k off ".rz";
-	setAttr -k off ".sx";
-	setAttr -k off ".sy";
-	setAttr -k off ".sz";
-	setAttr ".erp" yes;
-	setAttr -s 4 ".tg";
-	setAttr ".tg[0].tot" -type "double3" 0.44727379295475139 1.1708242324962685 0.075604858961624499 ;
-	setAttr ".tg[0].tor" -type "double3" 1.5441188664281857e-16 2.3854160110976372e-15 
-		7.6410398345513159e-16 ;
-	setAttr ".tg[1].tot" -type "double3" -0.49708683838165735 3.1625469321478041 3.5007438142256753 ;
-	setAttr ".tg[1].tor" -type "double3" 89.999999999999986 -84.019701864368301 -93.086101517260616 ;
-	setAttr ".tg[2].tot" -type "double3" 3.3232903480529772 8.6993446350097638 3.6078367233276354 ;
-	setAttr ".tg[2].tor" -type "double3" -2.43157448540121e-16 0 8.1220957692974933e-16 ;
-	setAttr ".tg[3].tot" -type "double3" 0.096999944401348515 0.62038063550770861 -0.42083616568197124 ;
-	setAttr ".tg[3].tor" -type "double3" -179.99999999999997 7.002262071047852 112.51220739808295 ;
-	setAttr ".lr" -type "double3" 2.5444437451708134e-14 172.99773792895215 -67.487792601917022 ;
-	setAttr ".rst" -type "double3" -6.8449060328041158 -5.3512667566865559 3.5652283678228791 ;
-	setAttr ".rsrr" -type "double3" -179.99999999999994 7.002262071047852 112.51220739808295 ;
-	setAttr -k on ".w0";
-	setAttr -k on ".w1";
-	setAttr -k on ".w2";
-	setAttr -k on ".w3";
-createNode scaleConstraint -n "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1" -p "L_Arm_Base_IK_Ctrl_GRP";
-	rename -uid "997B75C0-421E-6B7B-7D8D-0386C4CC9B43";
-	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "WorldTransform_CtrlW0" -dv 1 -min 
-		0 -at "double";
-	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "Cog_CtrlW1" -dv 1 -min 0 -at "double";
-	addAttr -dcb 0 -ci true -k true -sn "w2" -ln "GeoW2" -dv 1 -min 0 -at "double";
-	addAttr -dcb 0 -ci true -k true -sn "w3" -ln "L_Arm_Clav_CtrlW3" -dv 1 -min 0 -at "double";
-	setAttr -k on ".nds";
-	setAttr -k off ".v";
-	setAttr -k off ".tx";
-	setAttr -k off ".ty";
-	setAttr -k off ".tz";
-	setAttr -k off ".rx";
-	setAttr -k off ".ry";
-	setAttr -k off ".rz";
-	setAttr -k off ".sx";
-	setAttr -k off ".sy";
-	setAttr -k off ".sz";
-	setAttr ".erp" yes;
-	setAttr -s 4 ".tg";
-	setAttr ".o" -type "double3" 0.60569123853286155 0.60569123853286166 0.60569123853286155 ;
-	setAttr -k on ".w0";
-	setAttr -k on ".w1";
-	setAttr -k on ".w2";
-	setAttr -k on ".w3";
 createNode transform -n "R_ArmClav_Ctrl_GRP" -p "Spine_Ctrl_3";
 	rename -uid "246D0D9E-49C3-13B3-6135-8980CEE5981F";
-	setAttr ".t" -type "double3" 4.3480208511638381 -8.6296539244854689 0.56754861379434673 ;
+	setAttr ".t" -type "double3" 4.2045938615710758 -7.4249219736988552 -0.5758079712562677 ;
 	setAttr ".r" -type "double3" -89.999999999887919 -86.818436209158591 97.623898373643939 ;
 	setAttr ".s" -type "double3" 0.99999999999999978 0.99999999999999989 1 ;
+	setAttr ".rp" -type "double3" -2.5160384053777429 8.6147304429642571 3.8995400582300519 ;
+	setAttr ".rpt" -type "double3" -2.4716578715342283 -0.7450700639823985 -6.8898199609771851 ;
+	setAttr ".sp" -type "double3" -2.5160384053777434 8.614730442964273 3.8995400582300519 ;
+	setAttr ".spt" -type "double3" 4.4408920985005877e-16 -1.576516694967722e-14 0 ;
 createNode transform -n "R_ArmClav_Ctrl" -p "R_ArmClav_Ctrl_GRP";
 	rename -uid "95D2A28B-4B55-C090-1974-5B8F3FDBC26F";
 	setAttr ".t" -type "double3" -2.5160384370618183 8.6147305810558041 3.8995400202776502 ;
@@ -908,22 +898,25 @@ createNode nurbsCurve -n "R_ArmClav_CtrlShape" -p "R_ArmClav_Ctrl";
 		11
 		0.78361162489122205 7.3274719625260284e-15 -0.78361162489121072
 		4.6629367034256543e-15 -1.9984014443252806e-15 -1.1081941875543839
-		-0.78361162489121849 -2.886579864025405e-15 -0.78361162489121694
+		-0.78361162489121849 -2.8865798640254046e-15 -0.78361162489121694
 		-1.1081941875543828 6.6613381477509353e-16 8.8817841970012464e-16
 		-0.78361162489122116 -3.3306690738754673e-15 0.78361162489123293
 		7.3274719625260284e-15 -1.9984014443252806e-15 1.1081941875543964
-		0.78361162489122793 -4.440892098500623e-15 0.7836116248912276
-		1.1081941875543941 -3.7747582837255299e-15 4.440892098500623e-15
+		0.78361162489122793 -4.4408920985006222e-15 0.7836116248912276
+		1.1081941875543941 -3.7747582837255299e-15 4.4408920985006222e-15
 		0.78361162489122205 7.3274719625260284e-15 -0.78361162489121072
 		4.6629367034256543e-15 -1.9984014443252806e-15 -1.1081941875543839
-		-0.78361162489121849 -2.886579864025405e-15 -0.78361162489121694
+		-0.78361162489121849 -2.8865798640254046e-15 -0.78361162489121694
 		;
 createNode transform -n "R_Arm_1_Ctrl_GRP_FK" -p "R_ArmClav_Ctrl";
 	rename -uid "B25DCB53-48CD-43BD-2954-0F8CCF67075E";
-	setAttr ".v" no;
-	setAttr ".t" -type "double3" -5.8758894587284329 -7.6386748936733913 -1.6955865381234627 ;
+	setAttr ".t" -type "double3" -6.0425641484831845 -7.2902707809511584 -1.488492227018495 ;
 	setAttr ".r" -type "double3" -3.0374069141484634 -30.343964807603527 -61.491734146713853 ;
 	setAttr ".s" -type "double3" 1.0000000000000002 1.0000000000000002 1.0000000000000002 ;
+	setAttr ".rp" -type "double3" -2.9878592022737007 8.8966326898433312 4.1910865657703198 ;
+	setAttr ".rpt" -type "double3" 8.8637561394341287 -0.63579783157430514 -2.4954966800202243 ;
+	setAttr ".sp" -type "double3" -2.9878592022737003 8.8966326898433294 4.1910865657703189 ;
+	setAttr ".spt" -type "double3" -4.4408920985007672e-16 1.7763568394002828e-15 8.881784197001416e-16 ;
 createNode transform -n "R_Arm_1_Ctrl" -p "R_Arm_1_Ctrl_GRP_FK";
 	rename -uid "6E6596D1-4EEA-F3FC-400B-02A32D41D3C0";
 	setAttr ".t" -type "double3" -2.9878591392068907 8.8966330048912834 4.1910866432438816 ;
@@ -938,23 +931,27 @@ createNode nurbsCurve -n "R_Arm_1_CtrlShape" -p "R_Arm_1_Ctrl";
 		3 8 2 no 3
 		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
 		11
-		0.50239652393052026 -1.3322676295501869e-14 -0.50239652393052625
-		-2.6090241078691163e-15 -1.3322676295501869e-14 -0.71049597783165153
-		-0.50239652393053114 -7.1054273576009971e-15 -0.50239652393052359
-		-0.71049597783165352 -9.7699626167013712e-15 -1.7763568394002493e-15
-		-0.5023965239305318 -9.7699626167013712e-15 0.50239652393052092
-		-2.2204460492503115e-15 -7.9936057773011224e-15 0.71049597783164575
-		0.50239652393052048 -1.8651746813702617e-14 0.50239652393052803
-		0.71049597783164042 -7.1054273576009971e-15 -6.2172489379008727e-15
-		0.50239652393052026 -1.3322676295501869e-14 -0.50239652393052625
-		-2.6090241078691163e-15 -1.3322676295501869e-14 -0.71049597783165153
-		-0.50239652393053114 -7.1054273576009971e-15 -0.50239652393052359
+		1.0801314006915776 -1.230130846072313e-14 -1.0801314006915783
+		2.5616505556981995e-15 -1.230130846072313e-14 -1.5275364760030861
+		-1.0801314006915841 1.0655153206288382e-15 -1.0801314006915728
+		-1.5275364760030843 -4.6631234428077217e-15 -1.2656729220108812e-15
+		-1.0801314006915856 -4.6631234428077217e-15 1.0801314006915739
+		3.397077042032699e-15 -8.440309338500223e-16 1.5275364760030778
+		1.0801314006915783 -2.3758585987596245e-14 1.0801314006915899
+		1.5275364760030727 1.0655153206288382e-15 -1.0813404194405152e-14
+		1.0801314006915776 -1.230130846072313e-14 -1.0801314006915783
+		2.5616505556981995e-15 -1.230130846072313e-14 -1.5275364760030861
+		-1.0801314006915841 1.0655153206288382e-15 -1.0801314006915728
 		;
 createNode transform -n "R_Arm_2_Ctrl_GRP" -p "R_Arm_1_Ctrl";
 	rename -uid "4982FE81-40CA-6A15-81B3-109FEE9C1521";
-	setAttr ".t" -type "double3" -7.5660245140226072 -6.7388971704011063 -1.7277518023747536 ;
+	setAttr ".t" -type "double3" -7.706358296842799 -6.1848097042900552 -1.7410131893824636 ;
 	setAttr ".r" -type "double3" -2.9960644429137506 -30.003092563505238 -74.348586336842573 ;
 	setAttr ".s" -type "double3" 0.99999999999999967 0.99999999999999989 0.99999999999999978 ;
+	setAttr ".rp" -type "double3" -4.2738893828654589 9.2733120770157225 4.9543955488583622 ;
+	setAttr ".rpt" -type "double3" 11.839911475601294 -0.99220824201114177 -3.2266480107761923 ;
+	setAttr ".sp" -type "double3" -4.2738893828654607 9.2733120770157242 4.9543955488583631 ;
+	setAttr ".spt" -type "double3" 1.554312234475217e-15 -1.3322676295501873e-15 -8.8817841970012444e-16 ;
 createNode transform -n "R_Arm_2_Ctrl" -p "R_Arm_2_Ctrl_GRP";
 	rename -uid "89C96F6D-45D3-A8CF-F34B-0E8DDA84296C";
 	setAttr ".t" -type "double3" -4.2738892773707047 9.2733122172999689 4.9543958655604605 ;
@@ -969,23 +966,27 @@ createNode nurbsCurve -n "R_Arm_2_CtrlShape" -p "R_Arm_2_Ctrl";
 		3 8 2 no 3
 		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
 		11
-		0.61623977600467739 3.1974423109204496e-14 -0.61623977600469582
-		-4.0856207306205742e-14 -1.0658141036401498e-14 -0.87149464889959771
-		-0.61623977600474666 1.7763568394002498e-14 -0.61623977600467272
-		-0.87149464889965744 -1.2434497875801747e-14 6.3282712403633898e-14
-		-0.61623977600473423 3.1974423109204496e-14 0.61623977600473001
-		-4.2632564145605992e-14 -1.4210854715201997e-14 0.87149464889964434
-		0.6162397760046685 -3.5527136788004994e-15 0.61623977600473179
-		0.87149464889959305 1.4210854715201991e-14 3.4638958368304853e-14
-		0.61623977600467739 3.1974423109204496e-14 -0.61623977600469582
-		-4.0856207306205742e-14 -1.0658141036401498e-14 -0.87149464889959771
-		-0.61623977600474666 1.7763568394002498e-14 -0.61623977600467272
+		1.0981850651996539 3.8226016722698588e-14 -1.0981850651996694
+		-5.3359394533193883e-14 -3.7748380028209292e-14 -1.5530682132009499
+		-1.0981850651997396 1.2901217805729288e-14 -1.0981850651996283
+		-1.5530682132010365 -4.0913979892830446e-14 1.1034331988299226e-13
+		-1.0981850651997171 3.8226016722698588e-14 1.0981850651997274
+		-5.6524994397815062e-14 -4.4079579757451626e-14 1.5530682132010325
+		1.0981850651996383 -2.508598056972464e-14 1.0981850651997311
+		1.5530682132009612 6.570018076486945e-15 5.9298022065975984e-14
+		1.0981850651996539 3.8226016722698588e-14 -1.0981850651996694
+		-5.3359394533193883e-14 -3.7748380028209292e-14 -1.5530682132009499
+		-1.0981850651997396 1.2901217805729288e-14 -1.0981850651996283
 		;
 createNode transform -n "R_Arm_3_Ctrl_GRP" -p "R_Arm_2_Ctrl";
 	rename -uid "4274D697-4D62-701D-9769-DAB2CC94BCED";
-	setAttr ".t" -type "double3" -10.554835214785898 -3.262099740741387 -2.6001242850298882 ;
+	setAttr ".t" -type "double3" -10.434075338637751 -2.6886917894597877 -2.5353005006013807 ;
 	setAttr ".r" -type "double3" -0.11158080382391004 -25.647164581515582 -105.65586894764643 ;
 	setAttr ".s" -type "double3" 0.99999999999999956 0.99999999999999989 0.99999999999999978 ;
+	setAttr ".rp" -type "double3" -5.8704187844444151 8.7754832487348224 5.7199773808782952 ;
+	setAttr ".rpt" -type "double3" 16.425255981034805 -3.6741295273052041 -3.1198492775590738 ;
+	setAttr ".sp" -type "double3" -5.8704187844444178 8.7754832487348349 5.7199773808782961 ;
+	setAttr ".spt" -type "double3" 2.6645352591003284e-15 -1.3322676295501878e-14 -8.8817841970011734e-16 ;
 createNode transform -n "R_Arm_3_Ctrl" -p "R_Arm_3_Ctrl_GRP";
 	rename -uid "EE68551B-4AE6-62D6-F19F-739FC7F6D1C3";
 	setAttr ".t" -type "double3" -5.8704187390703639 8.7754837125077412 5.719977228082648 ;
@@ -1000,157 +1001,49 @@ createNode nurbsCurve -n "R_Arm_3_CtrlShape" -p "R_Arm_3_Ctrl";
 		3 8 2 no 3
 		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
 		11
-		0.82185562863820805 2.4868995751603522e-14 -0.8218556286381703
-		-1.776356839400252e-14 2.4868995751603529e-14 -1.162279376332785
-		-0.8218556286382368 2.8421709430404039e-14 -0.82185562863816086
-		-1.1622793763328665 1.7763568394002524e-14 7.9491968563161297e-14
-		-0.82185562863826167 7.1054273576010097e-15 0.82185562863832695
-		3.5527136788005041e-15 2.8421709430404033e-14 1.1622793763329422
-		0.82185562863821893 3.5527136788005041e-15 0.82185562863833173
-		1.1622793763328267 -4.2632564145606036e-14 8.7485574340462398e-14
-		0.82185562863820805 2.4868995751603522e-14 -0.8218556286381703
-		-1.776356839400252e-14 2.4868995751603529e-14 -1.162279376332785
-		-0.8218556286382368 2.8421709430404039e-14 -0.82185562863816086
+		1.2911546418012634 2.9940704715483805e-14 -1.2911546418012498
+		-2.1820935565106761e-14 2.9940704715483818e-14 -1.8259684055563106
+		-1.2911546418013002 3.5522101979836428e-14 -1.2911546418012343
+		-1.8259684055563861 1.8777910186778581e-14 7.5688186840251068e-14
+		-1.2911546418013391 2.0337183937207304e-15 1.2911546418013962
+		1.1667448021008976e-14 3.5522101979836415e-14 1.8259684055564609
+		1.2911546418012816 -3.5476788706318921e-15 1.2911546418014037
+		1.8259684055563314 -7.6105843307215973e-14 8.8246330685044469e-14
+		1.2911546418012634 2.9940704715483805e-14 -1.2911546418012498
+		-2.1820935565106761e-14 2.9940704715483818e-14 -1.8259684055563106
+		-1.2911546418013002 3.5522101979836428e-14 -1.2911546418012343
 		;
-createNode transform -n "R_Hand_Ctrl_GRP" -p "R_Arm_3_Ctrl";
-	rename -uid "14AE8C62-4A39-F63C-8AD6-E0BE028D4394";
-	setAttr ".t" -type "double3" -10.760995251061301 -4.7431220675339851 -2.4275181378126902 ;
-	setAttr ".r" -type "double3" -0.11795506861261949 -26.910557881713594 -107.86359235431205 ;
-	setAttr ".s" -type "double3" 1 1.0000000000000004 1.0000000000000002 ;
-createNode transform -n "R_Hand_Ctrl" -p "R_Hand_Ctrl_GRP";
-	rename -uid "E9E8037C-40B9-8978-69A3-F0A0F56A81F1";
-	setAttr ".t" -type "double3" -6.8480337529861623 8.4211260450329419 6.2154461916598169 ;
-	setAttr ".r" -type "double3" 26.100420325077014 -20.101810726947651 123.95970218477737 ;
-	setAttr ".s" -type "double3" 0.99999999999999967 1.0000000000000002 1 ;
-createNode nurbsCurve -n "R_Hand_CtrlShape" -p "R_Hand_Ctrl";
-	rename -uid "E776E6DB-4B7F-2143-C4E4-1C96BC501DDD";
-	setAttr -k off ".v";
-	setAttr ".ove" yes;
-	setAttr ".ovc" 9;
-	setAttr ".cc" -type "nurbsCurve" 
-		3 8 2 no 3
-		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
-		11
-		1.1932619457488884 1.3517674719459496 -0.78361162489113945
-		0.40965032085772962 1.3517674719460497 -1.1081941875543697
-		-0.3739613040334937 1.3517674719460142 -0.78361162489119496
-		-0.69854386669665425 1.3517674719460071 3.907985046680558e-14
-		-0.37396130403350081 1.3517674719460249 0.78361162489125891
-		0.40965032085770831 1.3517674719460036 1.1081941875544248
-		1.19326194574891 1.3517674719459996 0.78361162489128178
-		1.5178445084120844 1.3517674719459922 6.3948846218409105e-14
-		1.1932619457488884 1.3517674719459496 -0.78361162489113945
-		0.40965032085772962 1.3517674719460497 -1.1081941875543697
-		-0.3739613040334937 1.3517674719460142 -0.78361162489119496
-		;
-createNode transform -n "R_ClawHand_Ctrl_GRP_1" -p "R_Hand_Ctrl";
-	rename -uid "47B6C575-4597-88C3-F0C1-649EB2495CD8";
-	setAttr ".t" -type "double3" -12.287785168008813 -1.8096788100331274 -1.4758386697630861 ;
-	setAttr ".r" -type "double3" -0.69559107842990464 -32.501017743770305 -128.46211817106152 ;
-	setAttr ".s" -type "double3" 0.99999999999999956 0.99999999999999978 0.99999999999999978 ;
-createNode transform -n "R_ClawHand_Ctrl_1" -p "R_ClawHand_Ctrl_GRP_1";
-	rename -uid "9A84D041-4942-F407-DDB3-FA9ACD5B25E4";
-	setAttr ".t" -type "double3" -6.961687635068988 8.7976301269666131 6.2714085913116184 ;
-	setAttr ".r" -type "double3" 36.119451016515782 4.7831509691103777 61.468488961083175 ;
-	setAttr ".s" -type "double3" 1.0000000000000002 1 1.0000000000000002 ;
-createNode nurbsCurve -n "R_ClawHand_Ctrl_Shape1" -p "R_ClawHand_Ctrl_1";
-	rename -uid "A313ACAA-4093-5638-CC27-648AD996FDC3";
-	setAttr -k off ".v";
-	setAttr ".ove" yes;
-	setAttr ".ovc" 9;
-	setAttr ".cc" -type "nurbsCurve" 
-		3 8 2 no 3
-		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
-		11
-		0.08829590042369545 0.36041204296190554 -0.088295900423226492
-		1.1723955140041688e-13 0.36041204296187712 -0.12486925988058356
-		-0.088295900423498275 0.36041204296191265 -0.088295900423212281
-		-0.12486925988089442 0.36041204296187002 3.9790393202565732e-13
-		-0.088295900423484064 0.36041204296191975 0.088295900423972562
-		1.2256862191861766e-13 0.36041204296187002 0.12486925988140068
-		0.088295900423761176 0.3604120429618487 0.088295900424015195
-		0.12486925988113423 0.36041204296187002 3.9790393202565732e-13
-		0.08829590042369545 0.36041204296190554 -0.088295900423226492
-		1.1723955140041688e-13 0.36041204296187712 -0.12486925988058356
-		-0.088295900423498275 0.36041204296191265 -0.088295900423212281
-		;
-createNode transform -n "R_ClawHand_Ctrl_GRP_2" -p "R_Hand_Ctrl";
-	rename -uid "06E7D773-49E4-87FB-A916-EA800B027059";
-	setAttr ".t" -type "double3" -12.287785168008813 -1.8096788100331274 -1.4758386697630861 ;
-	setAttr ".r" -type "double3" -0.69559107842990464 -32.501017743770305 -128.46211817106152 ;
-	setAttr ".s" -type "double3" 0.99999999999999956 0.99999999999999978 0.99999999999999978 ;
-createNode transform -n "R_ClawHand_Ctrl_2" -p "R_ClawHand_Ctrl_GRP_2";
-	rename -uid "45AEC963-4F03-7237-11AA-44A10905F88F";
-	setAttr ".t" -type "double3" -6.9747357046814278 8.3347985595977168 6.2455709905957164 ;
-	setAttr ".r" -type "double3" 28.669234511257546 -22.08202902720754 -256.85359818783769 ;
-	setAttr ".s" -type "double3" 1.0000000000000002 1 1.0000000000000002 ;
-createNode nurbsCurve -n "R_ClawHand_Ctrl_Shape2" -p "R_ClawHand_Ctrl_2";
-	rename -uid "A407A7DF-4804-E668-0573-E3A629340345";
-	setAttr -k off ".v";
-	setAttr ".ove" yes;
-	setAttr ".ovc" 9;
-	setAttr ".cc" -type "nurbsCurve" 
-		3 8 2 no 3
-		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
-		11
-		0.08831857511085435 0.25484445956907159 -0.088318575110840139
-		-1.1368683772161626e-13 0.2548444595690787 -0.12490132673126933
-		-0.088318575111074618 0.2548444595690858 -0.088318575110836586
-		-0.12490132673146828 0.25484445956912133 1.1368683772161626e-13
-		-0.088318575111074618 0.25484445956907159 0.088318575111088829
-		-1.0658141036401524e-13 0.25484445956907159 0.12490132673151802
-		0.088318575110861455 0.2548444595690787 0.088318575111117251
-		0.12490132673131907 0.25484445956912843 1.1723955140041676e-13
-		0.08831857511085435 0.25484445956907159 -0.088318575110840139
-		-1.1368683772161626e-13 0.2548444595690787 -0.12490132673126933
-		-0.088318575111074618 0.2548444595690858 -0.088318575110836586
-		;
-createNode transform -n "R_ClawHand_Ctrl_GRP_3" -p "R_Hand_Ctrl";
-	rename -uid "EFCD1FC3-4FF0-7ABA-B19D-33A9A275BD8C";
-	setAttr ".t" -type "double3" -0.41762931170475071 0.076923542070873152 -0.08478927986652729 ;
-	setAttr ".r" -type "double3" -16.278031901900913 17.787499719478948 -6.992463743972432 ;
-	setAttr ".s" -type "double3" 1.0000000000000002 0.99999999999999956 1 ;
-createNode transform -n "R_ClawHand_Ctrl_3" -p "R_ClawHand_Ctrl_GRP_3";
-	rename -uid "CD632223-45F6-4861-D773-4EA3F9B2D54C";
-	setAttr ".rp" -type "double3" 0 0 -8.8817841970012523e-16 ;
-	setAttr ".sp" -type "double3" 0 0 -8.8817841970012523e-16 ;
-createNode nurbsCurve -n "R_ClawHand_Ctrl_Shape3" -p "R_ClawHand_Ctrl_3";
-	rename -uid "51B1913D-42F2-1D91-C1BD-C39451C497B3";
-	setAttr -k off ".v";
-	setAttr ".ove" yes;
-	setAttr ".ovc" 9;
-	setAttr ".cc" -type "nurbsCurve" 
-		3 8 2 no 3
-		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
-		11
-		0.12971090094576734 0.29438405383638216 -0.12971090094568652
-		3.5527136788005079e-14 0.29438405383640348 -0.18343891530503012
-		-0.12971090094574603 0.2943840538363573 -0.12971090094568385
-		-0.18343891530502568 0.29438405383641059 3.4638958368304953e-14
-		-0.12971090094568208 0.29438405383639282 0.12971090094576646
-		5.6843418860808128e-14 0.29438405383644967 0.18343891530512604
-		0.12971090094576732 0.29438405383635008 0.12971090094576909
-		0.18343891530513934 0.2943840538364389 5.3290705182007609e-14
-		0.12971090094576734 0.29438405383638216 -0.12971090094568652
-		3.5527136788005079e-14 0.29438405383640348 -0.18343891530503012
-		-0.12971090094574603 0.2943840538363573 -0.12971090094568385
-		;
-createNode transform -n "R_Arm_Base_IK_Ctrl_GRP" -p "R_ArmClav_Ctrl";
-	rename -uid "559BFDD0-45E7-9C7C-58D3-DBB60C421337";
-	setAttr ".t" -type "double3" -5.8758894587284294 -7.6386748936733904 -1.6955865381234625 ;
-	setAttr ".r" -type "double3" -3.0374069141483533 -30.343964807603527 -61.491734146713874 ;
-	setAttr ".s" -type "double3" 1.0000000000000004 1.0000000000000002 1 ;
-	setAttr ".rp" -type "double3" -2.9878592491149916 8.8966331481933612 4.1910867691040039 ;
-	setAttr ".rpt" -type "double3" 8.8637565355549146 -0.63579795144438433 -2.4954967527454519 ;
-	setAttr ".sp" -type "double3" -2.9878592491149902 8.8966331481933594 4.1910867691040039 ;
-	setAttr ".spt" -type "double3" -1.332267629550189e-15 1.7763568394002513e-15 0 ;
-createNode transform -n "R_Arm_Base_IK_Ctrl" -p "R_Arm_Base_IK_Ctrl_GRP";
-	rename -uid "57EB747C-4126-4A59-13C3-E6804A100C8C";
-	setAttr ".t" -type "double3" -2.9878591392068925 8.8966330048912852 4.1910866432438665 ;
-	setAttr ".r" -type "double3" 30.578588355382124 4.9518655815181489 76.638986202192882 ;
-	setAttr ".s" -type "double3" 1 1.0000000000000004 1.0000000000000007 ;
-createNode nurbsCurve -n "R_Arm_Base_IK_CtrlShape" -p "R_Arm_Base_IK_Ctrl";
-	rename -uid "1248C9F1-4115-FC6D-1D90-22BB60C6A9C6";
+createNode transform -n "R_Arm_IK_Ctrl_GRP" -p "R_ArmClav_Ctrl";
+	rename -uid "D6C5D06B-4BD1-0A85-60A1-E3AAA21B2070";
+createNode transform -n "R_Arm_IK_Main_GRP" -p "R_Arm_IK_Ctrl_GRP";
+	rename -uid "3B9F5C46-4B35-2DE5-9F6C-44BDA7E81883";
+	setAttr ".t" -type "double3" -5.8758894587284303 -7.6386748936733921 -1.6955865381234627 ;
+	setAttr ".r" -type "double3" -3.0374069141483591 -30.34396480760352 -61.491734146713874 ;
+	setAttr ".s" -type "double3" 1.0000000000000007 1.0000000000000004 1 ;
+createNode transform -n "R_Arm_PV_CTRL_GRP" -p "R_Arm_IK_Main_GRP";
+	rename -uid "5E4F366B-4530-C392-18AB-12B7F28849E6";
+createNode transform -n "R_Arm_PV_CTRL_OFFSET_GRP" -p "R_Arm_PV_CTRL_GRP";
+	rename -uid "5DD7668E-46F9-3226-DC64-F496644D5514";
+	setAttr ".t" -type "double3" 3 0 0 ;
+createNode transform -n "R_Arm_PV_CTRL" -p "R_Arm_PV_CTRL_OFFSET_GRP";
+	rename -uid "D06D44D6-4E46-B19F-CE21-D0973D601ED1";
+	addAttr -ci true -sn "Follow" -ln "Follow" -min 0 -max 4 -en "Transform:Cog:World:Clav:IK_Jnt" 
+		-at "enum";
+	setAttr -l on -k off ".v";
+	setAttr ".t" -type "double3" -1.7763568394002505e-15 4.4408920985006262e-16 4.4408920985006262e-16 ;
+	setAttr -l on -k off ".rx";
+	setAttr -l on -k off ".ry";
+	setAttr -l on -k off ".rz";
+	setAttr ".s" -type "double3" 0.99999999999999989 0.99999999999999978 0.99999999999999978 ;
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+	setAttr ".rp" -type "double3" -3.5527136788005001e-15 -8.8817841970012504e-16 0 ;
+	setAttr ".sp" -type "double3" -3.5527136788005009e-15 -8.8817841970012523e-16 0 ;
+	setAttr ".spt" -type "double3" 7.8886090522101172e-31 1.9721522630525291e-31 0 ;
+	setAttr -k on ".Follow" 4;
+createNode nurbsCurve -n "R_Arm_PV_CTRLShape" -p "R_Arm_PV_CTRL";
+	rename -uid "81285C38-4EA6-BDFE-4F41-15871EBEF978";
 	setAttr -k off ".v";
 	setAttr ".ove" yes;
 	setAttr ".ovc" 13;
@@ -1158,104 +1051,26 @@ createNode nurbsCurve -n "R_Arm_Base_IK_CtrlShape" -p "R_Arm_Base_IK_Ctrl";
 		3 8 2 no 3
 		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
 		11
-		0.78361162489122449 4.7982373409884731e-17 -0.7836116248912246
-		6.7857323231109122e-17 6.7857323231109122e-17 -1.1081941875543877
-		-0.78361162489122449 4.7982373409884719e-17 -0.78361162489122438
-		-1.1081941875543881 3.5177356190060272e-33 -5.7448982375248304e-17
-		-0.78361162489122449 -4.7982373409884725e-17 0.78361162489122449
-		-1.1100856969603225e-16 -6.7857323231109171e-17 1.1081941875543884
-		0.78361162489122449 -4.7982373409884719e-17 0.78361162489122438
-		1.1081941875543881 -9.2536792101100989e-33 1.511240500779959e-16
-		0.78361162489122449 4.7982373409884731e-17 -0.7836116248912246
-		6.7857323231109122e-17 6.7857323231109122e-17 -1.1081941875543877
-		-0.78361162489122449 4.7982373409884719e-17 -0.78361162489122438
+		0.36127562780102407 0.99907033244907073 -0.31532958774337744
+		0.076065537965730845 0.12075731103758644 -0.25376846065459319
+		0.048179300313274886 -0.34904303450970819 -1.0506864767431365
+		-0.058164742808530137 -0.25044262861550315 -0.13660921756682842
+		-0.36127562780102923 -0.99907033244906773 0.31532958774337777
+		-0.076065537965740809 -0.12075731103758323 0.25376846065459224
+		-0.048179300313280327 0.34904303450971019 1.0506864767431368
+		0.058164742808520971 0.25044262861550637 0.1366092175668259
+		0.36127562780102407 0.99907033244907073 -0.31532958774337744
+		0.076065537965730845 0.12075731103758644 -0.25376846065459319
+		0.048179300313274886 -0.34904303450970819 -1.0506864767431365
 		;
-createNode transform -n "R_Arm_PV_GRP" -p "R_Arm_Base_IK_Ctrl";
-	rename -uid "783D29F8-454C-4FBE-07B9-16B4494C6F7C";
-	setAttr ".t" -type "double3" -7.573878826333992 -6.7466053589880319 -1.6620060062237372 ;
-	setAttr ".r" -type "double3" -3.0202275466329507 -30.805375036005685 -74.452283600725352 ;
-	setAttr ".s" -type "double3" 0.99999999999999956 0.99999999999999989 0.99999999999999933 ;
-	setAttr ".rp" -type "double3" -4.2770876884460094 9.5188579559326438 5.4897370338439799 ;
-	setAttr ".rpt" -type "double3" 12.045181802962421 -0.89688084238506116 -3.4022569591812912 ;
-	setAttr ".sp" -type "double3" -4.2770876884460112 9.5188579559326456 5.4897370338439835 ;
-	setAttr ".spt" -type "double3" 1.7763568394002402e-15 -1.7763568394002479e-15 -3.5527136788004702e-15 ;
-createNode transform -n "R_Arm_Offset_GrP" -p "R_Arm_PV_GRP";
-	rename -uid "FF363528-45C4-9FA4-36DF-FA8A22B763B1";
-	setAttr ".t" -type "double3" 0 1.7135993512098029 0 ;
-	setAttr ".r" -type "double3" 24.669965745662136 -15.217573092303279 62.840010639744804 ;
-	setAttr ".rp" -type "double3" -4.2640089988708496 9.2693395614624023 4.9727087020874023 ;
-	setAttr ".rpt" -type "double3" 2.9309887850104133e-14 -4.6185277824406512e-14 -9.7699626167013776e-15 ;
-	setAttr ".sp" -type "double3" -4.2640089988708496 9.2693395614624023 4.9727087020874023 ;
-createNode transform -n "R_Arm_IK_PV_Ctrl" -p "R_Arm_Offset_GrP";
-	rename -uid "D0CD57B4-456B-DAD3-A992-178F9BA998D3";
-	setAttr ".t" -type "double3" -4.2640102997014138 9.2693404680522828 4.972706164924702 ;
-	setAttr ".r" -type "double3" 24.277345233313074 -8.82349260534024 103.13127579264408 ;
-	setAttr ".s" -type "double3" 1 1.0000000000000011 1.0000000000000013 ;
-createNode nurbsCurve -n "R_Arm_IK_PV_CtrlShape" -p "R_Arm_IK_PV_Ctrl";
-	rename -uid "21E53654-40A5-C68A-449D-55AA8EF637A6";
-	setAttr -k off ".v";
-	setAttr ".ove" yes;
-	setAttr ".ovc" 13;
-	setAttr ".cc" -type "nurbsCurve" 
-		3 8 2 no 3
-		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
-		11
-		0.78361162489122449 4.7982373409884731e-17 -0.7836116248912246
-		-7.381365070180148e-16 -1.4869226603932539e-15 -0.17392192368671464
-		-0.78361162489122449 4.7982373409884719e-17 -0.78361162489122438
-		-0.17392192368671494 -1.4975723067504788e-15 -3.8340921992384908e-16
-		-0.78361162489122449 -4.7982373409884725e-17 0.78361162489122449
-		-7.6620803142158764e-16 -1.5082219531077033e-15 0.17392192368671458
-		0.78361162489122449 -4.7982373409884719e-17 0.78361162489122438
-		0.17392192368671425 -1.4975723067504788e-15 -3.5067540536243736e-16
-		0.78361162489122449 4.7982373409884731e-17 -0.7836116248912246
-		-7.381365070180148e-16 -1.4869226603932539e-15 -0.17392192368671464
-		-0.78361162489122449 4.7982373409884719e-17 -0.78361162489122438
-		;
-createNode transform -n "R_Arm_Ctrl_GRP" -p "R_Arm_IK_PV_Ctrl";
-	rename -uid "2A08DFFC-4C0F-D00C-7616-BC95B22B1437";
-	setAttr ".t" -type "double3" -6.6346434467483713 10.672081318365715 -2.3712313158117797 ;
-	setAttr ".r" -type "double3" -0.34462907474116583 -27.613976480616746 -176.92469373093616 ;
-	setAttr ".s" -type "double3" 0.99999999999999956 0.99999999999999867 0.99999999999999878 ;
-	setAttr ".rp" -type "double3" -5.8704180717468235 8.7754840850829954 5.7199769020080478 ;
-	setAttr ".rpt" -type "double3" 14.160259783478429 -17.152541130108553 -3.4194324701474996 ;
-	setAttr ".sp" -type "double3" -5.8704180717468262 8.7754840850830078 5.7199769020080566 ;
-	setAttr ".spt" -type "double3" 2.6645352591003733e-15 -1.2434497875801722e-14 -8.8817841970012334e-15 ;
-createNode transform -n "R_Arm_Ctrl" -p "R_Arm_Ctrl_GRP";
-	rename -uid "10A8A58B-406C-85AB-7E0C-9C9F0A882C6B";
-	setAttr ".t" -type "double3" -5.870418184093146 8.775483735832557 5.7199769337263007 ;
-	setAttr ".r" -type "double3" 25.177054432959949 -10.084112571646347 105.00980924555475 ;
-	setAttr ".s" -type "double3" 0.99999999999999978 1.0000000000000009 1.0000000000000009 ;
-createNode nurbsCurve -n "R_Arm_CtrlShape" -p "R_Arm_Ctrl";
-	rename -uid "6F76401F-4F3C-1293-FF69-3992BE4FC8C0";
-	setAttr -k off ".v";
-	setAttr ".ove" yes;
-	setAttr ".ovc" 13;
-	setAttr ".cc" -type "nurbsCurve" 
-		3 8 2 no 3
-		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
-		11
-		0.78361162489122449 4.7982373409884731e-17 -0.7836116248912246
-		6.7857323231109122e-17 6.7857323231109122e-17 -1.1081941875543877
-		-0.78361162489122449 4.7982373409884719e-17 -0.78361162489122438
-		-1.1081941875543881 3.5177356190060272e-33 -5.7448982375248304e-17
-		-0.78361162489122449 -4.7982373409884725e-17 0.78361162489122449
-		-1.1100856969603225e-16 -6.7857323231109171e-17 1.1081941875543884
-		0.78361162489122449 -4.7982373409884719e-17 0.78361162489122438
-		1.1081941875543881 -9.2536792101100989e-33 1.511240500779959e-16
-		0.78361162489122449 4.7982373409884731e-17 -0.7836116248912246
-		6.7857323231109122e-17 6.7857323231109122e-17 -1.1081941875543877
-		-0.78361162489122449 4.7982373409884719e-17 -0.78361162489122438
-		;
-createNode ikHandle -n "R_Arm_ikHandle1" -p "R_Arm_Ctrl";
-	rename -uid "C8D92FCC-4C0C-1CB6-9342-4FB0F73CAB96";
-	setAttr ".t" -type "double3" -7.3232678587942246e-08 -2.5923039359554423e-07 -5.3401243427231293e-09 ;
-	setAttr ".r" -type "double3" -10.479308842847129 -76.364703561625845 -97.664733678162591 ;
-	setAttr ".s" -type "double3" 0.99999999999999922 1 0.99999999999999911 ;
-	setAttr ".roc" yes;
-createNode poleVectorConstraint -n "R_Arm_ikHandle1_poleVectorConstraint1" -p "R_Arm_ikHandle1";
-	rename -uid "A8DB97DA-4B0C-C1C1-AA52-39970810E143";
-	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "nurbsCircle1W0" -dv 1 -min 0 -at "double";
+createNode parentConstraint -n "R_Arm_PV_CTRL_GRP_parentConstraint1" -p "R_Arm_PV_CTRL_GRP";
+	rename -uid "8A4041D3-4B52-D9AD-76C7-BAAB73973248";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "WorldTransform_CtrlW0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "Cog_CtrlW1" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w2" -ln "Bear_ModelW2" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w3" -ln "R_ArmClav_CtrlW3" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w4" -ln "R_Arm_IK_CTRLW4" -dv 1 -min 0 -at "double";
 	setAttr -k on ".nds";
 	setAttr -k off ".v";
 	setAttr -k off ".tx";
@@ -1268,11 +1083,376 @@ createNode poleVectorConstraint -n "R_Arm_ikHandle1_poleVectorConstraint1" -p "R
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".rst" -type "double3" 2.446248845125945 0.77917818117459214 0.030237557477782229 ;
+	setAttr -s 5 ".tg";
+	setAttr ".tg[0].tot" -type "double3" -0.52578656274852187 1.2304127548532047 0.17876931057294987 ;
+	setAttr ".tg[0].tor" -type "double3" 31.193045640736937 -1.7689897434210355 106.73857734856244 ;
+	setAttr ".tg[1].tot" -type "double3" -1.1982382775579228 4.3956840520238609 -3.6437194864653502 ;
+	setAttr ".tg[1].tor" -type "double3" -58.470893575229226 10.753090898728322 88.714516619648606 ;
+	setAttr ".tg[2].tot" -type "double3" -4.1459323864797604 2.05185991272044 1.5974613769586936 ;
+	setAttr ".tg[2].tor" -type "double3" 31.193045640736937 -1.7689897434210355 106.73857734856244 ;
+	setAttr ".tg[3].tot" -type "double3" -0.33892266903836887 2.1253816707869841 -0.062067240158238057 ;
+	setAttr ".tg[3].tor" -type "double3" 2.7059208006571622 9.3575615801137406 42.489151267753563 ;
+	setAttr ".tg[4].tot" -type "double3" 2.5149267832905204 0.5245008639387958 -1.6541533390346341 ;
+	setAttr ".tg[4].tor" -type "double3" 31.193045640736937 -1.7689897434210355 106.73857734856244 ;
+	setAttr ".lr" -type "double3" 31.193045640736937 -1.7689897434210353 106.73857734856244 ;
+	setAttr ".rst" -type "double3" -4.2988160315182542 9.2788224181243208 4.9078327580523951 ;
+	setAttr ".rsrr" -type "double3" 31.19304564073693 -1.7689897434210404 106.73857734856247 ;
 	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+	setAttr -k on ".w2";
+	setAttr -k on ".w3";
+	setAttr -k on ".w4";
+createNode scaleConstraint -n "R_Arm_PV_CTRL_GRP_scaleConstraint1" -p "R_Arm_PV_CTRL_GRP";
+	rename -uid "28324BD1-4BBA-C1B2-9682-5597E85C620D";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "WorldTransform_CtrlW0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "Cog_CtrlW1" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w2" -ln "Bear_ModelW2" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w3" -ln "R_ArmClav_CtrlW3" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w4" -ln "R_Arm_IK_CTRLW4" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 5 ".tg";
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+	setAttr -k on ".w2";
+	setAttr -k on ".w3";
+	setAttr -k on ".w4";
+createNode transform -n "R_Arm_IK_CTRL_GRP" -p "R_Arm_IK_Main_GRP";
+	rename -uid "B2B9F1AF-4822-3781-6608-C98E4926266D";
+createNode transform -n "R_Arm_IK_CTRL" -p "R_Arm_IK_CTRL_GRP";
+	rename -uid "01DCC254-4934-702D-CA2C-9B872E185F7C";
+	addAttr -ci true -sn "Follow" -ln "Follow" -min 0 -max 3 -en "Transform:Cog:World:Clav" 
+		-at "enum";
+	setAttr -l on -k off ".v";
+	setAttr ".t" -type "double3" 0.456509145836623 -3.5527136788005009e-15 0 ;
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+	setAttr -k on ".Follow";
+createNode nurbsCurve -n "R_Arm_IK_CTRLShape" -p "R_Arm_IK_CTRL";
+	rename -uid "A005CB8E-4C6F-B8E6-CF7F-71AA698C5525";
+	setAttr -k off ".v";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 13;
+	setAttr ".cc" -type "nurbsCurve" 
+		3 8 2 no 3
+		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
+		11
+		-0.31563848053627991 -1.1754313623150654 -1.2897174999384375
+		-0.96457583895754295 1.3249156495446557e-15 -1.4880293069882438
+		-1.0484777528548832 1.1754313623150667 -0.8146737272129736
+		-0.51819561897629929 1.6623109742246505 0.33590667305461719
+		0.3156384805362798 1.1754313623150665 1.2897174999384375
+		0.96457583895754306 1.5175903985686038e-15 1.4880293069882444
+		1.0484777528548832 -1.1754313623150658 0.81467372721297382
+		0.51819561897629962 -1.6623109742246505 -0.33590667305461536
+		-0.31563848053627991 -1.1754313623150654 -1.2897174999384375
+		-0.96457583895754295 1.3249156495446557e-15 -1.4880293069882438
+		-1.0484777528548832 1.1754313623150667 -0.8146737272129736
+		;
+createNode ikHandle -n "ikHandle2" -p "R_Arm_IK_CTRL";
+	rename -uid "99338176-4C21-B6A4-F77A-C590EDB057E9";
+	setAttr ".v" no;
+	setAttr ".roc" yes;
+createNode poleVectorConstraint -n "ikHandle2_poleVectorConstraint1" -p "ikHandle2";
+	rename -uid "5E6558B1-4EED-C058-DEB0-10B7834B329A";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "R_Arm_PV_CTRLW0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr ".rst" -type "double3" -2.1745611894161034 3.2537066293294963 0.80935548627739262 ;
+	setAttr -k on ".w0";
+createNode parentConstraint -n "R_Arm_IK_CTRL_GRP_parentConstraint1" -p "R_Arm_IK_CTRL_GRP";
+	rename -uid "EBE65E1C-4A1B-B8CF-65F5-F197B97AC9E1";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "WorldTransform_CtrlW0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "Cog_CtrlW1" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w2" -ln "Bear_ModelW2" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w3" -ln "R_ArmClav_CtrlW3" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 4 ".tg";
+	setAttr ".tg[0].tot" -type "double3" -0.77468441721079317 1.1785038322693171 0.34247794009362154 ;
+	setAttr ".tg[1].tot" -type "double3" -2.4231243697212093 4.2705324838274157 -5.5231752241380239 ;
+	setAttr ".tg[1].tor" -type "double3" 89.999999999999972 -84.019701864368301 -93.086101517260644 ;
+	setAttr ".tg[2].tot" -type "double3" -5.9952690800544746 1.6661712716282597 2.8138333552607362 ;
+	setAttr ".tg[3].tot" -type "double3" -2.1630487978776243 4.5701106799543911 0.11694417971562743 ;
+	setAttr ".tg[3].tor" -type "double3" -3.037406914148459 -30.343964807603527 -61.491734146713867 ;
+	setAttr ".rst" -type "double3" -6.8137428148087755 8.7543215541855304 6.5619860970870301 ;
+	setAttr ".rsrr" -type "double3" 9.3428793767990803e-15 8.9453100416161419e-16 6.4605016967227689e-16 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+	setAttr -k on ".w2";
+	setAttr -k on ".w3";
+createNode scaleConstraint -n "R_Arm_IK_CTRL_GRP_scaleConstraint1" -p "R_Arm_IK_CTRL_GRP";
+	rename -uid "EE31F175-482C-7C3C-3F93-E78C94B98DDF";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "WorldTransform_CtrlW0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "Cog_CtrlW1" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w2" -ln "Bear_ModelW2" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w3" -ln "R_ArmClav_CtrlW3" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 4 ".tg";
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+	setAttr -k on ".w2";
+	setAttr -k on ".w3";
+createNode transform -n "R_Arm_IK_Base_CTRL_GRP" -p "R_Arm_IK_Main_GRP";
+	rename -uid "44AA371B-442A-EF2A-3364-3C8661776D40";
+createNode transform -n "R_Arm_IK_Base_CTRL" -p "R_Arm_IK_Base_CTRL_GRP";
+	rename -uid "2A72B5AF-462A-B413-625D-30AADCA1F010";
+	addAttr -ci true -sn "Follow" -ln "Follow" -min 0 -max 3 -en "Transform:Cog:World:Clav" 
+		-at "enum";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".rx";
+	setAttr -l on -k off ".ry";
+	setAttr -l on -k off ".rz";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+	setAttr -k on ".Follow" 3;
+createNode nurbsCurve -n "R_Arm_IK_Base_CTRLShape" -p "R_Arm_IK_Base_CTRL";
+	rename -uid "04C84927-4660-46E8-1DB3-F3AC00E10AF7";
+	setAttr -k off ".v";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 13;
+	setAttr ".cc" -type "nurbsCurve" 
+		3 8 2 no 3
+		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
+		11
+		-0.11082650736815286 0.74766874945126538 -0.81043400945906108
+		-0.45874893112263193 5.0878005207490953e-16 -1.0087833144551765
+		-0.5379424527496337 -0.74766874945126527 -0.61620103533913384
+		-0.30201658133214887 -1.0573632856365098 0.13734345313023169
+		0.11082650736815267 -0.74766874945126527 0.81043400945906097
+		0.45874893112263149 2.9748722344286128e-16 1.0087833144551781
+		0.53794245274963359 0.74766874945126527 0.61620103533913406
+		0.3020165813321487 1.0573632856365098 -0.1373434531302318
+		-0.11082650736815286 0.74766874945126538 -0.81043400945906108
+		-0.45874893112263193 5.0878005207490953e-16 -1.0087833144551765
+		-0.5379424527496337 -0.74766874945126527 -0.61620103533913384
+		;
+createNode parentConstraint -n "R_Arm_IK_Base_CTRL_GRP_parentConstraint1" -p "R_Arm_IK_Base_CTRL_GRP";
+	rename -uid "3977A219-4E92-0C8F-41B4-CFA56D6E9541";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "WorldTransform_CtrlW0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "Cog_CtrlW1" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w2" -ln "Bear_ModelW2" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w3" -ln "R_ArmClav_CtrlW3" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 4 ".tg";
+	setAttr ".tg[0].tot" -type "double3" -0.39604347839443049 1.1925881447755171 0.1078342156209614 ;
+	setAttr ".tg[1].tot" -type "double3" -0.69240265130486867 3.9879127242168204 -2.714241977350595 ;
+	setAttr ".tg[1].tor" -type "double3" 89.999999999999972 -84.019701864368301 -93.086101517260644 ;
+	setAttr ".tg[2].tot" -type "double3" -3.1819279070038196 1.7708191641452977 1.0704063155949415 ;
+	setAttr ".tg[3].tot" -type "double3" 7.769846673610914e-06 0.62216009581766407 3.4318468866700869e-06 ;
+	setAttr ".tg[3].tor" -type "double3" -3.037406914148459 -30.343964807603527 -61.491734146713867 ;
+	setAttr ".lr" -type "double3" -3.1805546814635168e-15 7.9513867036587919e-15 -2.2069531490250797e-31 ;
+	setAttr ".rst" -type "double3" -2.9878591392068881 8.8966330048912887 4.1910866432438647 ;
+	setAttr ".rsrr" -type "double3" 9.3428793767990803e-15 8.9453100416161419e-16 6.4605016967227689e-16 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+	setAttr -k on ".w2";
+	setAttr -k on ".w3";
+createNode scaleConstraint -n "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1" -p "R_Arm_IK_Base_CTRL_GRP";
+	rename -uid "A8E8AE77-4074-7990-D0F0-4AA89D3A5522";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "WorldTransform_CtrlW0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "Cog_CtrlW1" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w2" -ln "Bear_ModelW2" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w3" -ln "R_ArmClav_CtrlW3" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 4 ".tg";
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+	setAttr -k on ".w2";
+	setAttr -k on ".w3";
+createNode transform -n "R_Hand_Ctrl_GRP" -p "R_ArmClav_Ctrl_GRP";
+	rename -uid "14AE8C62-4A39-F63C-8AD6-E0BE028D4394";
+	setAttr ".t" -type "double3" -1.396068156080994 -0.0022783935391248455 1.1243122527777729 ;
+	setAttr ".s" -type "double3" 1.0000000000000004 1.0000000000000004 1.0000000000000004 ;
+	setAttr ".rp" -type "double3" -6.9616873709427631 8.7976299265775282 6.2714083524311546 ;
+	setAttr ".sp" -type "double3" -6.9616873709427605 8.7976299265775246 6.2714083524311519 ;
+	setAttr ".spt" -type "double3" -2.6645352591003781e-15 3.5527136788005041e-15 2.6645352591003781e-15 ;
+createNode transform -n "R_Hand_Ctrl" -p "R_Hand_Ctrl_GRP";
+	rename -uid "E9E8037C-40B9-8978-69A3-F0A0F56A81F1";
+	setAttr ".rp" -type "double3" -6.8480337529861606 8.4211260450329402 6.2154461916598169 ;
+	setAttr ".sp" -type "double3" -6.8480337529861606 8.4211260450329402 6.2154461916598169 ;
+createNode nurbsCurve -n "R_Hand_CtrlShape" -p "R_Hand_Ctrl";
+	rename -uid "E776E6DB-4B7F-2143-C4E4-1C96BC501DDD";
+	setAttr -k off ".v";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 9;
+	setAttr ".cc" -type "nurbsCurve" 
+		3 8 2 no 3
+		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
+		11
+		-8.7877286722029133 8.5109485708815225 6.5231994731419167
+		-8.5510637930375673 7.903913207069535 5.9801535996644617
+		-7.9655930210998562 7.2902312338185142 5.9845614974684596
+		-7.3742771942180152 7.0293892280749875 6.5338410798019035
+		-7.1235011041335561 7.2741848991669071 7.3062318168684772
+		-7.3601659832990158 7.8812202629788848 7.8492776903459287
+		-7.9456367552366718 8.4949022362299136 7.8448697925419335
+		-8.5369525821185022 8.7557442419734599 7.2955902102085028
+		-8.7877286722029133 8.5109485708815225 6.5231994731419167
+		-8.5510637930375673 7.903913207069535 5.9801535996644617
+		-7.9655930210998562 7.2902312338185142 5.9845614974684596
+		;
+createNode transform -n "R_ClawHand_Ctrl_GRP_1" -p "R_Hand_Ctrl";
+	rename -uid "47B6C575-4597-88C3-F0C1-649EB2495CD8";
+	setAttr ".t" -type "double3" 0.00015933410721982733 0.067007273344148091 0.19048854264949805 ;
+	setAttr ".rp" -type "double3" -7.0057365402845582 8.7359070645695489 6.1656521762833094 ;
+	setAttr ".sp" -type "double3" -7.0057365402845582 8.7359070645695489 6.1656521762833094 ;
+createNode transform -n "R_ClawHand_Ctrl_1" -p "R_ClawHand_Ctrl_GRP_1";
+	rename -uid "9A84D041-4942-F407-DDB3-FA9ACD5B25E4";
+	setAttr ".rp" -type "double3" -7.0057364379112395 8.7359069060417376 6.1656523208315992 ;
+	setAttr ".sp" -type "double3" -7.0057364379112395 8.7359069060417376 6.1656523208315992 ;
+createNode nurbsCurve -n "R_ClawHand_Ctrl_Shape1" -p "R_ClawHand_Ctrl_1";
+	rename -uid "A313ACAA-4093-5638-CC27-648AD996FDC3";
+	setAttr -k off ".v";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 9;
+	setAttr ".cc" -type "nurbsCurve" 
+		3 8 2 no 3
+		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
+		11
+		-7.4527362779830604 8.981018102618469 6.259475719119199
+		-7.477201833804779 8.8940312569084696 6.2283549558675286
+		-7.4667371512827412 8.8049934839547834 6.2614690323422861
+		-7.4274722995122762 8.7660619035902201 6.3394201716500405
+		-7.382408096136114 8.8000421075877266 6.4165456535867547
+		-7.3579425403142888 8.8870289532977456 6.4476664168384508
+		-7.3684072228363444 8.9760667262514566 6.4145523403636879
+		-7.4076720746067952 9.0149983066159969 6.3366012010559167
+		-7.4527362779830604 8.981018102618469 6.259475719119199
+		-7.477201833804779 8.8940312569084696 6.2283549558675286
+		-7.4667371512827412 8.8049934839547834 6.2614690323422861
+		;
+createNode transform -n "R_ClawHand_Ctrl_GRP_2" -p "R_Hand_Ctrl";
+	rename -uid "06E7D773-49E4-87FB-A916-EA800B027059";
+	setAttr ".rp" -type "double3" -7.0477822629990508 8.2036343029894692 6.322822240457679 ;
+	setAttr ".sp" -type "double3" -7.0477822629990508 8.2036343029894692 6.322822240457679 ;
+createNode transform -n "R_ClawHand_Ctrl_2" -p "R_ClawHand_Ctrl_GRP_2";
+	rename -uid "45AEC963-4F03-7237-11AA-44A10905F88F";
+	setAttr ".rp" -type "double3" -7.0477820100760527 8.2036343206935527 6.3228224334542702 ;
+	setAttr ".sp" -type "double3" -7.0477820100760527 8.2036343206935527 6.3228224334542702 ;
+createNode nurbsCurve -n "R_ClawHand_Ctrl_Shape2" -p "R_ClawHand_Ctrl_2";
+	rename -uid "A407A7DF-4804-E668-0573-E3A629340345";
+	setAttr -k off ".v";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 9;
+	setAttr ".cc" -type "nurbsCurve" 
+		3 8 2 no 3
+		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
+		11
+		-7.3215696723408881 8.2064468706648146 6.3975114255915937
+		-7.322791096454969 8.1345103179860327 6.3345661403227176
+		-7.2843422412363941 8.0470563740253649 6.3311075793708058
+		-7.2287459246145289 7.9953143730719685 6.389161720835201
+		-7.1885697148483612 8.0095940775399761 6.4747212359979436
+		-7.1873482907342865 8.0815306302187562 6.5376665212668232
+		-7.2257971459528569 8.1689845741794187 6.5411250822187696
+		-7.2813934625748313 8.2207265751328507 6.4830709407543967
+		-7.3215696723408881 8.2064468706648146 6.3975114255915937
+		-7.322791096454969 8.1345103179860327 6.3345661403227176
+		-7.2843422412363941 8.0470563740253649 6.3311075793708058
+		;
+createNode transform -n "R_ClawHand_Ctrl_GRP_3" -p "R_Hand_Ctrl";
+	rename -uid "EFCD1FC3-4FF0-7ABA-B19D-33A9A275BD8C";
+	setAttr ".rp" -type "double3" -6.7194265399780191 7.8235953704817351 6.2052123092946285 ;
+	setAttr ".sp" -type "double3" -6.7194265399780191 7.8235953704817351 6.2052123092946285 ;
+createNode transform -n "R_ClawHand_Ctrl_3" -p "R_ClawHand_Ctrl_GRP_3";
+	rename -uid "CD632223-45F6-4861-D773-4EA3F9B2D54C";
+	setAttr ".rp" -type "double3" -6.7194265399780191 7.8235953704817351 6.2052123092946267 ;
+	setAttr ".sp" -type "double3" -6.7194265399780191 7.8235953704817351 6.2052123092946267 ;
+createNode nurbsCurve -n "R_ClawHand_Ctrl_Shape3" -p "R_ClawHand_Ctrl_3";
+	rename -uid "51B1913D-42F2-1D91-C1BD-C39451C497B3";
+	setAttr -k off ".v";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 9;
+	setAttr ".cc" -type "nurbsCurve" 
+		3 8 2 no 3
+		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
+		11
+		-7.0502910582893223 7.7473108813640277 6.1343522073745316
+		-6.9832371896605627 7.6370542854615389 6.0790450729969168
+		-6.8989494403024541 7.53666831530583 6.129342683826918
+		-6.8468024306472675 7.5049577107421737 6.255781381595324
+		-6.8573431717135991 7.5604981138528542 6.384295091958176
+		-6.9243970403424235 7.6707547097553057 6.4396022263358201
+		-7.0086847897003759 7.7711406799110403 6.3893046155057798
+		-7.0608317993557295 7.8028512844746896 6.2628659177374049
+		-7.0502910582893223 7.7473108813640277 6.1343522073745316
+		-6.9832371896605627 7.6370542854615389 6.0790450729969168
+		-6.8989494403024541 7.53666831530583 6.129342683826918
+		;
 createNode transform -n "Tail_Ctrl_GRP" -p "Spine_Ctrl_1";
 	rename -uid "ED74E45A-4975-1ECF-E023-F884F6C2B4B4";
-	setAttr ".t" -type "double3" 2.6487957670305073 -0.25248725473828282 -0.13555870002898263 ;
+	setAttr ".t" -type "double3" 3.7899021437919478 -0.28996520354970162 -0.36475366045595614 ;
 	setAttr ".r" -type "double3" 90.000000000000128 -84.019701864368344 -93.086101517260829 ;
 	setAttr ".s" -type "double3" 0.73534414833144612 0.73534414833144612 0.73534414833144612 ;
 	setAttr ".rp" -type "double3" -7.5469653299369989e-15 -1.3322676295501794e-15 -4.2116359727089072e-15 ;
@@ -1281,6 +1461,7 @@ createNode transform -n "Tail_Ctrl_GRP" -p "Spine_Ctrl_1";
 	setAttr ".spt" -type "double3" -7.5495165674510645e-15 -1.3322676295501794e-15 -3.7682497781383645e-15 ;
 createNode transform -n "Tail_Ctrl" -p "Tail_Ctrl_GRP";
 	rename -uid "C9C10DD0-450A-A79E-6E44-BD85577C17EA";
+	setAttr ".t" -type "double3" 0.14359491750100922 0 0.21167716036790094 ;
 	setAttr ".r" -type "double3" 7.633331235512439e-14 2.4400817946852951e-14 -4.8702243559910092e-14 ;
 createNode nurbsCurve -n "Tail_CtrlShape" -p "Tail_Ctrl";
 	rename -uid "7393AE1E-4DC4-C68C-0118-35B4334573B4";
@@ -1291,24 +1472,77 @@ createNode nurbsCurve -n "Tail_CtrlShape" -p "Tail_Ctrl";
 		3 8 2 no 3
 		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
 		11
-		0.81127575703593169 -0.80973861619913934 -0.049917205351426755
-		-2.6645352591003765e-15 -1.1451433330060556 -0.070593588803748566
-		-0.81127575703593391 -0.8097386161991379 -0.049917205351425867
-		-1.1473171784247154 1.8027246362350982e-14 -2.6645352591003765e-15
-		-0.81127575703593391 0.80973861619917764 0.049917205351421426
-		-3.5527136788005017e-15 1.1451433330060916 0.070593588803742349
-		0.81127575703593169 0.8097386161991762 0.049917205351420538
-		1.1473171784247129 1.8526846723432303e-14 -2.6645352591003765e-15
-		0.81127575703593169 -0.80973861619913934 -0.049917205351426755
-		-2.6645352591003765e-15 -1.1451433330060556 -0.070593588803748566
-		-0.81127575703593391 -0.8097386161991379 -0.049917205351425867
+		0.81127575703593113 -0.80973861619913889 -1.4111779670598548
+		-2.886579864025407e-15 -1.1451433330060552 -1.431854350512177
+		-0.81127575703593435 -0.80973861619913723 -1.4111779670598539
+		-1.1473171784247158 1.8846035843012032e-14 -1.3612607617084311
+		-0.81127575703593457 0.80973861619917875 -1.3113435563570066
+		-3.8302694349567901e-15 1.1451433330060925 -1.290667172904687
+		0.81127575703593102 0.80973861619917709 -1.3113435563570084
+		1.1473171784247125 1.9317880628477724e-14 -1.3612607617084311
+		0.81127575703593113 -0.80973861619913889 -1.4111779670598548
+		-2.886579864025407e-15 -1.1451433330060552 -1.431854350512177
+		-0.81127575703593435 -0.80973861619913723 -1.4111779670598539
 		;
+createNode parentConstraint -n "Spine_Ctrl_GRP_1_parentConstraint1" -p "Spine_Ctrl_GRP_1";
+	rename -uid "7A7F107D-4B2B-744F-FC14-579DBF6F6D79";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "Cog_CtrlW0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr ".rst" -type "double3" 0 0 1.1102230246251565e-16 ;
+	setAttr -k on ".w0";
+createNode parentConstraint -n "Spine_Ctrl_GRP_1_parentConstraint2" -p "Spine_Ctrl_GRP_1";
+	rename -uid "A26DED35-4C5F-E294-06A1-4D9DFF18AAB6";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "Cog_CtrlW0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr ".rst" -type "double3" 0 0 1.1102230246251565e-16 ;
+	setAttr -k on ".w0";
+createNode scaleConstraint -n "Spine_Ctrl_GRP_1_scaleConstraint1" -p "Spine_Ctrl_GRP_1";
+	rename -uid "E6029DC0-4DFA-F36F-53A8-FC9C95268BB8";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "Cog_CtrlW0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -k on ".w0";
 createNode transform -n "Pelvise_Ctrl_GRP" -p "Cog_Ctrl";
 	rename -uid "E4EA68AD-4DA1-6B10-AED3-869FF361B769";
-	setAttr ".t" -type "double3" 0 0 1.1102230246251565e-16 ;
-	setAttr ".s" -type "double3" 0.99999999999999978 0.99999999999999989 0.99999999999999989 ;
 createNode transform -n "Pelvise_Ctrl" -p "Pelvise_Ctrl_GRP";
 	rename -uid "A34E4D41-4B58-7475-1F2B-7CAF702DB8A5";
+	addAttr -ci true -sn "FollowTranslate" -ln "FollowTranslate" -dv 1 -min 0 -max 
+		1 -at "double";
+	addAttr -ci true -sn "FollowRotate" -ln "FollowRotate" -dv 1 -min 0 -max 1 -at "double";
+	setAttr -k on ".FollowTranslate";
+	setAttr -k on ".FollowRotate";
 createNode nurbsCurve -n "Pelvise_CtrlShape" -p "Pelvise_Ctrl";
 	rename -uid "457CD433-432F-D04E-D31B-DC82558FF8F3";
 	setAttr -k off ".v";
@@ -1581,15 +1815,28 @@ createNode nurbsCurve -n "L_FootClaw_Ctrl_Shape3" -p "L_FootClaw_Ctrl_3";
 		-2.2204460492503123e-15 0.47291274979192122 -0.15440013531541025
 		-0.10917738269766582 0.47291274979192122 -0.10917738269763784
 		;
-createNode transform -n "L_Leg_IK_Base_Ctrl_GRP" -p "L_Leg_Clav_Ctrl";
-	rename -uid "6FA2063F-4424-5A3E-5591-DBA58AD983A1";
-	setAttr ".t" -type "double3" -2.2204460492503131e-15 0.99724378290162463 -6.6613381477509392e-16 ;
-	setAttr ".r" -type "double3" -7.7806495417808232 -8.2566062963809124 27.670153714511407 ;
-	setAttr ".s" -type "double3" 1 0.99999999999999989 1.0000000000000009 ;
-createNode transform -n "L_Leg_IK_Base_Ctrl" -p "L_Leg_IK_Base_Ctrl_GRP";
-	rename -uid "86401552-444A-63D5-4086-BAB0E9E77AF1";
-createNode nurbsCurve -n "L_Leg_IK_Base_CtrlShape" -p "L_Leg_IK_Base_Ctrl";
-	rename -uid "FDCDE607-47A0-172F-63CE-E59FF2BA2CE0";
+createNode transform -n "L_Leg_IK_Ctrl_GRP" -p "L_Leg_Clav_Ctrl";
+	rename -uid "132D7421-484E-848B-BCB5-E3B6CF367D6F";
+createNode transform -n "L_Leg_IK_Main_GRP" -p "L_Leg_IK_Ctrl_GRP";
+	rename -uid "25486D98-46C5-98F0-4AB1-97BC56AD5BAE";
+	setAttr ".t" -type "double3" -3.902822661928901 1.6910292872764285 1.8595504305739565 ;
+	setAttr ".r" -type "double3" 179.99999999999986 -2.7813002510579756 41.997548545026845 ;
+	setAttr ".s" -type "double3" 0.99999999999999989 1 1 ;
+createNode transform -n "L_Leg_IK_Base_CTRL_GRP" -p "L_Leg_IK_Main_GRP";
+	rename -uid "11E64C5D-462A-F0FB-EAAB-25B3C0AD45E1";
+createNode transform -n "L_Leg_IK_Base_CTRL" -p "L_Leg_IK_Base_CTRL_GRP";
+	rename -uid "B3D8777B-44F7-6981-D208-1DA5627FE19C";
+	addAttr -ci true -sn "Follow" -ln "Follow" -min 0 -max 3 -en "Transoform:COG:World:CLav" 
+		-at "enum";
+	setAttr -l on -k off ".rx";
+	setAttr -l on -k off ".ry";
+	setAttr -l on -k off ".rz";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+	setAttr -k on ".Follow" 3;
+createNode nurbsCurve -n "L_Leg_IK_Base_CTRLShape" -p "L_Leg_IK_Base_CTRL";
+	rename -uid "5D8C2DC9-48B3-F02A-F1D2-60A9C69722A1";
 	setAttr -k off ".v";
 	setAttr ".ove" yes;
 	setAttr ".ovc" 13;
@@ -1597,89 +1844,25 @@ createNode nurbsCurve -n "L_Leg_IK_Base_CtrlShape" -p "L_Leg_IK_Base_Ctrl";
 		3 8 2 no 3
 		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
 		11
-		1.1948340155770387 7.3162482634440029e-17 -1.1948340155770389
-		3.3651576390467207e-16 1.0346737519851094e-16 -1.6897504696137537
-		-1.1948340155770387 7.3162482634439979e-17 -1.1948340155770387
-		-1.6897504696137542 5.3637670012600881e-33 -3.2064535143851108e-16
-		-1.1948340155770387 -7.3162482634440016e-17 1.1948340155770387
-		6.3784928491689072e-17 -1.0346737519851103e-16 1.6897504696137546
-		1.1948340155770387 -7.3162482634439979e-17 1.1948340155770387
-		1.6897504696137542 -1.4109809423784895e-32 -2.617713778358284e-18
-		1.1948340155770387 7.3162482634440029e-17 -1.1948340155770389
-		3.3651576390467207e-16 1.0346737519851094e-16 -1.6897504696137537
-		-1.1948340155770387 7.3162482634439979e-17 -1.1948340155770387
+		1.4365442734672229 8.7962967316754797e-17 -1.4365442734672229
+		1.2439842136593578e-16 1.2439842136593578e-16 -2.0315803944867503
+		-1.4365442734672229 8.7962967316754772e-17 -1.4365442734672222
+		-2.0315803944867512 6.4488361307251682e-33 -2.9033282740665755e-16
+		-1.4365442734672229 -8.7962967316754785e-17 1.4365442734672229
+		-2.035047975771909e-16 -1.2439842136593585e-16 2.0315803944867512
+		1.4365442734672229 -8.7962967316754772e-17 1.4365442734672222
+		2.0315803944867512 -1.6964168799348332e-32 9.2030560083916039e-17
+		1.4365442734672229 8.7962967316754797e-17 -1.4365442734672229
+		1.2439842136593578e-16 1.2439842136593578e-16 -2.0315803944867503
+		-1.4365442734672229 8.7962967316754772e-17 -1.4365442734672222
 		;
-createNode transform -n "L_Leg_IK_PV_GRP" -p "L_Leg_IK_Base_Ctrl";
-	rename -uid "223F347F-4B4F-0D6F-E205-B9891D52325F";
-	setAttr ".t" -type "double3" 0.33564828839233707 1.0048957149294193 -0.041290687413126914 ;
-	setAttr ".r" -type "double3" -15.400467540798877 -3.3820525345087433 -8.7601786117655802 ;
-	setAttr ".s" -type "double3" 1.0000000000000004 1 1.0000000000000002 ;
-createNode transform -n "L_Leg_Offset" -p "L_Leg_IK_PV_GRP";
-	rename -uid "10A4D253-4D10-9837-C37E-A382B22D3A60";
-	setAttr ".t" -type "double3" -0.61639115546032486 1.3471401782215966 -3.1738718519707358 ;
-	setAttr ".r" -type "double3" -68.93068404355995 -9.8147033756716215 22.013138424760321 ;
-createNode transform -n "L_Leg__IKPV_Ctrl" -p "L_Leg_Offset";
-	rename -uid "A2E8DE0F-4D20-6945-E8DD-DEB6B2C96370";
-	setAttr ".t" -type "double3" 0 -4.163336342344337e-16 -4.4408920985006262e-16 ;
-createNode nurbsCurve -n "L_Leg__IKPV_CtrlShape" -p "L_Leg__IKPV_Ctrl";
-	rename -uid "5FC1C1ED-4592-2568-0EE3-7BB2815F056D";
-	setAttr -k off ".v";
-	setAttr ".ove" yes;
-	setAttr ".ovc" 13;
-	setAttr ".cc" -type "nurbsCurve" 
-		3 8 2 no 3
-		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
-		11
-		0.074675081940249369 1.4610048697148136e-15 -0.07467508194024966
-		6.7857323231109122e-17 6.7857323231109122e-17 -1.1081941875543877
-		-0.074675081940250396 1.4610048697148136e-15 -0.07467508194024966
-		-1.1081941875543881 3.5177356190060272e-33 -5.7448982375248304e-17
-		-0.074675081940250396 1.4518598097073891e-15 0.074675081940250007
-		-1.1100856969603225e-16 -6.7857323231109171e-17 1.1081941875543884
-		0.074675081940249369 1.4518598097073891e-15 0.074675081940250007
-		1.1081941875543881 -9.2536792101100989e-33 1.511240500779959e-16
-		0.074675081940249369 1.4610048697148136e-15 -0.07467508194024966
-		6.7857323231109122e-17 6.7857323231109122e-17 -1.1081941875543877
-		-0.074675081940250396 1.4610048697148136e-15 -0.07467508194024966
-		;
-createNode transform -n "L_Leg_Ctrl_GRP" -p "L_Leg__IKPV_Ctrl";
-	rename -uid "A5C71017-47F2-F847-A942-96BAA6882546";
-	setAttr ".t" -type "double3" 0.85150069565218778 -3.1792547489895728 0.33738475203488183 ;
-	setAttr ".r" -type "double3" 98.994585256061882 -1.9187642048708813 148.22006208081302 ;
-	setAttr ".s" -type "double3" 1.0000000000000002 0.99999999999999989 0.99999999999999989 ;
-createNode transform -n "L_Leg_Ctrl" -p "L_Leg_Ctrl_GRP";
-	rename -uid "A3FDE5EF-4F7A-4C25-CAA2-708A0BC19502";
-	setAttr ".s" -type "double3" 1.0000000000000009 1.0000000000000004 1.0000000000000007 ;
-createNode nurbsCurve -n "L_Leg_CtrlShape" -p "L_Leg_Ctrl";
-	rename -uid "15BDB19A-4B35-FF67-E375-1C9BF2E13552";
-	setAttr -k off ".v";
-	setAttr ".ove" yes;
-	setAttr ".ovc" 13;
-	setAttr ".cc" -type "nurbsCurve" 
-		3 8 2 no 3
-		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
-		11
-		1.4365490651228787 8.7963260721042776e-17 -1.4365490651228792
-		3.0941553507459328e-16 1.2439883630225927e-16 -2.0315871709111639
-		-1.4365490651228787 8.7963260721042739e-17 -1.4365490651228787
-		-2.0315871709111653 6.4488576410974449e-33 -8.4538463278078192e-16
-		-1.4365490651228787 -8.7963260721042739e-17 1.4365490651228787
-		-1.8488777603924943e-17 -1.2439883630225939e-16 2.0315871709111657
-		1.4365490651228787 -8.7963260721042739e-17 1.4365490651228787
-		2.0315871709111653 -1.6964225384068236e-32 -4.6301996990056515e-16
-		1.4365490651228787 8.7963260721042776e-17 -1.4365490651228792
-		3.0941553507459328e-16 1.2439883630225927e-16 -2.0315871709111639
-		-1.4365490651228787 8.7963260721042739e-17 -1.4365490651228787
-		;
-createNode ikHandle -n "L_Leg_ikHandle4" -p "L_Leg_Ctrl";
-	rename -uid "1D005887-49EA-D935-5A20-F48488FCDD4B";
-	setAttr ".t" -type "double3" -1.5543122344752192e-15 3.3306690738754696e-16 8.8817841970012523e-16 ;
-	setAttr ".r" -type "double3" 15.263834053933527 -41.158709940013779 171.60880575649009 ;
-	setAttr ".s" -type "double3" 0.99999999999999833 0.99999999999999922 0.99999999999999856 ;
-	setAttr ".roc" yes;
-createNode poleVectorConstraint -n "L_Leg_ikHandle4_poleVectorConstraint1" -p "L_Leg_ikHandle4";
-	rename -uid "59B29576-47DA-0A87-4D4A-F6BF2FB19360";
-	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "nurbsCircle1W0" -dv 1 -min 0 -at "double";
+createNode parentConstraint -n "L_Leg_IK_Base_CTRL_GRP_parentConstraint1" -p "L_Leg_IK_Base_CTRL_GRP";
+	rename -uid "74D2E7B2-4B32-E222-7775-58B00626CC25";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "WorldTransform_CtrlW0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "Cog_CtrlW1" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w2" -ln "Bear_ModelW2" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w3" -ln "L_Leg_Clav_CtrlW3" -dv 1 -min 0 -at "double";
 	setAttr -k on ".nds";
 	setAttr -k off ".v";
 	setAttr -k off ".tx";
@@ -1692,8 +1875,569 @@ createNode poleVectorConstraint -n "L_Leg_ikHandle4_poleVectorConstraint1" -p "L
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".rst" -type "double3" 1.9761876852094913 1.5310972126384352 2.8691257775401979 ;
+	setAttr -s 4 ".tg";
+	setAttr ".tg[0].tot" -type "double3" 0.31536048284476015 0.42085243898959612 -0.14407716772470769 ;
+	setAttr ".tg[1].tot" -type "double3" 0.83993903187582664 -2.3573645640907559 1.945383050412028 ;
+	setAttr ".tg[1].tor" -type "double3" 90.000000000000128 -84.019701864368102 -93.086101517260829 ;
+	setAttr ".tg[2].tot" -type "double3" 2.1038767951554949 -3.9632566137880239 -0.8013212079580172 ;
+	setAttr ".tg[3].tot" -type "double3" -4.8849813083506888e-15 0.99724378290162763 
+		-1.7763568394002505e-15 ;
+	setAttr ".tg[3].tor" -type "double3" 179.99999999999986 -2.781300251057981 41.997548545026824 ;
+	setAttr ".lr" -type "double3" -7.1562480332929135e-15 1.9862578341225723e-30 3.1805546814635174e-14 ;
+	setAttr ".rst" -type "double3" 2.3431608676910396 3.1269769668579097 1.9755766391754159 ;
+	setAttr ".rsrr" -type "double3" -8.9453100416161419e-16 -3.0935863893922486e-15 
+		-4.7708320221952752e-15 ;
 	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+	setAttr -k on ".w2";
+	setAttr -k on ".w3";
+createNode scaleConstraint -n "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1" -p "L_Leg_IK_Base_CTRL_GRP";
+	rename -uid "FF5C28A2-4131-A4B5-7734-76A9EFF3E012";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "WorldTransform_CtrlW0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "Cog_CtrlW1" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w2" -ln "Bear_ModelW2" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w3" -ln "L_Leg_Clav_CtrlW3" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 4 ".tg";
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+	setAttr -k on ".w2";
+	setAttr -k on ".w3";
+createNode transform -n "L_Leg_IK_CTRL_GRP" -p "L_Leg_IK_Main_GRP";
+	rename -uid "4327BFC1-4305-FF7F-4738-C3B228E7052C";
+createNode transform -n "L_Leg_IK_CTRL" -p "L_Leg_IK_CTRL_GRP";
+	rename -uid "D09225EC-44ED-1E85-94C5-E39152E43721";
+	addAttr -ci true -sn "Follow" -ln "Follow" -min 0 -max 3 -en "Transoform:COG:World:CLav" 
+		-at "enum";
+	addAttr -ci true -sn "RockFoot" -ln "RockFoot" -min -10 -max 10 -at "double";
+	addAttr -ci true -sn "HeelRotate" -ln "HeelRotate" -at "double";
+	addAttr -ci true -sn "HeelPivot" -ln "HeelPivot" -at "double";
+	addAttr -ci true -sn "HeelTwist" -ln "HeelTwist" -at "double";
+	addAttr -ci true -sn "ToeRotate" -ln "ToeRotate" -at "double";
+	addAttr -ci true -sn "ToePivot" -ln "ToePivot" -at "double";
+	addAttr -ci true -sn "ToeTwist" -ln "ToeTwist" -at "double";
+	addAttr -ci true -sn "BallRotate" -ln "BallRotate" -at "double";
+	addAttr -ci true -sn "BallPivot" -ln "BallPivot" -at "double";
+	addAttr -ci true -sn "BallTwist" -ln "BallTwist" -at "double";
+	addAttr -ci true -sn "ToeClawPivot1" -ln "ToeClawPivot1" -at "double";
+	addAttr -ci true -sn "ToeClawRotate1" -ln "ToeClawRotate1" -at "double";
+	addAttr -ci true -sn "ToeClawTwist1" -ln "ToeClawTwist1" -at "double";
+	addAttr -ci true -sn "ToeClawRotate2" -ln "ToeClawRotate2" -at "double";
+	addAttr -ci true -sn "ToeClawPivot2" -ln "ToeClawPivot2" -at "double";
+	addAttr -ci true -sn "ToeClawTwist2" -ln "ToeClawTwist2" -at "double";
+	addAttr -ci true -sn "ToeClawRotate3" -ln "ToeClawRotate3" -at "double";
+	addAttr -ci true -sn "ToeClawPivot3" -ln "ToeClawPivot3" -at "double";
+	addAttr -ci true -sn "ToeClawTwist3" -ln "ToeClawTwist3" -at "double";
+	addAttr -ci true -sn "FootRoll" -ln "FootRoll" -min -10 -max 10 -at "double";
+	addAttr -ci true -sn "ControlVis" -ln "ControlVis" -min 0 -max 1 -at "bool";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+	setAttr -k on ".Follow" 3;
+	setAttr -k on ".RockFoot";
+	setAttr -k on ".HeelRotate";
+	setAttr -k on ".HeelPivot";
+	setAttr -k on ".HeelTwist";
+	setAttr -k on ".ToeRotate";
+	setAttr -k on ".ToePivot";
+	setAttr -k on ".ToeTwist";
+	setAttr -k on ".BallRotate";
+	setAttr -k on ".BallPivot";
+	setAttr -k on ".BallTwist";
+	setAttr -k on ".ToeClawPivot1";
+	setAttr -k on ".ToeClawRotate1";
+	setAttr -k on ".ToeClawTwist1";
+	setAttr -k on ".ToeClawRotate2";
+	setAttr -k on ".ToeClawPivot2";
+	setAttr -k on ".ToeClawTwist2";
+	setAttr -k on ".ToeClawRotate3";
+	setAttr -k on ".ToeClawPivot3";
+	setAttr -k on ".ToeClawTwist3";
+	setAttr -k on ".FootRoll";
+	setAttr -k on ".ControlVis" yes;
+createNode nurbsCurve -n "L_Leg_IK_CTRLShape" -p "L_Leg_IK_CTRL";
+	rename -uid "132E78FD-4561-DABB-07FA-8FA4284CE246";
+	setAttr -k off ".v";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 13;
+	setAttr ".cc" -type "nurbsCurve" 
+		3 8 2 no 3
+		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
+		11
+		1.7615985058157186 -1.2064623568618376 -1.2149163105749643
+		1.5254668947665174e-16 -1.2064623568618373 -1.9445943031400139
+		-1.7615985058157186 -1.2064623568618376 -1.2149163105749639
+		-2.49127649838077 -1.2064623568618376 0.54668219524075412
+		-1.7615985058157186 -1.2064623568618376 2.3082807010564732
+		-2.4955287070481612e-16 -1.2064623568618378 3.0379586936215248
+		1.7615985058157186 -1.2064623568618376 2.3082807010564732
+		2.49127649838077 -1.2064623568618376 0.54668219524075456
+		1.7615985058157186 -1.2064623568618376 -1.2149163105749643
+		1.5254668947665174e-16 -1.2064623568618373 -1.9445943031400139
+		-1.7615985058157186 -1.2064623568618376 -1.2149163105749639
+		;
+createNode transform -n "L_Foot_IK_Out_CTRL_GRP" -p "L_Leg_IK_CTRL";
+	rename -uid "0D115B69-4DD7-3C82-1468-BB925FD8B0B5";
+	setAttr ".t" -type "double3" 0.97988693373786973 -1.1076376760991904 1.1115356734304083 ;
+	setAttr ".s" -type "double3" 1 0.99999999999999978 1 ;
+createNode transform -n "L_Foot_IK_Out_CTRL_Offset_GRP" -p "L_Foot_IK_Out_CTRL_GRP";
+	rename -uid "C19C7D09-44AD-F3F4-3E5D-F9AFFE5E2457";
+createNode transform -n "L_Foot_IK_Out_CTRL" -p "L_Foot_IK_Out_CTRL_Offset_GRP";
+	rename -uid "CCEBB4CD-40F7-8D24-8E69-CF809E18511C";
+createNode nurbsCurve -n "L_Foot_IK_Out_CTRLShape" -p "L_Foot_IK_Out_CTRL";
+	rename -uid "F0D47959-415D-234B-1077-A6B763FCF9C4";
+	setAttr -k off ".v";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 9;
+	setAttr ".cc" -type "nurbsCurve" 
+		3 8 2 no 3
+		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
+		11
+		1.8191641660384832 -8.0652254866417205e-17 -0.49598051645981944
+		1.323183649578664 -6.8072569262196794e-17 -0.70142237305028909
+		1.3352623940733208 -8.0652254866417205e-17 -0.49598051645981933
+		1.3394297380136546 -1.1102230246251565e-16 -3.6361859680836207e-17
+		1.3352623940733208 -1.4139235005861413e-16 0.49598051645981933
+		1.323183649578664 -1.5397203566283455e-16 0.70142237305028954
+		1.8191641660384832 -1.413923500586141e-16 0.49598051645981933
+		2.0246060226289533 -1.1102230246251565e-16 9.5652721356180458e-17
+		1.8191641660384832 -8.0652254866417205e-17 -0.49598051645981944
+		1.323183649578664 -6.8072569262196794e-17 -0.70142237305028909
+		1.3352623940733208 -8.0652254866417205e-17 -0.49598051645981933
+		;
+createNode transform -n "L_Foot_IK_In_CTRL_GRP" -p "L_Foot_IK_Out_CTRL";
+	rename -uid "15E63DBD-458E-2EBA-A205-048717192CF6";
+	setAttr ".t" -type "double3" -1.9355297088623047 0.059554755687713623 0 ;
+createNode transform -n "L_Foot_IK_In_CTRL_Offset_GRP" -p "L_Foot_IK_In_CTRL_GRP";
+	rename -uid "9E707847-4C46-3F16-99BD-A9AF79F0F7F8";
+createNode transform -n "L_Foot_IK_In_CTRL" -p "L_Foot_IK_In_CTRL_Offset_GRP";
+	rename -uid "4640F76B-4283-A9BE-6B2D-3989419A1522";
+createNode nurbsCurve -n "L_Foot_IK_In_CTRLShape" -p "L_Foot_IK_In_CTRL";
+	rename -uid "A53FD4C8-4DE9-89ED-4EE0-3285DBC74B75";
+	setAttr -k off ".v";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 9;
+	setAttr ".cc" -type "nurbsCurve" 
+		3 8 2 no 3
+		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
+		11
+		-1.3832791342503774 3.1337005812540837e-17 -0.51177214253707948
+		-1.383284251971673 4.4317218624259719e-17 -0.7237551048206744
+		-1.8587874609044337 3.1337005812540837e-17 -0.51177214253707903
+		-2.07077042318803 0 -4.8160880228954046e-16
+		-1.8587874609044337 -3.1337005812540837e-17 0.51177214253707826
+		-1.383284251971673 -4.4317218624259744e-17 0.7237551048206734
+		-1.3832791342503774 -3.1337005812540837e-17 0.51177214253707792
+		-1.3832770144208077 0 -6.3542303229824362e-16
+		-1.3832791342503774 3.1337005812540837e-17 -0.51177214253707948
+		-1.383284251971673 4.4317218624259719e-17 -0.7237551048206744
+		-1.8587874609044337 3.1337005812540837e-17 -0.51177214253707903
+		;
+createNode transform -n "L_Foot_IK_Heel_Ctrl_GRP" -p "L_Foot_IK_In_CTRL";
+	rename -uid "066E07CA-46C5-DEA4-DAED-918170C7B17C";
+	setAttr ".t" -type "double3" 0.93302464485168457 -0.15671989321708679 -1.4941157102584839 ;
+createNode transform -n "L_Foot_IK_Heel_Ctrl_Offset_GRP" -p "L_Foot_IK_Heel_Ctrl_GRP";
+	rename -uid "D7EF4B5C-44E2-C044-3E3D-80AEDA9165E4";
+createNode transform -n "L_Foot_IK_Heel_Ctrl_Offset_02_GRP" -p "L_Foot_IK_Heel_Ctrl_Offset_GRP";
+	rename -uid "1D3C9B61-40C0-E418-80A3-DB897C24FE11";
+createNode transform -n "L_Foot_IK_Heel_Ctrl" -p "L_Foot_IK_Heel_Ctrl_Offset_02_GRP";
+	rename -uid "80A7C118-4BAE-DB26-FCB0-7597EF70E93E";
+	setAttr ".t" -type "double3" 0 0 -4.4408920985006262e-16 ;
+createNode nurbsCurve -n "L_Foot_IK_Heel_CtrlShape" -p "L_Foot_IK_Heel_Ctrl";
+	rename -uid "FB72859A-4B66-20E4-940E-E69622341296";
+	setAttr -k off ".v";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 9;
+	setAttr ".cc" -type "nurbsCurve" 
+		3 8 2 no 3
+		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
+		11
+		0.44265517532819532 2.710481217958426e-17 -2.0563300259158628
+		3.8331992989943479e-17 3.8331992989943479e-17 -2.239683802991443
+		-0.44265517532819532 2.7104812179584254e-17 -2.0563300259158628
+		-0.62600895240377452 1.9871372855213856e-33 -1.6444511237338115
+		-0.44265517532819532 -2.7104812179584254e-17 -1.6444466971821701
+		-6.2707744909412735e-17 -3.8331992989943504e-17 -1.6444448636444458
+		0.44265517532819532 -2.7104812179584254e-17 -1.6444466971821701
+		0.62600895240377452 -5.2273203498617904e-33 -1.6444511237338115
+		0.44265517532819532 2.710481217958426e-17 -2.0563300259158628
+		3.8331992989943479e-17 3.8331992989943479e-17 -2.239683802991443
+		-0.44265517532819532 2.7104812179584254e-17 -2.0563300259158628
+		;
+createNode transform -n "L_Foot_IK_Toe_Ctrl_GRP" -p "L_Foot_IK_Heel_Ctrl";
+	rename -uid "19658377-4C3A-A939-D6D3-F3845C2BCA2F";
+	setAttr ".t" -type "double3" 0 0 1.9340210240677109 ;
+createNode transform -n "L_Foot_IK_Toe_Ctrl_Offset_GRP" -p "L_Foot_IK_Toe_Ctrl_GRP";
+	rename -uid "ADCC8857-44C2-2533-C56B-EB847A6D4485";
+createNode transform -n "L_Foot_IK_Toe_Ctrl_Offset_02_GRP" -p "L_Foot_IK_Toe_Ctrl_Offset_GRP";
+	rename -uid "B1125847-4D34-5BAA-505E-D581BF5FCBD6";
+createNode transform -n "L_Foot_IK_Toe_Ctrl" -p "L_Foot_IK_Toe_Ctrl_Offset_02_GRP";
+	rename -uid "5A6ABEB4-4657-B102-594C-DD95A4A07F88";
+createNode nurbsCurve -n "L_Foot_IK_Toe_CtrlShape" -p "L_Foot_IK_Toe_Ctrl";
+	rename -uid "764323CB-4440-9A4C-9214-07B1C08DF4D0";
+	setAttr -k off ".v";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 9;
+	setAttr ".cc" -type "nurbsCurve" 
+		3 8 2 no 3
+		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
+		11
+		-0.50507849572164087 -1.600473632867563e-17 2.0418943393054239
+		-0.06821299081882691 -1.5504269249111414e-17 2.2386447965824687
+		0.37982115270658956 -3.7732396449797802e-17 2.0688578181413542
+		0.57563427158133262 -6.9645167251271333e-17 1.6627543090366939
+		0.3923656885396446 -9.2250036990735609e-17 1.6571655652272623
+		-0.050084079831278876 -9.2613389111697036e-17 1.6436819931221649
+		-0.49253395988858584 -7.0522376869613437e-17 1.630202086391332
+		-0.67580281256505537 -3.8917615629347311e-17 1.6246221915781611
+		-0.50507849572164087 -1.600473632867563e-17 2.0418943393054239
+		-0.06821299081882691 -1.5504269249111414e-17 2.2386447965824687
+		0.37982115270658956 -3.7732396449797802e-17 2.0688578181413542
+		;
+createNode transform -n "L_Foot_IK_Ball_Ctrl_GRP" -p "L_Foot_IK_Toe_Ctrl";
+	rename -uid "AA1B61D8-4DBB-4ED9-9213-12A2D9C5C36B";
+	setAttr ".t" -type "double3" 0.24638080596923828 0.57968172430992126 -0.45046415742189794 ;
+createNode transform -n "L_Foot_IK_Ball_Ctr_Offsetl_GRP" -p "L_Foot_IK_Ball_Ctrl_GRP";
+	rename -uid "75D74ED5-43C0-78D6-8D7F-8FB56A3FEA14";
+createNode transform -n "L_Foot_IK_Ball_Ctr_Offsetl_02_GRP" -p "L_Foot_IK_Ball_Ctr_Offsetl_GRP";
+	rename -uid "0FF1520C-46C9-5690-4F69-2FB4E44E6774";
+createNode transform -n "L_Foot_IK_Ball_Ctrl" -p "L_Foot_IK_Ball_Ctr_Offsetl_02_GRP";
+	rename -uid "3FDF795C-4F48-BF04-4BBE-958EFAD6085C";
+createNode nurbsCurve -n "L_Foot_IK_Ball_CtrlShape" -p "L_Foot_IK_Ball_Ctrl";
+	rename -uid "B1DA9CE0-445C-D8C6-9C0B-C0A951E5B8D1";
+	setAttr -k off ".v";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 9;
+	setAttr ".cc" -type "nurbsCurve" 
+		3 8 2 no 3
+		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
+		11
+		0.31317590373026188 1.0912105700614714 0.0024087445177422648
+		2.7119657050224432e-17 1.0912092728828071 0.0034064791652831175
+		-0.31317590373026188 1.0912105700614714 0.0024087445177424314
+		-0.44289761046378739 1.0912137017277959 -2.0816681711721685e-17
+		-0.31317590373026188 1.3519542751544933 -0.0024087445177414235
+		-4.4365356551703204e-17 1.4816721448696244 -0.0034064791652822675
+		0.31317590373026188 1.3519542751544933 -0.002408744517741479
+		0.44289761046378739 1.0912137017277959 6.2450045135165055e-17
+		0.31317590373026188 1.0912105700614714 0.0024087445177422648
+		2.7119657050224432e-17 1.0912092728828071 0.0034064791652831175
+		-0.31317590373026188 1.0912105700614714 0.0024087445177424314
+		;
+createNode ikHandle -n "L_Foot_IK_01_Handle" -p "L_Foot_IK_Ball_Ctrl";
+	rename -uid "E16F85D4-41AB-0573-089F-7AAFE6B8F148";
+	setAttr ".v" no;
+	setAttr ".t" -type "double3" 3.5527136788005009e-15 4.8849813083506888e-15 8.8817841970012523e-16 ;
+	setAttr ".r" -type "double3" 108.02542888518542 11.393718270430009 3.6781859012080904 ;
+	setAttr ".roc" yes;
+createNode ikHandle -n "L_ikHandle3" -p "L_Foot_IK_Ball_Ctrl";
+	rename -uid "18BE0547-4BF3-EEE1-D49D-26AA6B0E43F9";
+	setAttr ".v" no;
+	setAttr ".t" -type "double3" -0.22376267569648656 0.62512108931864363 -1.1009768298177374 ;
+	setAttr ".s" -type "double3" 1 1.0000000000000002 1 ;
+	setAttr ".roc" yes;
+createNode poleVectorConstraint -n "L_ikHandle3_poleVectorConstraint1" -p "L_ikHandle3";
+	rename -uid "74CB40D9-4973-9D05-6D26-7DA0125E75E2";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_Leg_PV_CTRLW0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr ".rst" -type "double3" 0.83547615000570863 -0.39623870124365546 3.9938628877183868 ;
+	setAttr -k on ".w0";
+createNode transform -n "L_Foot_IK_Claw_Ctrl_01_GRP" -p "L_Foot_IK_Toe_Ctrl";
+	rename -uid "116F4B75-4CE1-6723-B915-65A86BAB6636";
+	setAttr ".t" -type "double3" -0.58246064186096191 0.56514522433280945 0.34623989645688624 ;
+createNode transform -n "L_Foot_IK_Claw_Ctrl_01_Offset_GRP" -p "L_Foot_IK_Claw_Ctrl_01_GRP";
+	rename -uid "F7B27876-4E75-B312-A7A7-A0A72812206F";
+createNode transform -n "L_Foot_IK_Claw_Ctrl_01" -p "L_Foot_IK_Claw_Ctrl_01_Offset_GRP";
+	rename -uid "74A5CF3B-4737-DE3E-BE02-EF96C74983D7";
+	setAttr ".rp" -type "double3" 0 -1.1102230246251565e-15 0 ;
+	setAttr ".sp" -type "double3" 0 -1.1102230246251565e-15 0 ;
+createNode nurbsCurve -n "L_Foot_IK_Claw_Ctrl_Shape1" -p "L_Foot_IK_Claw_Ctrl_01";
+	rename -uid "EF79ADF1-4A01-0AB6-677E-A28A8CB5639C";
+	setAttr -k off ".v";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 9;
+	setAttr ".cc" -type "nurbsCurve" 
+		3 8 2 no 3
+		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
+		11
+		0.066636835439743206 0.47791671211759301 -0.10184844027717387
+		0.082280667111793826 0.39137580506028391 -0.22697216727003544
+		0.049725599910861597 0.36253546887573751 -0.17863411961455944
+		-0.011958049320715199 0.28941384985398055 -0.056071693452572395
+		-0.066636835439743206 0.21484460071527969 0.068919704207585489
+		-0.082280667111793937 0.18250937626910724 0.12312180779656183
+		-0.049725599910861597 0.33022584395713489 0.14570538354497112
+		0.011958049320715199 0.45854135972544258 0.05607169345257218
+		0.066636835439743206 0.47791671211759301 -0.10184844027717387
+		0.082280667111793826 0.39137580506028391 -0.22697216727003544
+		0.049725599910861597 0.36253546887573751 -0.17863411961455944
+		;
+createNode ikHandle -n "ikHandle7" -p "L_Foot_IK_Claw_Ctrl_01";
+	rename -uid "D0613C51-4C05-371A-45D6-1BBBF96D91CF";
+	setAttr ".v" no;
+	setAttr ".t" -type "double3" 2.5773494005676412e-08 4.2188474935755949e-15 -2.1824481422072495e-07 ;
+	setAttr ".r" -type "double3" -33.951982267787912 74.7699801475529 -120.80215048769915 ;
+	setAttr ".s" -type "double3" 1 1 0.99999999999999989 ;
+	setAttr ".pv" -type "double3" 1.1796119636642276e-16 1.6883387199862155e-16 1 ;
+	setAttr ".roc" yes;
+createNode transform -n "L_Foot_IK_Claw_Ctrl_02_GRP" -p "L_Foot_IK_Toe_Ctrl";
+	rename -uid "FBE592DD-48CF-05DD-FCF7-779CC871C025";
+	setAttr ".t" -type "double3" 0.75707006454467773 0.61832186579704285 0.41320595328061671 ;
+createNode transform -n "L_Foot_IK_Claw_Ctrl_02_Offset_GRP" -p "L_Foot_IK_Claw_Ctrl_02_GRP";
+	rename -uid "EEC4BA6D-4AAE-41EE-44F0-469DBE169A0E";
+createNode transform -n "L_Foot_IK_Claw_Ctrl_02" -p "L_Foot_IK_Claw_Ctrl_02_Offset_GRP";
+	rename -uid "99806B68-4678-CF74-7C47-EEB8768054CF";
+	setAttr ".rp" -type "double3" 0 2.2204460492503131e-16 0 ;
+	setAttr ".sp" -type "double3" 0 2.2204460492503131e-16 0 ;
+createNode nurbsCurve -n "L_Foot_IK_Claw_Ctrl_Shape2" -p "L_Foot_IK_Claw_Ctrl_02";
+	rename -uid "E56691EE-4540-7664-902F-5D83543C2D41";
+	setAttr -k off ".v";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 9;
+	setAttr ".cc" -type "nurbsCurve" 
+		3 8 2 no 3
+		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
+		11
+		0.0054740367899058923 0.25739695380360256 -0.15742704777925365
+		1.3446711826747792e-15 0.2716016187898494 -0.2127398869616228
+		-0.0054740367899036302 0.38819534596099464 -0.12384060865364903
+		-0.0077414570692111596 0.4091750382913209 0.023889355995132505
+		-0.0054740367899036718 0.31961559893603919 0.14323505875720502
+		1.3195626369073757e-15 0.17461521044304135 0.16496214407065252
+		0.0054740367899058506 0.18881720677864688 0.10964861963160032
+		0.00774145706921338 0.22310652759548019 -0.02388935599513245
+		0.0054740367899058923 0.25739695380360256 -0.15742704777925365
+		1.3446711826747792e-15 0.2716016187898494 -0.2127398869616228
+		-0.0054740367899036302 0.38819534596099464 -0.12384060865364903
+		;
+createNode ikHandle -n "ikHandle12" -p "L_Foot_IK_Claw_Ctrl_02";
+	rename -uid "D5D2DD87-4761-CF50-6A4F-B2984787DACA";
+	setAttr ".t" -type "double3" 5.5666769860351906e-08 6.2291498625910435e-09 -2.2025877388642812e-07 ;
+	setAttr ".r" -type "double3" -33.951982267787969 74.7699801475529 -120.80215048769922 ;
+	setAttr ".s" -type "double3" 1 1 0.99999999999999989 ;
+	setAttr ".pv" -type "double3" 1.1796119636642276e-16 1.6883387199862155e-16 1 ;
+	setAttr ".roc" yes;
+createNode transform -n "L_Foot_IK_Claw_Ctrl_03_GRP" -p "L_Foot_IK_Toe_Ctrl";
+	rename -uid "DBC1342E-4E9E-222B-9B4B-168EC0707889";
+	setAttr ".t" -type "double3" 1.5415370464324951 0.75370094180107117 -0.57421532090456395 ;
+createNode transform -n "L_Foot_IK_Claw_Ctrl_03_Offset_GRP" -p "L_Foot_IK_Claw_Ctrl_03_GRP";
+	rename -uid "20C7182C-4A5D-3CDF-3D9F-6A9A0BBC923F";
+createNode transform -n "L_Foot_IK_Claw_Ctrl_03" -p "L_Foot_IK_Claw_Ctrl_03_Offset_GRP";
+	rename -uid "F1D0B24F-42C6-50F0-9328-5D91B2A4124D";
+	setAttr ".v" no;
+	setAttr ".rp" -type "double3" 0 8.8817841970012523e-16 4.4408920985006262e-16 ;
+	setAttr ".sp" -type "double3" 0 8.8817841970012523e-16 4.4408920985006262e-16 ;
+createNode nurbsCurve -n "L_Foot_IK_Claw_Ctrl_Shape3" -p "L_Foot_IK_Claw_Ctrl_03";
+	rename -uid "5DE7CA7F-44A2-CD81-6C44-F4BD3E02A01F";
+	setAttr -k off ".v";
+	setAttr ".cc" -type "nurbsCurve" 
+		3 8 2 no 3
+		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
+		11
+		0.13471798585050482 0.3440641365234004 0.06215784150733962
+		0.044532125078553614 0.3947115645783294 -0.0031921849846063069
+		-0.04666209841041645 0.3518089018636415 -0.072562586082540986
+		-0.059441364920889084 0.29391516137688345 -0.096875682704602714
+		0.012852701331328133 0.25324338924042761 -0.062157841507341521
+		0.10166114888676063 0.19976584898190472 0.0027450304893077426
+		0.15496119362073529 0.16480895840240434 0.059813711106672926
+		0.17106582979951956 0.22953519415411522 0.085206334175754989
+		0.13471798585050482 0.3440641365234004 0.06215784150733962
+		0.044532125078553614 0.3947115645783294 -0.0031921849846063069
+		-0.04666209841041645 0.3518089018636415 -0.072562586082540986
+		;
+createNode ikHandle -n "ikHandle6" -p "L_Foot_IK_Claw_Ctrl_03";
+	rename -uid "A2B8AE30-4236-0A21-8BBD-F8BFDC4FA687";
+	setAttr ".t" -type "double3" -2.189962513554633e-07 -2.5103637835144355e-08 8.8899138273035305e-08 ;
+	setAttr ".r" -type "double3" -33.951982267787876 74.7699801475529 -120.80215048769908 ;
+	setAttr ".s" -type "double3" 1 1 0.99999999999999989 ;
+	setAttr ".pv" -type "double3" 1.1796119636642276e-16 1.6883387199862155e-16 1 ;
+	setAttr ".roc" yes;
+createNode parentConstraint -n "L_Leg_IK_CTRL_GRP_parentConstraint1" -p "L_Leg_IK_CTRL_GRP";
+	rename -uid "4316F9E6-490B-466E-2738-7F82B684EFC6";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "WorldTransform_CtrlW0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "Cog_CtrlW1" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w2" -ln "Bear_ModelW2" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w3" -ln "L_Leg_Clav_CtrlW3" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 4 ".tg";
+	setAttr ".tg[0].tot" -type "double3" 0.43043834750737231 0.22168265766854311 -0.10345356416068541 ;
+	setAttr ".tg[1].tot" -type "double3" 0.45450664549855713 -3.8997329588220637 2.6415895520027179 ;
+	setAttr ".tg[1].tor" -type "double3" 90.000000000000128 -84.019701864368102 -93.086101517260829 ;
+	setAttr ".tg[2].tot" -type "double3" 2.9589171818979731 -5.4431086022434236 -0.4994836495006103 ;
+	setAttr ".tg[3].tot" -type "double3" -0.34458767911661248 2.6782628983094936 -0.2599922064717346 ;
+	setAttr ".tg[3].tor" -type "double3" 179.99999999999986 -2.781300251057981 41.997548545026824 ;
+	setAttr ".lr" -type "double3" -7.1562480332929135e-15 1.9862578341225723e-30 3.1805546814635174e-14 ;
+	setAttr ".rst" -type "double3" 3.1982012544335183 1.6471249784025108 2.2774141976328228 ;
+	setAttr ".rsrr" -type "double3" -8.9453100416161419e-16 -3.0935863893922486e-15 
+		-4.7708320221952752e-15 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+	setAttr -k on ".w2";
+	setAttr -k on ".w3";
+createNode scaleConstraint -n "L_Leg_IK_CTRL_GRP_scaleConstraint1" -p "L_Leg_IK_CTRL_GRP";
+	rename -uid "1E1777E5-4D7F-6B74-E19C-C28D3A4068FF";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "WorldTransform_CtrlW0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "Cog_CtrlW1" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w2" -ln "Bear_ModelW2" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w3" -ln "L_Leg_Clav_CtrlW3" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 4 ".tg";
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+	setAttr -k on ".w2";
+	setAttr -k on ".w3";
+createNode transform -n "L_Leg_PV_CTRL_GRP" -p "L_Leg_IK_Main_GRP";
+	rename -uid "25817DEE-4A1E-A50D-589A-7A98769E7E74";
+createNode transform -n "L_Leg_PV_CTRL_OFFSET_GRP" -p "L_Leg_PV_CTRL_GRP";
+	rename -uid "455F8FCF-4CDB-9385-6216-23ACE0370168";
+	setAttr ".t" -type "double3" 3.3306690738754696e-16 3.7870493212657768 2.6645352591003757e-15 ;
+createNode transform -n "L_Leg_PV_CTRL" -p "L_Leg_PV_CTRL_OFFSET_GRP";
+	rename -uid "0BAE2199-42B4-EB28-546F-CBB37BDC3A0B";
+	addAttr -ci true -sn "Follow" -ln "Follow" -min 0 -max 4 -en "Transform:COG:World:Clav:IK_Jnt" 
+		-at "enum";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".rx";
+	setAttr -l on -k off ".ry";
+	setAttr -l on -k off ".rz";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+	setAttr -k on ".Follow" 4;
+createNode nurbsCurve -n "L_Leg_PV_CTRLShape" -p "L_Leg_PV_CTRL";
+	rename -uid "8CE4AEF8-4EF7-50BD-4265-1A874C4E5179";
+	setAttr -k off ".v";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 13;
+	setAttr ".cc" -type "nurbsCurve" 
+		3 8 2 no 3
+		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
+		11
+		0.21458699681493251 6.580961435034072e-16 -0.21458699681493298
+		6.7857323231109122e-17 6.7857323231109122e-17 -1.1081941875543877
+		-0.21458699681493296 6.580961435034072e-16 -0.21458699681493271
+		-1.1081941875543881 3.5177356190060272e-33 -5.7448982375248304e-17
+		-0.21458699681493296 6.3181681562459735e-16 0.21458699681493287
+		-1.1100856969603225e-16 -6.7857323231109171e-17 1.1081941875543884
+		0.21458699681493251 6.3181681562459735e-16 0.21458699681493287
+		1.1081941875543881 -9.2536792101100989e-33 1.511240500779959e-16
+		0.21458699681493251 6.580961435034072e-16 -0.21458699681493298
+		6.7857323231109122e-17 6.7857323231109122e-17 -1.1081941875543877
+		-0.21458699681493296 6.580961435034072e-16 -0.21458699681493271
+		;
+createNode parentConstraint -n "L_Leg_PV_CTRL_GRP_parentConstraint1" -p "L_Leg_PV_CTRL_GRP";
+	rename -uid "A6F11B28-44D4-269A-728D-3D94DE79799A";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "WorldTransform_CtrlW0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "Cog_CtrlW1" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w2" -ln "Bear_ModelW2" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w3" -ln "L_Leg_Clav_CtrlW3" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w4" -ln "L_Leg_IK_CTRLW4" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 5 ".tg";
+	setAttr ".tg[0].tot" -type "double3" 0.38581418201645562 0.30147223478578355 -0.1101971987702598 ;
+	setAttr ".tg[0].tor" -type "double3" 82.232114263654807 -4.2187870713669042 -60.782888217954728 ;
+	setAttr ".tg[1].tot" -type "double3" 0.53814267097416257 -3.2791729995372108 2.373598249975907 ;
+	setAttr ".tg[1].tor" -type "double3" 174.04126037003755 -23.170172734091931 -97.675791750731605 ;
+	setAttr ".tg[2].tot" -type "double3" 2.6273550362909202 -4.8502638264356461 -0.54958954920187431 ;
+	setAttr ".tg[2].tor" -type "double3" 82.232114263654807 -4.2187870713669042 -60.782888217954728 ;
+	setAttr ".tg[3].tot" -type "double3" -0.195840766629503 2.0144630936333963 -0.22603398030300226 ;
+	setAttr ".tg[3].tor" -type "double3" -100.19813566072101 2.8577966659156044 102.63041944898994 ;
+	setAttr ".tg[4].tot" -type "double3" -0.33156214560705388 0.59284477580777661 -0.050105899701264445 ;
+	setAttr ".tg[4].tor" -type "double3" 82.232114263654807 -4.2187870713669042 -60.782888217954728 ;
+	setAttr ".lr" -type "double3" 82.232114263654807 -4.2187870713669016 -60.782888217954728 ;
+	setAttr ".rst" -type "double3" 2.8666391088264653 2.2399697542102879 2.2273082979315588 ;
+	setAttr ".rsrr" -type "double3" 82.232114263654807 -4.2187870713669033 -60.782888217954714 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+	setAttr -k on ".w2";
+	setAttr -k on ".w3";
+	setAttr -k on ".w4";
+createNode scaleConstraint -n "L_Leg_PV_CTRL_GRP_scaleConstraint1" -p "L_Leg_PV_CTRL_GRP";
+	rename -uid "C60F4AC5-4D4D-63AE-F1C7-CBBD7FECDF3B";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "WorldTransform_CtrlW0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "Cog_CtrlW1" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w2" -ln "Bear_ModelW2" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w3" -ln "L_Leg_Clav_CtrlW3" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w4" -ln "L_Leg_IK_CTRLW4" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 5 ".tg";
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+	setAttr -k on ".w2";
+	setAttr -k on ".w3";
+	setAttr -k on ".w4";
 createNode transform -n "R_Leg_Clav_Ctrl_GRP" -p "Pelvise_Ctrl";
 	rename -uid "248ACC35-4654-3E12-F307-37B22F7A843B";
 	setAttr ".t" -type "double3" 0.9326159616992209 -1.2397996430932281 -1.64155258666703 ;
@@ -1982,16 +2726,29 @@ createNode nurbsCurve -n "R_FootClaw_Ctrl_Shape3" -p "R_FootClaw_Ctrl_3";
 		-6.6613381477509582e-15 -0.49110400596653869 -0.25421563608003589
 		-0.17975760015580086 -0.49110400596653314 -0.1797576001558566
 		;
-createNode transform -n "R_Leg_IK_Base_Ctrl_GRP" -p "R_Leg_Clav_Ctrl";
-	rename -uid "C45DE0F9-4AD2-3FC3-01F1-2EADA7DCFBD3";
-	setAttr ".t" -type "double3" -4.523334641959309e-06 -0.99724098375200509 2.2104866870265028e-06 ;
-	setAttr ".r" -type "double3" 9.4710713591714217 142.85628938734803 40.496156898655968 ;
-	setAttr ".s" -type "double3" 0.99999999999999978 0.99999999999999978 0.99999999999999989 ;
-createNode transform -n "R_Leg_IK_Base_Ctrl" -p "R_Leg_IK_Base_Ctrl_GRP";
-	rename -uid "5304F181-4F55-3D88-DF80-F9AE909464F9";
-	setAttr ".s" -type "double3" 1 0.99999999999999989 1.0000000000000002 ;
-createNode nurbsCurve -n "R_Leg_IK_Base_CtrlShape" -p "R_Leg_IK_Base_Ctrl";
-	rename -uid "8616AF81-4ECC-7478-8E16-E198A783D845";
+createNode transform -n "R_Leg_IK_Ctrl_GRP" -p "R_Leg_Clav_Ctrl";
+	rename -uid "7825A296-4572-6246-911F-DBBCDABD5C94";
+createNode transform -n "R_Leg_IK_Main__GRP" -p "R_Leg_IK_Ctrl_GRP";
+	rename -uid "EC4E0C27-4CBA-AFB4-6A2D-60B3CC359617";
+	setAttr ".t" -type "double3" 3.6536673160428466 -1.915347675834457 -1.8758386273759808 ;
+	setAttr ".r" -type "double3" -1.9901910665561893e-16 -2.7813002510579676 41.997548545026724 ;
+	setAttr ".s" -type "double3" 0.99999999999999944 1 0.99999999999999978 ;
+createNode transform -n "R_Leg_IK_Base_CTRL_GRP" -p "R_Leg_IK_Main__GRP";
+	rename -uid "A7FBA3E7-4F49-7817-761B-A3B8FF027706";
+createNode transform -n "R_Leg_IK_Base_CTRL" -p "R_Leg_IK_Base_CTRL_GRP";
+	rename -uid "E20D8D49-4BC3-22F9-24CE-469EE0C67358";
+	addAttr -ci true -sn "Follow" -ln "Follow" -min 0 -max 3 -en "Transform:Cog:World:Clav" 
+		-at "enum";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".rx";
+	setAttr -l on -k off ".ry";
+	setAttr -l on -k off ".rz";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+	setAttr -k on ".Follow" 3;
+createNode nurbsCurve -n "R_Leg_IK_Base_CTRLShape" -p "R_Leg_IK_Base_CTRL";
+	rename -uid "D40EBF7F-475F-3F7D-7145-16AE6533BA7B";
 	setAttr -k off ".v";
 	setAttr ".ove" yes;
 	setAttr ".ovc" 13;
@@ -1999,98 +2756,25 @@ createNode nurbsCurve -n "R_Leg_IK_Base_CtrlShape" -p "R_Leg_IK_Base_Ctrl";
 		3 8 2 no 3
 		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
 		11
-		1.8576379951439603 3.0433668093545516e-16 -1.8576379951439614
-		1.3570992526564264e-15 8.3071796679594173e-16 -2.6270968467121554
-		-1.8576379951439603 8.3071796679594173e-16 -1.8576379951439603
-		-2.6270968467121576 1.3570992526564264e-15 0
-		-1.8576379951439603 8.3071796679594173e-16 1.857637995143959
-		1.3570992526564264e-15 -2.2204460492503131e-16 2.6270968467121572
-		1.857637995143959 3.0433668093545516e-16 1.8576379951439581
-		2.6270968467121572 -7.4842589078551689e-16 -1.0527625717209716e-15
-		1.8576379951439603 3.0433668093545516e-16 -1.8576379951439614
-		1.3570992526564264e-15 8.3071796679594173e-16 -2.6270968467121554
-		-1.8576379951439603 8.3071796679594173e-16 -1.8576379951439603
-		;
-createNode transform -n "R_Leg_IK_PV_Ctrl_Grp" -p "R_Leg_IK_Base_Ctrl";
-	rename -uid "96D86A08-416A-A231-8804-8AB97AFD1F93";
-	setAttr ".t" -type "double3" -0.6068334323447967 -2.5661306601383038 3.2798998883177459 ;
-	setAttr ".r" -type "double3" -167.52442554507971 -33.519531040189023 171.81762482766572 ;
-	setAttr ".s" -type "double3" 0.99999999999999978 1.0000000000000002 0.99999999999999978 ;
-	setAttr ".rp" -type "double3" -4.3091816902160636 9.1566019058227557 4.1099605560302725 ;
-	setAttr ".rpt" -type "double3" 5.7365841723645428 -1.2264776751122795 -11.484228852789611 ;
-	setAttr ".sp" -type "double3" -4.3091816902160645 9.1566019058227539 4.1099605560302734 ;
-	setAttr ".spt" -type "double3" 8.8817841970012484e-16 1.7763568394002513e-15 -8.8817841970012484e-16 ;
-createNode transform -n "R_Leg_Offset_GRP" -p "R_Leg_IK_PV_Ctrl_Grp";
-	rename -uid "B75F353A-4F96-EB05-F3D2-3E9FC620D8DE";
-	setAttr ".t" -type "double3" 0 0 4.190786074009841 ;
-	setAttr ".r" -type "double3" -66.051910170422175 21.087234175443921 -2.9757466978318101 ;
-	setAttr ".rp" -type "double3" -2.5331447124481201 2.2814083099365234 2.3401379585266113 ;
-	setAttr ".rpt" -type "double3" 1.6459056340067946e-14 -9.7699626167013776e-15 -2.3980817331903381e-14 ;
-	setAttr ".sp" -type "double3" -2.5331447124481201 2.2814083099365234 2.3401379585266113 ;
-createNode transform -n "R_Leg_IK_PV_Ctrl" -p "R_Leg_Offset_GRP";
-	rename -uid "AAEA5B48-4E3F-6F06-6987-A2A1A3748D8D";
-	setAttr ".t" -type "double3" -2.5921100000000008 2.2561999999999904 2.1310500000000063 ;
-	setAttr ".r" -type "double3" -22.998646376818858 -10.13576117950328 -22.519526327084176 ;
-	setAttr ".s" -type "double3" 1.0000000000000002 0.99999999999999967 1.0000000000000007 ;
-createNode nurbsCurve -n "R_Leg_IK_PV_CtrlShape" -p "R_Leg_IK_PV_Ctrl";
-	rename -uid "41572696-4CA6-1A92-E7B3-C0A1218C1A95";
-	setAttr -k off ".v";
-	setAttr ".ove" yes;
-	setAttr ".ovc" 13;
-	setAttr ".cc" -type "nurbsCurve" 
-		3 8 2 no 3
-		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
-		11
-		0.091501463893323379 5.6028487437127544e-18 -0.091501463893323393
+		0.78361162489122449 4.7982373409884731e-17 -0.7836116248912246
 		6.7857323231109122e-17 6.7857323231109122e-17 -1.1081941875543877
-		-0.09150146389332274 5.6028487437127544e-18 -0.091501463893323379
+		-0.78361162489122449 4.7982373409884719e-17 -0.78361162489122438
 		-1.1081941875543881 3.5177356190060272e-33 -5.7448982375248304e-17
-		-0.09150146389332274 -5.6028487437127544e-18 0.09150146389332274
+		-0.78361162489122449 -4.7982373409884725e-17 0.78361162489122449
 		-1.1100856969603225e-16 -6.7857323231109171e-17 1.1081941875543884
-		0.091501463893323379 -5.6028487437127544e-18 0.09150146389332274
+		0.78361162489122449 -4.7982373409884719e-17 0.78361162489122438
 		1.1081941875543881 -9.2536792101100989e-33 1.511240500779959e-16
-		0.091501463893323379 5.6028487437127544e-18 -0.091501463893323393
+		0.78361162489122449 4.7982373409884731e-17 -0.7836116248912246
 		6.7857323231109122e-17 6.7857323231109122e-17 -1.1081941875543877
-		-0.09150146389332274 5.6028487437127544e-18 -0.091501463893323379
+		-0.78361162489122449 4.7982373409884719e-17 -0.78361162489122438
 		;
-createNode transform -n "R_Leg_IK_Ctrl_GRP" -p "R_Leg_IK_PV_Ctrl";
-	rename -uid "7997FA48-40E0-AE4E-8C90-7FB018E70C49";
-	setAttr ".t" -type "double3" -0.4869488798287569 4.0857214833934385 -0.32874267447710759 ;
-	setAttr ".r" -type "double3" 89.810536089211155 -2.5890602863329568 3.4508071613579356 ;
-	setAttr ".s" -type "double3" 0.99999999999999978 0.99999999999999922 1.0000000000000002 ;
-createNode transform -n "R_Leg_IK_Ctrl" -p "R_Leg_IK_Ctrl_GRP";
-	rename -uid "18552473-4CD5-467A-8428-3B8FB51460CF";
-	setAttr ".s" -type "double3" 1 0.99999999999999967 1.0000000000000009 ;
-createNode nurbsCurve -n "R_Leg_IK_CtrlShape" -p "R_Leg_IK_Ctrl";
-	rename -uid "E1C5D86E-4586-01D1-DDF0-B4B8DA1674EF";
-	setAttr -k off ".v";
-	setAttr ".ove" yes;
-	setAttr ".ovc" 13;
-	setAttr ".cc" -type "nurbsCurve" 
-		3 8 2 no 3
-		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
-		11
-		1.2948942876051803 7.9289407227493903e-17 -1.294894287605181
-		1.1213215505364512e-16 1.1213215505364512e-16 -1.8312570633706933
-		-1.2948942876051803 7.928940722749389e-17 -1.2948942876051799
-		-1.8312570633706937 5.8129507190357096e-33 -3.8468734156791191e-16
-		-1.2948942876051803 -7.928940722749389e-17 1.2948942876051803
-		-1.8343827249189593e-16 -1.1213215505364517e-16 1.8312570633706939
-		1.2948942876051803 -7.928940722749389e-17 1.2948942876051799
-		1.8312570633706937 -1.5291422393287908e-32 -4.0026772871414427e-17
-		1.2948942876051803 7.9289407227493903e-17 -1.294894287605181
-		1.1213215505364512e-16 1.1213215505364512e-16 -1.8312570633706933
-		-1.2948942876051803 7.928940722749389e-17 -1.2948942876051799
-		;
-createNode ikHandle -n "R_Leg_ikHandle3" -p "R_Leg_IK_Ctrl";
-	rename -uid "57ADD245-49BA-AC0C-DF9B-AFB5CF515D76";
-	setAttr ".t" -type "double3" -3.6239626410861092e-08 2.6300894151454202e-07 7.0411158770156135e-07 ;
-	setAttr ".r" -type "double3" 1.1921374928034989 0 0 ;
-	setAttr ".s" -type "double3" 1 1.0000000000000002 0.999999999999999 ;
-	setAttr ".roc" yes;
-createNode poleVectorConstraint -n "ikHandle3_poleVectorConstraint1" -p "R_Leg_ikHandle3";
-	rename -uid "F02E5144-43B3-9CC4-F4A6-F5862929B54E";
-	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "R_Leg_PV_CtrlW0" -dv 1 -min 0 -at "double";
+createNode parentConstraint -n "R_Leg_IK_Base_CTRL_GRP_parentConstraint1" -p "R_Leg_IK_Base_CTRL_GRP";
+	rename -uid "2D87D5FD-4DA0-0F80-782F-D8B36D371EBA";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "WorldTransform_CtrlW0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "Cog_CtrlW1" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w2" -ln "Bear_ModelW2" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w3" -ln "R_Leg_Clav_CtrlW3" -dv 1 -min 0 -at "double";
 	setAttr -k on ".nds";
 	setAttr -k off ".v";
 	setAttr -k off ".tx";
@@ -2103,7 +2787,633 @@ createNode poleVectorConstraint -n "ikHandle3_poleVectorConstraint1" -p "R_Leg_i
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".rst" -type "double3" -0.6132449576667045 -1.1364002152126442 4.4961975034929367 ;
+	setAttr -s 4 ".tg";
+	setAttr ".tg[0].tot" -type "double3" -0.27018602591273777 0.42085284721301969 -0.14407671539926875 ;
+	setAttr ".tg[1].tot" -type "double3" 0.86433894673777578 -1.9047376612498481 -2.3816101931666322 ;
+	setAttr ".tg[1].tor" -type "double3" 90.000000000000298 -84.019701864368415 -93.086101517260801 ;
+	setAttr ".tg[2].tot" -type "double3" -2.2467940725355451 -3.9632535806459424 -0.80131784713341903 ;
+	setAttr ".tg[3].tot" -type "double3" -4.5233346379625061e-06 -0.99724098375200843 
+		2.2104866947980639e-06 ;
+	setAttr ".tg[3].tor" -type "double3" 1.4773148805456585e-15 -2.7813002510579681 
+		41.997548545026703 ;
+	setAttr ".lr" -type "double3" -1.7890620083232284e-15 -9.9392333795734938e-16 -1.9052267984469932e-14 ;
+	setAttr ".rst" -type "double3" -2.0075100000000008 3.1269799999999921 1.9755800000000077 ;
+	setAttr ".rsrr" -type "double3" 1.0982852884428706e-14 -2.5779886578268741e-15 -2.9219793130730506e-15 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+	setAttr -k on ".w2";
+	setAttr -k on ".w3";
+createNode scaleConstraint -n "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1" -p "R_Leg_IK_Base_CTRL_GRP";
+	rename -uid "F59FB637-4CE0-4662-FCF2-2683EB0C41EC";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "WorldTransform_CtrlW0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "Cog_CtrlW1" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w2" -ln "Bear_ModelW2" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w3" -ln "R_Leg_Clav_CtrlW3" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 4 ".tg";
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+	setAttr -k on ".w2";
+	setAttr -k on ".w3";
+createNode transform -n "R_Leg_IK_CTRL_GRP" -p "R_Leg_IK_Main__GRP";
+	rename -uid "6CAC2E4A-4EA1-3244-B435-5183B0A09774";
+createNode transform -n "R_Leg_IK_CTRL" -p "R_Leg_IK_CTRL_GRP";
+	rename -uid "209FFAAB-4187-E8F5-C95E-DEA3EB5E42C0";
+	addAttr -ci true -sn "Follow" -ln "Follow" -min 0 -max 3 -en "Transform:Cog:World:Clav" 
+		-at "enum";
+	addAttr -ci true -sn "RockFoot" -ln "RockFoot" -min -10 -max 10 -at "double";
+	addAttr -ci true -sn "HeelRotate" -ln "HeelRotate" -at "double";
+	addAttr -ci true -sn "HeelPivot" -ln "HeelPivot" -at "double";
+	addAttr -ci true -sn "HeelTwist" -ln "HeelTwist" -at "double";
+	addAttr -ci true -sn "ToeRotate" -ln "ToeRotate" -at "double";
+	addAttr -ci true -sn "ToePivot" -ln "ToePivot" -at "double";
+	addAttr -ci true -sn "ToeTwist" -ln "ToeTwist" -at "double";
+	addAttr -ci true -sn "BallRotate" -ln "BallRotate" -at "double";
+	addAttr -ci true -sn "BallPivot" -ln "BallPivot" -at "double";
+	addAttr -ci true -sn "BallTwist" -ln "BallTwist" -at "double";
+	addAttr -ci true -sn "ToeClawPivot1" -ln "ToeClawPivot1" -at "double";
+	addAttr -ci true -sn "ToeClawRotate1" -ln "ToeClawRotate1" -at "double";
+	addAttr -ci true -sn "ToeClawTwist1" -ln "ToeClawTwist1" -at "double";
+	addAttr -ci true -sn "ToeClawRotate2" -ln "ToeClawRotate2" -at "double";
+	addAttr -ci true -sn "ToeClawPivot2" -ln "ToeClawPivot2" -at "double";
+	addAttr -ci true -sn "ToeClawTwist2" -ln "ToeClawTwist2" -at "double";
+	addAttr -ci true -sn "ToeClawRotate3" -ln "ToeClawRotate3" -at "double";
+	addAttr -ci true -sn "ToeClawPivot3" -ln "ToeClawPivot3" -at "double";
+	addAttr -ci true -sn "ToeClawTwist3" -ln "ToeClawTwist3" -at "double";
+	addAttr -ci true -sn "FootRoll" -ln "FootRoll" -min -10 -max 10 -at "double";
+	addAttr -ci true -sn "ControlVis" -ln "ControlVis" -min 0 -max 1 -at "bool";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+	setAttr -k on ".Follow" 3;
+	setAttr -k on ".RockFoot";
+	setAttr -k on ".HeelRotate";
+	setAttr -k on ".HeelPivot";
+	setAttr -k on ".HeelTwist";
+	setAttr -k on ".ToeRotate";
+	setAttr -k on ".ToePivot";
+	setAttr -k on ".ToeTwist";
+	setAttr -k on ".BallRotate";
+	setAttr -k on ".BallPivot";
+	setAttr -k on ".BallTwist";
+	setAttr -k on ".ToeClawPivot1";
+	setAttr -k on ".ToeClawRotate1";
+	setAttr -k on ".ToeClawTwist1";
+	setAttr -k on ".ToeClawRotate2";
+	setAttr -k on ".ToeClawPivot2";
+	setAttr -k on ".ToeClawTwist2";
+	setAttr -k on ".ToeClawRotate3";
+	setAttr -k on ".ToeClawPivot3";
+	setAttr -k on ".ToeClawTwist3";
+	setAttr -k on ".FootRoll";
+	setAttr -k on ".ControlVis" yes;
+createNode nurbsCurve -n "R_Leg_IK_CTRLShape" -p "R_Leg_IK_CTRL";
+	rename -uid "AA911130-4292-3F26-38B4-2187F16FEE18";
+	setAttr -k off ".v";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 13;
+	setAttr ".cc" -type "nurbsCurve" 
+		3 8 2 no 3
+		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
+		11
+		1.7960801229019894 -1.4205660359000698 -1.7960801229019898
+		1.5553264599111654e-16 -1.4205660359000698 -2.5400408689167309
+		-1.7960801229019894 -1.4205660359000698 -1.7960801229019894
+		-2.5400408689167313 -1.4205660359000698 -7.0546338651056688e-16
+		-1.7960801229019894 -1.4205660359000698 1.7960801229019894
+		-2.5443763105288326e-16 -1.4205660359000698 2.5400408689167313
+		1.7960801229019894 -1.4205660359000698 1.7960801229019894
+		2.5400408689167313 -1.4205660359000698 -2.2740274286625516e-16
+		1.7960801229019894 -1.4205660359000698 -1.7960801229019898
+		1.5553264599111654e-16 -1.4205660359000698 -2.5400408689167309
+		-1.7960801229019894 -1.4205660359000698 -1.7960801229019894
+		;
+createNode transform -n "R_Foot_IK_Out_CTRL_GRP" -p "R_Leg_IK_CTRL";
+	rename -uid "1A6CF6D5-435A-2D46-38FA-7789286AED7B";
+	setAttr ".t" -type "double3" 2.9438837160844264 -1.7701746956443323 -2.5182403669446436 ;
+	setAttr ".r" -type "double3" 0 180 0 ;
+	setAttr ".s" -type "double3" 0.99999999999999978 1 -0.99999999999999978 ;
+	setAttr ".rp" -type "double3" 4.1780881881713858 0.53948730230331421 -3.3889498710632311 ;
+	setAttr ".rpt" -type "double3" -8.3561763763427717 0 6.7778997421264622 ;
+	setAttr ".sp" -type "double3" 4.1780881881713867 0.53948730230331421 3.3889498710632324 ;
+	setAttr ".spt" -type "double3" -8.8817841970012484e-16 0 -6.777899742126464 ;
+createNode transform -n "R_Foot_IK_Out_CTRL_Offset_GRP" -p "R_Foot_IK_Out_CTRL_GRP";
+	rename -uid "27EE254F-446D-F3C1-4238-8CBE83F229CB";
+createNode transform -n "R_Foot_IK_Out_CTRL" -p "R_Foot_IK_Out_CTRL_Offset_GRP";
+	rename -uid "72C5B18A-454C-209E-DF35-ED8A49386D02";
+	setAttr ".t" -type "double3" 4.1780881881713867 0.53948730230331399 3.3889498710632324 ;
+createNode nurbsCurve -n "R_Foot_IK_Out_CTRLShape" -p "R_Foot_IK_Out_CTRL";
+	rename -uid "BC19D4AF-4424-86C6-7C11-F1A07D81D941";
+	setAttr -k off ".v";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 9;
+	setAttr ".cc" -type "nurbsCurve" 
+		3 8 2 no 3
+		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
+		11
+		1.8191641660384832 -1.8163615200186447e-16 -1.432632704151642
+		1.323183649578664 -1.4152401694068568e-16 -1.6380745607421117
+		1.3352623940733208 -1.547742075572327e-16 -1.4326327041516418
+		1.3394297380136546 -1.8537558921303569e-16 -0.93665218769182257
+		1.3352623940733208 -2.1551430274942962e-16 -0.44067167123200324
+		1.323183649578664 -2.2742348334132343e-16 -0.23522981464153303
+		1.8191641660384832 -2.4237624719406139e-16 -0.44067167123200324
+		2.0246060226289533 -2.2341051356838689e-16 -0.93665218769182257
+		1.8191641660384832 -1.8163615200186447e-16 -1.432632704151642
+		1.323183649578664 -1.4152401694068568e-16 -1.6380745607421117
+		1.3352623940733208 -1.547742075572327e-16 -1.4326327041516418
+		;
+createNode transform -n "R_Foot_IK_In_CTRL_GRP" -p "R_Foot_IK_Out_CTRL";
+	rename -uid "9DBA3C7B-48F6-D37D-BC0B-818540843A42";
+	setAttr ".t" -type "double3" -1.9355297088623047 0.059554755687713623 0 ;
+	setAttr ".r" -type "double3" 0 180 0 ;
+	setAttr ".s" -type "double3" 1 1 -1 ;
+	setAttr ".rp" -type "double3" 4.4408920985006262e-16 0 4.4408920985006262e-16 ;
+	setAttr ".rpt" -type "double3" -8.8817841970012504e-16 0 -8.8817841970012543e-16 ;
+	setAttr ".sp" -type "double3" 4.4408920985006262e-16 0 -4.4408920985006262e-16 ;
+	setAttr ".spt" -type "double3" 0 0 8.8817841970012523e-16 ;
+createNode transform -n "R_Foot_IK_In__OffsetCTRL_GRP" -p "R_Foot_IK_In_CTRL_GRP";
+	rename -uid "DFA93EAB-4BD6-F159-B029-1FB25126DA9F";
+createNode transform -n "R_Foot_IK_In_CTRL" -p "R_Foot_IK_In__OffsetCTRL_GRP";
+	rename -uid "BEA8FAED-4C71-AA36-00AF-B4B172FCE6CC";
+	setAttr ".rp" -type "double3" 4.4408920985006262e-16 0 -4.4408920985006262e-16 ;
+	setAttr ".sp" -type "double3" 4.4408920985006262e-16 0 -4.4408920985006262e-16 ;
+createNode nurbsCurve -n "R_Foot_IK_In_CTRLShape" -p "R_Foot_IK_In_CTRL";
+	rename -uid "824523BD-4BF3-8763-3C4C-0BBC8788E76F";
+	setAttr -k off ".v";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 9;
+	setAttr ".cc" -type "nurbsCurve" 
+		3 8 2 no 3
+		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
+		11
+		1.7041444624024 3.1337005812540837e-17 -0.54714601875807056
+		1.72796164938895 4.4317218624259719e-17 -0.75778675064240197
+		2.1766432624113468 3.1337005812540837e-17 -0.49373204392521447
+		2.3297970704048958 0 0.038613157304772765
+		2.0616682648798341 -3.1337005812540837e-17 0.52333415522339344
+		1.5653624485460698 -4.4317218624259744e-17 0.68056206202481551
+		1.5891694648708865 -3.1337005812540837e-17 0.46992018039053762
+		1.6466548572236281 0 -0.038613157304777095
+		1.7041444624024 3.1337005812540837e-17 -0.54714601875807056
+		1.72796164938895 4.4317218624259719e-17 -0.75778675064240197
+		2.1766432624113468 3.1337005812540837e-17 -0.49373204392521447
+		;
+createNode transform -n "R_Foot_IK_Heel_Ctrl_GRP" -p "R_Foot_IK_In_CTRL";
+	rename -uid "95C980C5-4CE8-002B-45AA-D09734A0C2B2";
+	setAttr ".t" -type "double3" -0.93302464485168457 -0.15671989321708679 -1.4941157102584846 ;
+createNode transform -n "R_Foot_IK_Heel_Ctrl_Offset_GRP" -p "R_Foot_IK_Heel_Ctrl_GRP";
+	rename -uid "2543DCEC-4EDA-44B6-A110-0AAFE6F61025";
+createNode transform -n "R_Foot_IK_Heel_Ctrl_Offset__2_GRP" -p "R_Foot_IK_Heel_Ctrl_Offset_GRP";
+	rename -uid "79468DE8-43C2-77AA-C2F0-C4851E4A3A7A";
+createNode transform -n "R_Foot_IK_Heel_Ctrl" -p "R_Foot_IK_Heel_Ctrl_Offset__2_GRP";
+	rename -uid "0C0C466A-4FFA-1CC3-20D0-82955837E479";
+createNode nurbsCurve -n "R_Foot_IK_Heel_CtrlShape" -p "R_Foot_IK_Heel_Ctrl";
+	rename -uid "CF58DCE3-454D-B110-4E2E-22AC5D243D0B";
+	setAttr -k off ".v";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 9;
+	setAttr ".cc" -type "nurbsCurve" 
+		3 8 2 no 3
+		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
+		11
+		-0.44265517532819504 2.710481217958426e-17 -2.2047586140742608
+		2.3595016705362068e-16 3.8331992989943479e-17 -2.388112391149841
+		0.44265517532819559 2.7104812179584254e-17 -2.2047586140742608
+		0.62600895240377474 1.9871372855213856e-33 -1.7928797118922095
+		0.44265517532819554 -2.7104812179584254e-17 -1.7928752853405681
+		2.6409415877306034e-16 -3.8331992989943504e-17 -1.7928734518028437
+		-0.44265517532819509 -2.7104812179584254e-17 -1.7928752853405681
+		-0.6260089524037743 -5.2273203498617904e-33 -1.7928797118922095
+		-0.44265517532819504 2.710481217958426e-17 -2.2047586140742608
+		2.3595016705362068e-16 3.8331992989943479e-17 -2.388112391149841
+		0.44265517532819559 2.7104812179584254e-17 -2.2047586140742608
+		;
+createNode transform -n "R_Foot_IK_Toe_Ctrl_GRP" -p "R_Foot_IK_Heel_Ctrl";
+	rename -uid "2BBB88BA-4C81-47B9-1273-8E8187A43F19";
+	setAttr ".t" -type "double3" -4.4408920985006262e-16 0 1.9340210240677107 ;
+	setAttr ".rp" -type "double3" 0 -5.5511151231257827e-17 0 ;
+	setAttr ".sp" -type "double3" 0 -5.5511151231257827e-17 0 ;
+createNode transform -n "R_Foot_IK_Toe_Ctrl_Offset_GRP" -p "R_Foot_IK_Toe_Ctrl_GRP";
+	rename -uid "38E8DF4E-4D94-1B17-DB87-34BFB66DD306";
+createNode transform -n "R_Foot_IK_Toe_Ctrl_Offset_2_GRP" -p "R_Foot_IK_Toe_Ctrl_Offset_GRP";
+	rename -uid "4BBF80CC-47E7-F753-038E-1695D65F3604";
+createNode transform -n "R_Foot_IK_Toe_Ctrl" -p "R_Foot_IK_Toe_Ctrl_Offset_2_GRP";
+	rename -uid "25546BC5-4D0E-0011-1923-A5AA84D2DEF2";
+	setAttr ".t" -type "double3" 0 0 8.8817841970012523e-16 ;
+	setAttr ".rp" -type "double3" 0 -5.5511151231257827e-17 0 ;
+	setAttr ".sp" -type "double3" 0 -5.5511151231257827e-17 0 ;
+createNode nurbsCurve -n "R_Foot_IK_Toe_CtrlShape" -p "R_Foot_IK_Toe_Ctrl";
+	rename -uid "AC150269-46F9-7BAC-DE37-CE913456ACED";
+	setAttr -k off ".v";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 9;
+	setAttr ".cc" -type "nurbsCurve" 
+		3 8 2 no 3
+		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
+		11
+		0.50507849572164021 -1.2702703879119129e-16 2.0418943393054239
+		0.068212990818826133 -1.2652657171162706e-16 2.2386447965824687
+		-0.37982115270659028 -1.4875469891231345e-16 2.0688578181413542
+		-0.57563427158133318 -1.8066746971378699e-16 1.6627543090366939
+		-0.39236568853964515 -2.0327233945325127e-16 1.6571655652272623
+		0.050084079831278314 -2.0363569157421269e-16 1.6436819931221649
+		0.49253395988858528 -1.8154467933212909e-16 1.630202086391332
+		0.67580281256505481 -1.4993991809186295e-16 1.6246221915781611
+		0.50507849572164021 -1.2702703879119129e-16 2.0418943393054239
+		0.068212990818826133 -1.2652657171162706e-16 2.2386447965824687
+		-0.37982115270659028 -1.4875469891231345e-16 2.0688578181413542
+		;
+createNode transform -n "R_Foot_IK_Ball_Ctrl_GRP" -p "R_Foot_IK_Toe_Ctrl";
+	rename -uid "DBC66498-4EA3-2218-751E-2FB5055BB9DF";
+	setAttr ".t" -type "double3" -0.24638080596923828 0.57968172430992126 -0.45046415742189794 ;
+createNode transform -n "R_Foot_IK_Ball__Offset_Ctrl_GRP" -p "R_Foot_IK_Ball_Ctrl_GRP";
+	rename -uid "D98F1A16-4AE9-9B16-3BC2-1D9DFCB4894F";
+createNode transform -n "R_Foot_IK_Ball__Offset_2_Ctrl_GRP" -p "R_Foot_IK_Ball__Offset_Ctrl_GRP";
+	rename -uid "5FD0FADF-43B8-E139-41E4-2A94E1DD96AD";
+createNode transform -n "R_Foot_IK_Ball_Ctrl" -p "R_Foot_IK_Ball__Offset_2_Ctrl_GRP";
+	rename -uid "471B597F-4D4F-ACC4-1255-338F6F066215";
+createNode nurbsCurve -n "R_Foot_IK_Ball_CtrlShape" -p "R_Foot_IK_Ball_Ctrl";
+	rename -uid "17EA15AE-43B7-2751-85FE-D7A014C28373";
+	setAttr -k off ".v";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 9;
+	setAttr ".cc" -type "nurbsCurve" 
+		3 8 2 no 3
+		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
+		11
+		0.060195946339115347 1.0912105700614714 0.0024087445177422401
+		0.37337185006937723 1.0912092728828071 0.0034064791652832012
+		0.68654775379963917 1.0912105700614714 0.0024087445177426231
+		0.81626946053316463 1.0912137017277959 2.146708622651822e-16
+		0.68654775379963917 1.3519542751544933 -0.0024087445177412318
+		0.37337185006937723 1.4816721448696244 -0.0034064791652821838
+		0.060195946339115347 1.3519542751544933 -0.0024087445177415037
+		-0.069525760394410163 1.0912137017277959 -7.2270889641729774e-18
+		0.060195946339115347 1.0912105700614714 0.0024087445177422401
+		0.37337185006937723 1.0912092728828071 0.0034064791652832012
+		0.68654775379963917 1.0912105700614714 0.0024087445177426231
+		;
+createNode ikHandle -n "R_Foot_IK_01_Handle" -p "R_Foot_IK_Ball_Ctrl";
+	rename -uid "DC753CE7-4406-3529-DC91-F4883189B1EE";
+	setAttr ".v" no;
+	setAttr ".t" -type "double3" 0.33565393013000122 -3.8890838747196455e-06 -1.0274505592988703e-06 ;
+	setAttr ".r" -type "double3" -71.974571114814509 -11.393718270430027 -3.678185901208102 ;
+	setAttr ".pv" -type "double3" -1.2246467991473532e-16 0 1 ;
+	setAttr ".roc" yes;
+createNode ikHandle -n "R_Leg_IK_Handle" -p "R_Foot_IK_Ball_Ctrl";
+	rename -uid "F79F4E0E-4351-3A92-AA82-C1A78130CBC1";
+	setAttr ".v" no;
+	setAttr ".t" -type "double3" 0.4780802140455771 0.74817080656046442 -0.86015066050591127 ;
+	setAttr ".s" -type "double3" 1.0000000000000002 1 1.0000000000000002 ;
+	setAttr ".roc" yes;
+createNode poleVectorConstraint -n "ikHandle4_poleVectorConstraint1" -p "R_Leg_IK_Handle";
+	rename -uid "9D392E66-4896-8611-605C-5F8508896F11";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "R_Leg_PV_CTRLW0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr ".rst" -type "double3" -0.40844851940288862 0.066419396669404218 4.0783358665323419 ;
+	setAttr -k on ".w0";
+createNode transform -n "R_Foot_IK_Claw_Ctrl_01_GRP" -p "R_Foot_IK_Toe_Ctrl";
+	rename -uid "63CA3A38-4A31-0B97-2856-A1B71FA439DD";
+	setAttr ".t" -type "double3" 0.58246064186096191 0.56514522433280945 0.34623989645688624 ;
+	setAttr ".rp" -type "double3" 0.20988106727600231 0.096932053565988774 -0.17216014862060902 ;
+	setAttr ".sp" -type "double3" 0.20988106727600231 0.096932053565988774 -0.17216014862060902 ;
+createNode transform -n "R_Foot_IK_Claw_Ctrl__offset_01_GRP" -p "R_Foot_IK_Claw_Ctrl_01_GRP";
+	rename -uid "EEE25979-447C-1F6D-8D64-C6984A9AA869";
+createNode transform -n "R_Foot_IK_Claw_Ctrl_01" -p "R_Foot_IK_Claw_Ctrl__offset_01_GRP";
+	rename -uid "75CFE5CD-4366-4E9D-9D3D-C2B061F70F71";
+	setAttr ".rp" -type "double3" 0.20988106727600231 0.096932053565988774 -0.17216014862060902 ;
+	setAttr ".sp" -type "double3" 0.20988106727600231 0.096932053565988774 -0.17216014862060902 ;
+createNode nurbsCurve -n "R_Foot_IK_Claw_Ctrl_Shape1" -p "R_Foot_IK_Claw_Ctrl_01";
+	rename -uid "FDD4C92A-46DA-B45E-D5DE-2A8C2C0D4369";
+	setAttr -k off ".v";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 9;
+	setAttr ".cc" -type "nurbsCurve" 
+		3 8 2 no 3
+		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
+		11
+		0.096997609537532323 0.50144842765008646 -0.15746939487834349
+		0.028838768456759565 0.41490752059277736 -0.26355921016941464
+		0.079080423366808497 0.38606718440823096 -0.23402659491949407
+		0.18765558344585551 0.312945565386474 -0.15013466739934422
+		0.29096239245642463 0.23837631624777311 -0.061026180976647575
+		0.3284851227656117 0.20604109180160068 -0.018899678475281609
+		0.30887957862714843 0.35375755948962834 0.015531019064503031
+		0.21452868975592809 0.48207307525793602 -0.03866289896432247
+		0.096997609537532323 0.50144842765008646 -0.15746939487834349
+		0.028838768456759565 0.41490752059277736 -0.26355921016941464
+		0.079080423366808497 0.38606718440823096 -0.23402659491949407
+		;
+createNode ikHandle -n "ikHandle8" -p "R_Foot_IK_Claw_Ctrl_01";
+	rename -uid "8F9CAF28-4017-2C3A-6C7D-F8B7EA4974BA";
+	setAttr ".v" no;
+	setAttr ".t" -type "double3" 0.20988103823922888 0.09693206421172218 -0.17215991479849357 ;
+	setAttr ".r" -type "double3" 146.04801773220279 -74.769980147551621 120.80215048771004 ;
+	setAttr ".s" -type "double3" 0.99999999999999978 0.99999999999999989 0.99999999999999989 ;
+	setAttr ".pv" -type "double3" -2.0816681711721685e-17 2.4560739271728663e-15 1 ;
+	setAttr ".roc" yes;
+createNode transform -n "R_Foot_IK_Claw_Ctrl_02_GRP" -p "R_Foot_IK_Toe_Ctrl";
+	rename -uid "905FCA4D-4259-8A8D-FC00-2B8185AEBBD8";
+	setAttr ".t" -type "double3" -0.20730080722153632 0.54866171447521273 0.52390172883036268 ;
+createNode transform -n "R_Foot_IK_Claw_Ctrl_Offset_02_GRP" -p "R_Foot_IK_Claw_Ctrl_02_GRP";
+	rename -uid "2C2EF52D-4F01-5F2C-287A-2AB7D4829A11";
+createNode transform -n "R_Foot_IK_Claw_Ctrl_02" -p "R_Foot_IK_Claw_Ctrl_Offset_02_GRP";
+	rename -uid "539961C0-43D3-5290-B22B-9A863BB3C57D";
+createNode nurbsCurve -n "R_Foot_IK_Claw_Ctrl_Shape2" -p "R_Foot_IK_Claw_Ctrl_02";
+	rename -uid "DFEC39EF-413B-B6D6-41D6-4BAD7BBE9888";
+	setAttr -k off ".v";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 9;
+	setAttr ".tw" yes;
+	setAttr -s 11 ".cp[0:10]" -type "double3" -0.76473323114348157 0.38637904482086477 
+		0.64582086535258088 9.6292006265843055e-16 0.42371975044343868 0.88915421817919016 
+		0.76473323114348335 0.5239956000464151 0.70906300136433376 1.0814961070805136 0.51479071149255951 
+		0.15880219245367283 0.76473323114348335 0.3437081590826474 -0.46585002393024322 1.1002321063019766e-15 
+		0.16875480630694006 -0.77242371680120359 -0.76473323114348157 0.20609160385709718 
+		-0.52909215994199665 -1.0814961070805116 0.29623451495068231 0.05836398074826419 
+		0 0 0 0 0 0 0 0 0;
+createNode ikHandle -n "ikHandle11" -p "R_Foot_IK_Claw_Ctrl_02";
+	rename -uid "70B57DAA-481D-1E1C-BBF8-2FB905D69FB6";
+	setAttr ".v" no;
+	setAttr ".t" -type "double3" -0.022492794087940027 0.044837615441992384 -0.006733527536848527 ;
+	setAttr ".r" -type "double3" 143.33935012475553 -73.484330216183793 117.47411629196303 ;
+	setAttr ".pv" -type "double3" -2.0816681711721685e-17 2.4560739271728663e-15 1 ;
+	setAttr ".roc" yes;
+createNode transform -n "R_Foot_IK_Claw_Ctrl_03_GRP" -p "R_Foot_IK_Toe_Ctrl";
+	rename -uid "8B1393E6-48C4-7F5C-4499-AFA6478D3E72";
+	setAttr ".t" -type "double3" -1.5415370464324947 0.75370094180107094 -0.57421532090456395 ;
+	setAttr ".rp" -type "double3" 1.2951562404632568 -0.1740192174911499 0.12375116348266602 ;
+	setAttr ".sp" -type "double3" 1.2951562404632568 -0.1740192174911499 0.12375116348266602 ;
+createNode transform -n "R_Foot_IK_Claw_Ctrl__Offset_03_GRP" -p "R_Foot_IK_Claw_Ctrl_03_GRP";
+	rename -uid "DE10BCEF-4FE3-9CBE-96CB-CD819146EF50";
+createNode transform -n "R_Foot_IK_Claw_Ctrl_03" -p "R_Foot_IK_Claw_Ctrl__Offset_03_GRP";
+	rename -uid "4B1E2A3B-4838-0B43-D1BD-378DCEC5EA30";
+	setAttr ".rp" -type "double3" 1.2951562404632568 -0.1740192174911499 0.12375116348266602 ;
+	setAttr ".sp" -type "double3" 1.2951562404632568 -0.1740192174911499 0.12375116348266602 ;
+createNode nurbsCurve -n "R_Foot_IK_Claw_Ctrl_Shape3" -p "R_Foot_IK_Claw_Ctrl_03";
+	rename -uid "EE582AE7-4238-3586-685B-6AA70F0C4212";
+	setAttr -k off ".v";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 9;
+	setAttr ".cc" -type "nurbsCurve" 
+		3 8 2 no 3
+		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
+		11
+		0.37657806750912715 0.16861899870258307 0.39683923927275994
+		0.46676392828107832 0.21926642675751207 0.33148921278081406
+		0.55795815177004848 0.17636376404282417 0.26211881168287937
+		0.57073741828052116 0.11847002355606612 0.23780571506081766
+		0.49844335202830387 0.077798251419610276 0.27252355625807884
+		0.40963490447287132 0.024320711161087395 0.33742642825472807
+		0.35633485973889667 -0.010636179418412977 0.39449510887209333
+		0.3402302235601124 0.054090056333297901 0.41988773194117529
+		0.37657806750912715 0.16861899870258307 0.39683923927275994
+		0.46676392828107832 0.21926642675751207 0.33148921278081406
+		0.55795815177004848 0.17636376404282417 0.26211881168287937
+		;
+createNode ikHandle -n "ikHandle10" -p "R_Foot_IK_Claw_Ctrl_03";
+	rename -uid "96B4AD1F-4F36-ADB7-A69A-CA8BB346DEE8";
+	setAttr ".v" no;
+	setAttr ".t" -type "double3" 0.50115165882177859 -0.05372428611282043 0.24306471950239539 ;
+	setAttr ".r" -type "double3" 143.33935012475519 -73.484330216183722 117.47411629196336 ;
+	setAttr ".s" -type "double3" 1 0.99999999999999989 1 ;
+	setAttr ".pv" -type "double3" -2.0816681711721685e-17 2.4560739271728663e-15 1 ;
+	setAttr ".roc" yes;
+createNode parentConstraint -n "R_Leg_IK_CTRL_GRP_parentConstraint1" -p "R_Leg_IK_CTRL_GRP";
+	rename -uid "C350499C-4ED4-398A-0264-1B9169AAD7AB";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "WorldTransform_CtrlW0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "Cog_CtrlW1" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w2" -ln "Bear_ModelW2" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w3" -ln "R_Leg_Clav_CtrlW3" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 4 ".tg";
+	setAttr ".tg[0].tot" -type "double3" -0.3962103511305417 0.23824362826956311 -0.071041339254134472 ;
+	setAttr ".tg[1].tot" -type "double3" 0.2550694877896218 -3.1255709637506786 -3.4542487240109425 ;
+	setAttr ".tg[1].tor" -type "double3" 90.000000000000298 -84.019701864368415 -93.086101517260801 ;
+	setAttr ".tg[2].tot" -type "double3" -3.1831677886199725 -5.3200588850016031 -0.25865748018878554 ;
+	setAttr ".tg[3].tot" -type "double3" 0.19319474384938706 -2.6489898423059044 0.4965869418058888 ;
+	setAttr ".tg[3].tor" -type "double3" 1.4773148805456585e-15 -2.7813002510579681 
+		41.997548545026703 ;
+	setAttr ".lr" -type "double3" -1.7890620083232284e-15 -9.9392333795734938e-16 -1.9052267984469932e-14 ;
+	setAttr ".rst" -type "double3" -2.9438837160844278 1.7701746956443327 2.5182403669446449 ;
+	setAttr ".rsrr" -type "double3" 1.0982852884428706e-14 -2.5779886578268741e-15 -2.9219793130730506e-15 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+	setAttr -k on ".w2";
+	setAttr -k on ".w3";
+createNode scaleConstraint -n "R_Leg_IK_CTRL_GRP_scaleConstraint1" -p "R_Leg_IK_CTRL_GRP";
+	rename -uid "E0E97425-4B26-5B9A-D316-3CA7A2538E08";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "WorldTransform_CtrlW0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "Cog_CtrlW1" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w2" -ln "Bear_ModelW2" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w3" -ln "R_Leg_Clav_CtrlW3" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 4 ".tg";
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+	setAttr -k on ".w2";
+	setAttr -k on ".w3";
+createNode transform -n "R_Leg_PV_CTRL_GRP" -p "R_Leg_IK_Main__GRP";
+	rename -uid "45C4D7D1-4F22-54B6-8B74-1FA233C75D2A";
+createNode transform -n "R_Leg_PV_OFFSET_CTRL_GRP" -p "R_Leg_PV_CTRL_GRP";
+	rename -uid "E0B58981-4BC9-D166-AAD1-67AC8B1327B2";
+	setAttr ".t" -type "double3" 1.9428902930940239e-16 2.7755575615628914e-16 -3.787 ;
+createNode transform -n "R_Leg_PV_CTRL" -p "R_Leg_PV_OFFSET_CTRL_GRP";
+	rename -uid "E07A480B-4F3F-CC46-E5E6-AF93D57E3760";
+	addAttr -ci true -sn "Follow" -ln "Follow" -min 0 -max 4 -en "Transoform:Cog:World:Clav:IK_Jnt" 
+		-at "enum";
+	setAttr -l on -k off ".v";
+	setAttr -l on -k off ".rx";
+	setAttr -l on -k off ".ry";
+	setAttr -l on -k off ".rz";
+	setAttr -l on -k off ".sx";
+	setAttr -l on -k off ".sy";
+	setAttr -l on -k off ".sz";
+	setAttr -k on ".Follow" 4;
+createNode nurbsCurve -n "R_Leg_PV_CTRLShape" -p "R_Leg_PV_CTRL";
+	rename -uid "987F6BB3-42B1-0C4F-5CFA-BCA356750CE1";
+	setAttr -k off ".v";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 13;
+	setAttr ".cc" -type "nurbsCurve" 
+		3 8 2 no 3
+		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
+		11
+		0.11473719787503567 0.48512246989623653 -0.22669507899494756
+		-0.29999480648684596 -0.23830362131277669 -0.1405227691742163
+		-1.0826564433361863 -0.52603388925183792 -0.22669507899494773
+		-0.37111760652367198 -0.90694783849862171 3.5839161024040299e-16
+		-0.11473719787503542 -1.6722268981131192 0.22669507899494895
+		0.29999480648684679 -0.94880080690410729 0.1405227691742173
+		1.0826564433361867 -0.66107053896504475 0.22669507899494895
+		0.37111760652367293 -0.28015658971825941 3.8483937582566982e-16
+		0.11473719787503567 0.48512246989623653 -0.22669507899494756
+		-0.29999480648684596 -0.23830362131277669 -0.1405227691742163
+		-1.0826564433361863 -0.52603388925183792 -0.22669507899494773
+		;
+createNode parentConstraint -n "R_Leg_PV_CTRL_GRP_parentConstraint1" -p "R_Leg_PV_CTRL_GRP";
+	rename -uid "C840FCF2-446C-9223-A7E2-57B76DBD65B4";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "WorldTransform_CtrlW0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "Cog_CtrlW1" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w2" -ln "Bear_ModelW2" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w3" -ln "R_Leg_Clav_CtrlW3" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w4" -ln "R_Leg_IK_CTRLW4" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 5 ".tg";
+	setAttr ".tg[0].tot" -type "double3" -0.34610979909846046 0.31244134803377649 -0.090730284433460207 ;
+	setAttr ".tg[0].tor" -type "double3" -167.54270269763808 5.3112368872862188 147.14271310229745 ;
+	setAttr ".tg[1].tot" -type "double3" 0.42857865240877713 -2.6246729134249764 -3.0265846793765196 ;
+	setAttr ".tg[1].tor" -type "double3" 95.898560179996537 50.857872404874065 78.481646340345691 ;
+	setAttr ".tg[2].tot" -type "double3" -2.8109155269785542 -4.7687621852530988 -0.40494837070920742 ;
+	setAttr ".tg[2].tor" -type "double3" -167.54270269763808 5.3112368872862188 147.14271310229745 ;
+	setAttr ".tg[3].tot" -type "double3" 0.10592037557827894 -1.9857509698052993 0.36853146653440549 ;
+	setAttr ".tg[3].tor" -type "double3" 10.935191379719297 172.35452914783289 8.9684801166241179 ;
+	setAttr ".tg[4].tot" -type "double3" 0.37225226164141789 0.55129669974850293 -0.14629089052042366 ;
+	setAttr ".tg[4].tor" -type "double3" -167.54270269763808 5.3112368872862188 147.14271310229745 ;
+	setAttr ".lr" -type "double3" 12.457297302361912 174.68876311271379 -32.857286897702551 ;
+	setAttr ".rst" -type "double3" -2.5716314544430103 2.3214713953928361 2.3719494764242217 ;
+	setAttr ".rsrr" -type "double3" -167.54270269763805 5.3112368872862241 147.14271310229745 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+	setAttr -k on ".w2";
+	setAttr -k on ".w3";
+	setAttr -k on ".w4";
+createNode scaleConstraint -n "R_Leg_PV_CTRL_GRP_scaleConstraint1" -p "R_Leg_PV_CTRL_GRP";
+	rename -uid "74C96597-4A45-7009-CFEA-93AC40D857C8";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "WorldTransform_CtrlW0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "Cog_CtrlW1" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w2" -ln "Bear_ModelW2" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w3" -ln "R_Leg_Clav_CtrlW3" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w4" -ln "R_Leg_IK_CTRLW4" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 5 ".tg";
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+	setAttr -k on ".w2";
+	setAttr -k on ".w3";
+	setAttr -k on ".w4";
+createNode parentConstraint -n "Pelvise_Ctrl_GRP_parentConstraint1" -p "Pelvise_Ctrl_GRP";
+	rename -uid "752B5253-4B66-D421-4A28-E3AB4FD523BE";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "Cog_CtrlW0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr ".rst" -type "double3" 0 0 1.1102230246251565e-16 ;
+	setAttr -k on ".w0";
+createNode parentConstraint -n "Pelvise_Ctrl_GRP_parentConstraint2" -p "Pelvise_Ctrl_GRP";
+	rename -uid "88524100-43C2-B773-7F55-DBAFC6F3F380";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "Cog_CtrlW0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr ".rst" -type "double3" 0 0 1.1102230246251565e-16 ;
+	setAttr -k on ".w0";
+createNode scaleConstraint -n "Pelvise_Ctrl_GRP_scaleConstraint1" -p "Pelvise_Ctrl_GRP";
+	rename -uid "416AD2F9-46BF-DD1D-31C8-65BEA62AFF3C";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "Cog_CtrlW0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
 	setAttr -k on ".w0";
 createNode transform -n "Joints" -p "Bear_Enemy";
 	rename -uid "32402CF6-4A4F-F965-756C-17990188BE78";
@@ -2168,7 +3478,7 @@ createNode joint -n "L_FK_Foot_Jnt1" -p "L_FK_Leg_Jnt3";
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
 	setAttr ".jot" -type "string" "yxz";
-	setAttr ".jo" -type "double3" -39.270854638346968 -7.6402906140610813 -3.3144989497805 ;
+	setAttr ".jo" -type "double3" -39.270854638346968 -7.6402906140610831 -3.3144989497805 ;
 	setAttr ".radi" 0.3;
 createNode joint -n "L_FK_Foot_Jnt2" -p "L_FK_Foot_Jnt1";
 	rename -uid "D023BCE3-4D1C-5D29-0691-8A8CA2C79E9D";
@@ -2203,7 +3513,7 @@ createNode parentConstraint -n "L_FK_Foot_Claw_Jnt2_parentConstraint1" -p "L_FK_
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 88.889792411774792 20.71458165051871 -2.2102438757986405e-14 ;
+	setAttr ".lr" -type "double3" 88.889792411774792 20.714581650518703 -4.760525270950918e-14 ;
 	setAttr ".rst" -type "double3" -0.91075330698057844 0.37954752849766971 0.18626433848447976 ;
 	setAttr ".rsrr" -type "double3" 88.889792411774778 20.714581650518717 -4.9305440306277393e-14 ;
 	setAttr -k on ".w0";
@@ -2248,7 +3558,7 @@ createNode parentConstraint -n "L_FK_Foot_Claw_Jnt3_parentConstraint1" -p "L_FK_
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 85.687368870147594 -36.150805823924877 -1.1816783543992918e-14 ;
+	setAttr ".lr" -type "double3" 85.687368870147608 -36.150805823924912 -2.7572494935983491e-14 ;
 	setAttr ".rst" -type "double3" -0.65394749852549872 -0.93670588962819945 0.1298505293425527 ;
 	setAttr ".rsrr" -type "double3" 85.687368870147594 -36.150805823924912 -1.5755711391990572e-14 ;
 	setAttr -k on ".w0";
@@ -2293,7 +3603,7 @@ createNode parentConstraint -n "L_FK_Foot_Claw_Jnt1_parentConstraint1" -p "L_FK_
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 90.738146688816656 59.018339231453965 0.65482228533163012 ;
+	setAttr ".lr" -type "double3" 90.738146688816656 59.018339231453957 0.65482228533160525 ;
 	setAttr ".rst" -type "double3" -0.09408441215831953 1.3049764154673817 -0.10588109455766194 ;
 	setAttr ".rsrr" -type "double3" 90.738146688816641 59.018339231453965 0.65482228533160536 ;
 	setAttr -k on ".w0";
@@ -2329,7 +3639,7 @@ createNode parentConstraint -n "L_FK_Foot_Jnt2_parentConstraint1" -p "L_FK_Foot_
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 8.4586562823478246 122.09287684853628 5.0825244781600567 ;
+	setAttr ".lr" -type "double3" 8.4586562823477998 122.09287684853628 5.0825244781600567 ;
 	setAttr ".rst" -type "double3" 2.2204460492503131e-15 0.74976784175870304 0 ;
 	setAttr ".rsrr" -type "double3" 8.4586562823477998 122.09287684853628 5.0825244781600567 ;
 	setAttr -k on ".w0";
@@ -2364,7 +3674,7 @@ createNode parentConstraint -n "L_FK_Foot_Jnt1_parentConstraint1" -p "L_FK_Foot_
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 1.8039708583925883e-14 9.1440947092076135e-15 -1.7095481412866401e-14 ;
+	setAttr ".lr" -type "double3" 1.128102988581591e-14 1.6697912077683464e-14 -1.3119788061037004e-14 ;
 	setAttr ".rst" -type "double3" -1.3322676295501878e-15 0.53671141782189324 4.4408920985006262e-16 ;
 	setAttr ".rsrr" -type "double3" 1.7493050748049341e-14 1.5505204072134647e-14 -2.1866313435061674e-14 ;
 	setAttr -k on ".w0";
@@ -2399,7 +3709,7 @@ createNode parentConstraint -n "L_FK_Leg_Jnt3_parentConstraint1" -p "L_FK_Leg_Jn
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 6.9574633657014412e-15 -8.9453100416161387e-15 8.9453100416161387e-15 ;
+	setAttr ".lr" -type "double3" 5.8144515270504903e-15 -5.1684013573782144e-15 2.8078334297295097e-15 ;
 	setAttr ".rst" -type "double3" -4.4408920985006262e-16 0.68110864462800691 4.4408920985006262e-16 ;
 	setAttr ".rsrr" -type "double3" 3.7272125173400577e-15 -6.361109362927032e-15 -3.6526682669932572e-15 ;
 	setAttr -k on ".w0";
@@ -2434,7 +3744,7 @@ createNode parentConstraint -n "L_FK_Leg_Jnt2_parentConstraint1" -p "L_FK_Leg_Jn
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 1.4908850069360234e-14 -5.9635400277440951e-15 1.3020395727241272e-14 ;
+	setAttr ".lr" -type "double3" 1.5405811738338909e-14 -1.3914926731402908e-15 1.5207027070747439e-14 ;
 	setAttr ".rst" -type "double3" 1.3322676295501878e-15 1.0602735931122984 8.8817841970012523e-16 ;
 	setAttr ".rsrr" -type "double3" 1.2921003393445537e-14 -1.1927080055488192e-15 2.3854160110976376e-15 ;
 	setAttr -k on ".w0";
@@ -2469,7 +3779,7 @@ createNode parentConstraint -n "L_FK_Leg_Jnt1_parentConstraint1" -p "L_FK_Leg_Jn
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 1.6896696745274934e-15 -1.2921003393445536e-15 -8.2495637050459969e-15 ;
+	setAttr ".lr" -type "double3" 1.3914926731402886e-15 -4.9696166897867451e-15 1.1927080055488188e-15 ;
 	setAttr ".rst" -type "double3" -4.4408920985006262e-16 0.99724378290162419 -2.2204460492503131e-16 ;
 	setAttr ".rsrr" -type "double3" 1.292100339344554e-15 -2.5842006786891076e-15 -1.3119788061037007e-14 ;
 	setAttr -k on ".w0";
@@ -2525,48 +3835,120 @@ createNode scaleConstraint -n "L_Leg_Clav_Jnt_scaleConstraint1" -p "L_Leg_Clav_J
 	setAttr ".erp" yes;
 	setAttr -k on ".w0";
 createNode joint -n "L_IKLeg_Jnt1" -p "L_Leg_Clav_Jnt";
-	rename -uid "A34F8E15-4C0C-3436-7372-ADAE05F2CDF4";
+	rename -uid "8C75ABAA-42A5-46F7-98DF-ED9556220F01";
 	setAttr ".v" no;
 	setAttr ".ove" yes;
 	setAttr ".ovc" 13;
-	setAttr ".r" -type "double3" 5.5464402964161756 153.7510030681448 6.2120465882004288 ;
+	setAttr ".r" -type "double3" 8.51941021078449e-07 -5.5910067407857575e-08 -4.1552157025744866e-16 ;
 	setAttr ".s" -type "double3" 1.0000000000000002 0.99999999999999967 1.0000000000000007 ;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".jot" -type "string" "yxz";
-	setAttr ".jo" -type "double3" -6.9410408497011273 -7.8903416032098539 8.7692417765337254 ;
-	setAttr ".radi" 0.3;
+	setAttr ".jot" -type "string" "xzy";
+	setAttr ".jo" -type "double3" -100.42761662620629 12.309042345744393 100.89756695707808 ;
+	setAttr ".radi" 0.66852194972938961;
 createNode joint -n "L_IKLeg_Jnt2" -p "L_IKLeg_Jnt1";
-	rename -uid "E86FF201-4E3F-1E0E-6D6E-A4833EF23B29";
+	rename -uid "683A818A-483C-FF35-F97F-BFB928AD38CF";
 	setAttr ".ove" yes;
 	setAttr ".ovc" 13;
-	setAttr ".t" -type "double3" 1.3322676295501878e-15 1.0602735931122982 8.8817841970012523e-16 ;
-	setAttr ".r" -type "double3" 12.388221216317875 0.058043210650156087 -9.7701139797755587 ;
+	setAttr ".t" -type "double3" 1.0602735931122969 0 2.2257259130764164e-16 ;
 	setAttr ".s" -type "double3" 1.0000000000000002 1 1.0000000000000002 ;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".jot" -type "string" "yxz";
-	setAttr ".jo" -type "double3" -13.600321156123238 -6.1410019194533545 9.6074556278218015 ;
+	setAttr ".jot" -type "string" "xzy";
+	setAttr ".jo" -type "double3" 0 0 -9.6057 ;
 	setAttr ".radi" 0.3;
 createNode joint -n "L_IKLeg_Jnt3" -p "L_IKLeg_Jnt2";
-	rename -uid "94CE4A1E-47E2-6879-597A-57996F7C7714";
+	rename -uid "B25FF357-435C-544B-0FFD-65A76D683699";
 	setAttr ".ove" yes;
 	setAttr ".ovc" 13;
-	setAttr ".t" -type "double3" -1.7763568394002505e-15 0.68110864462800602 1.3322676295501878e-15 ;
+	setAttr ".t" -type "double3" 0.68110864462800558 1.3048126379735722e-13 2.9807535777467979e-13 ;
 	setAttr ".r" -type "double3" 6.9574633657014412e-15 -8.9453100416161387e-15 8.9453100416161387e-15 ;
 	setAttr ".s" -type "double3" 1.0000000000000004 1 1.0000000000000002 ;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
 	setAttr ".jot" -type "string" "yxz";
-	setAttr ".jo" -type "double3" -7.391885801379912 -0.76448460671946172 18.714795719062813 ;
 	setAttr ".radi" 0.3;
-createNode ikEffector -n "effector4" -p "L_IKLeg_Jnt2";
-	rename -uid "870CF5E8-4516-99C7-C007-0CA21B8B5A87";
+createNode joint -n "L_IK_Foot_Jnt1" -p "L_IKLeg_Jnt3";
+	rename -uid "FF7DEAF1-42D0-1269-876E-79970AA74C24";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 13;
+	setAttr ".t" -type "double3" 1.1102230246251565e-16 0 -8.8817841970012523e-16 ;
+	setAttr ".r" -type "double3" -46.414147532168897 9.5267559736213361 50.820343671018357 ;
+	setAttr ".s" -type "double3" 1.0000000000000002 1 1 ;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "yxz";
+	setAttr ".jo" -type "double3" 11.840230636822652 65.124673711215323 -14.660487718851325 ;
+	setAttr ".radi" 0.5;
+createNode ikEffector -n "effector5" -p "L_IK_Foot_Jnt1";
+	rename -uid "E4589FE4-435B-06E3-D2FE-2E984448432E";
+	setAttr ".v" no;
+	setAttr ".hd" yes;
+createNode joint -n "L_IK_Foot_Jnt2" -p "L_IK_Foot_Jnt1";
+	rename -uid "83226AE3-40C4-6593-A364-CBA209B7BB5C";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 13;
+	setAttr ".t" -type "double3" 0.89493663618540609 0.26728181282447527 0.88354113706590054 ;
+	setAttr ".r" -type "double3" 8.4586562823475955 122.09287684853638 5.0825244781597769 ;
+	setAttr ".s" -type "double3" 1.0000000000000002 1 0.99999999999999956 ;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "yxz";
+	setAttr ".jo" -type "double3" -120.85839680483008 -53.800744211629507 -1.4881180797398754 ;
+	setAttr ".radi" 0.5;
+createNode joint -n "L_IK_Foot_Claw_Jnt2" -p "L_IK_Foot_Jnt2";
+	rename -uid "CE19C692-41D1-5CC5-A7E3-CBAD46E3C185";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 18;
+	setAttr ".t" -type "double3" -0.91075330698057799 0.37954752849767104 0.18626433848447943 ;
+	setAttr ".r" -type "double3" 88.889792411774792 20.714581650518706 -4.0804502322436435e-14 ;
+	setAttr ".s" -type "double3" 1.0000000000000002 1.0000000000000002 0.99999999999999967 ;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jo" -type "double3" -77.382539441437686 -4.0062664230515956 97.749886107324741 ;
+	setAttr ".radi" 0.1;
+createNode joint -n "L_IK_Foot_Claw_Jnt3" -p "L_IK_Foot_Jnt2";
+	rename -uid "76FC5017-46F5-D173-2041-CB8DD3D51BFD";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 18;
+	setAttr ".t" -type "double3" -0.65394749852549827 -0.93670588962819901 0.12985052934255226 ;
+	setAttr ".r" -type "double3" 85.687368870147623 -36.150805823924891 -3.1511422783981124e-14 ;
+	setAttr ".s" -type "double3" 1 1.0000000000000002 0.99999999999999989 ;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jo" -type "double3" -77.382539441437686 -4.0062664230515956 97.749886107324741 ;
+	setAttr ".radi" 0.1;
+createNode joint -n "L_IK_Foot_Claw_Jnt1" -p "L_IK_Foot_Jnt2";
+	rename -uid "0FA4074C-45C3-08FB-77E8-1A873BFB9707";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 18;
+	setAttr ".t" -type "double3" -0.094084412158318198 1.304976415467384 -0.10588109455766259 ;
+	setAttr ".r" -type "double3" 90.738146688816684 59.018339231453965 0.6548222853316239 ;
+	setAttr ".s" -type "double3" 1.0000000000000002 1 0.99999999999999944 ;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jo" -type "double3" -77.382539441437686 -4.0062664230515956 97.749886107324741 ;
+	setAttr ".radi" 0.1;
+createNode ikEffector -n "effector19" -p "L_IK_Foot_Jnt2";
+	rename -uid "5A8FCD34-4B51-D7A7-80F4-F2A9547087A3";
+	setAttr ".v" no;
+	setAttr ".hd" yes;
+createNode ikEffector -n "effector20" -p "L_IK_Foot_Jnt2";
+	rename -uid "6134172F-4D52-785C-CA1B-1A914D994591";
+	setAttr ".v" no;
+	setAttr ".hd" yes;
+createNode ikEffector -n "effector25" -p "L_IK_Foot_Jnt2";
+	rename -uid "9D82BE10-4BA9-5CAA-506E-EF8606875553";
+	setAttr ".v" no;
+	setAttr ".hd" yes;
+createNode ikEffector -n "effector3" -p "L_IKLeg_Jnt2";
+	rename -uid "95F6E4A3-4FAB-B32A-ED0B-E1BF84E30C60";
 	setAttr ".v" no;
 	setAttr ".hd" yes;
 createNode pointConstraint -n "L_IKLeg_Jnt1_pointConstraint1" -p "L_IKLeg_Jnt1";
-	rename -uid "D4762852-4E5F-65F4-E759-E88C983E6CBB";
-	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_Leg_Base_CtrlW0" -dv 1 -min 0 -at "double";
+	rename -uid "C8AE658F-4CC2-85A2-E741-45928F13EFC2";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_Leg_IK_Base_CTRLW0" -dv 1 -min 
+		0 -at "double";
 	setAttr -k on ".nds";
 	setAttr -k off ".v";
 	setAttr -k off ".tx";
@@ -2579,8 +3961,479 @@ createNode pointConstraint -n "L_IKLeg_Jnt1_pointConstraint1" -p "L_IKLeg_Jnt1";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".rst" -type "double3" -1.3322676295501878e-15 0.99724378290162463 -4.4408920985006262e-16 ;
+	setAttr ".rst" -type "double3" 2.3431608676910396 3.1269769668579093 1.9755766391754159 ;
 	setAttr -k on ".w0";
+createNode joint -n "L_RKLeg_Jnt1" -p "L_Leg_Clav_Jnt";
+	rename -uid "FC0426DD-47F2-5285-3E2D-18B47D23CAFA";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 14;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "yxz";
+	setAttr ".jo" -type "double3" -6.9410408497011247 -7.8903416032098592 8.7692417765337236 ;
+	setAttr ".radi" 0.3;
+createNode joint -n "L_RKLeg_Jnt2" -p "L_RKLeg_Jnt1";
+	rename -uid "CB487D49-44C3-9987-3038-1DBA6C68668C";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 14;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "yxz";
+	setAttr ".jo" -type "double3" -13.600321156123247 -6.1410019194533678 9.6074556278218406 ;
+	setAttr ".radi" 0.3;
+createNode joint -n "L_RKLeg_Jnt3" -p "L_RKLeg_Jnt2";
+	rename -uid "0FA009B3-4274-A329-D35F-C2BD76C3B5FF";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 14;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "yxz";
+	setAttr ".jo" -type "double3" -7.3918858013799378 -0.76448460671949081 18.714795719062778 ;
+	setAttr ".radi" 0.3;
+createNode parentConstraint -n "L_RKLeg_Jnt3_parentConstraint1" -p "L_RKLeg_Jnt3";
+	rename -uid "FFFA0401-4195-6BA7-3FFF-5BBEAF66A685";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_FK_Leg_Jnt3W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "L_IKLeg_Jnt3W1" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".tg[0].tot" -type "double3" -0.010133923325589489 0.017845278191341768 
+		0.016680869342467375 ;
+	setAttr ".tg[0].tor" -type "double3" 153.85771922097859 9.9281123864866512 132.86958412168852 ;
+	setAttr ".tg[1].tot" -type "double3" -0.0095495236594463351 0.11365444483565446 
+		-3.0020430585864233e-13 ;
+	setAttr ".tg[1].tor" -type "double3" -151.77634656843813 -59.656312026341205 60.180425870205397 ;
+	setAttr ".lr" -type "double3" 2.7393731582079988 7.7621474361410279 1.1632375478151022 ;
+	setAttr ".rst" -type "double3" -1.1102230246251565e-15 0.68110864462800547 2.2204460492503131e-15 ;
+	setAttr ".rsrr" -type "double3" 6.7638850508586437 3.0846843402478967 -18.483080028885187 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode scaleConstraint -n "L_RKLeg_Jnt3_scaleConstraint1" -p "L_RKLeg_Jnt3";
+	rename -uid "07C2287B-4153-8C2E-900F-A285DB230A40";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_FK_Leg_Jnt3W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "L_IKLeg_Jnt3W1" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".o" -type "double3" 0.99999999999999978 1 0.99999999999999978 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode joint -n "L_RK_Foot_Jnt3" -p "L_RKLeg_Jnt3";
+	rename -uid "5BBCF5B0-4908-2869-39C4-39BE2847FD34";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 14;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "yxz";
+	setAttr ".jo" -type "double3" 127.98391981384393 -17.185343930741389 139.58487864864762 ;
+	setAttr ".radi" 0.3;
+createNode joint -n "L_RK_Foot_Jnt2" -p "L_RK_Foot_Jnt3";
+	rename -uid "58F26EF1-47BF-D794-D0A2-48AF99EBA25F";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 14;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "yxz";
+	setAttr ".jo" -type "double3" -174.95487965812174 -27.511368045430352 91.145445993265213 ;
+	setAttr ".radi" 0.3;
+createNode joint -n "L_RK_Foot_Claw_Jnt2" -p "L_RK_Foot_Jnt2";
+	rename -uid "C2EE936F-4A26-8A70-3883-1DA99F105321";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 14;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jo" -type "double3" -77.382539441437686 -4.0062664230515956 97.749886107324741 ;
+	setAttr ".radi" 0.1;
+createNode parentConstraint -n "L_RK_Foot_Claw_Jnt2_parentConstraint1" -p "L_RK_Foot_Claw_Jnt2";
+	rename -uid "5E0FBCD6-4F7B-D6D3-843F-8BB9CB59126C";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_FK_Foot_Claw_Jnt2W0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "L_IK_Foot_Claw_Jnt2W1" -dv 1 -min 
+		0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".tg[0].tot" -type "double3" -8.8817841970012523e-16 2.6645352591003757e-15 
+		1.1102230246251565e-15 ;
+	setAttr ".tg[0].tor" -type "double3" 2.3854160110976358e-14 -4.4726550208080702e-15 
+		-8.9950062085140078e-15 ;
+	setAttr ".tg[1].tot" -type "double3" 0 1.7763568394002505e-15 -1.6653345369377348e-15 ;
+	setAttr ".tg[1].tor" -type "double3" 1.9083328088781088e-14 -4.9696166897867459e-16 
+		-5.8392996104994264e-15 ;
+	setAttr ".lr" -type "double3" 88.88979241177482 20.714581650518713 0 ;
+	setAttr ".rst" -type "double3" -0.91075330698057932 0.37954752849766971 0.18626433848447976 ;
+	setAttr ".rsrr" -type "double3" 88.889792411774778 20.714581650518717 -8.5009379838409275e-15 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode scaleConstraint -n "L_RK_Foot_Claw_Jnt2_scaleConstraint1" -p "L_RK_Foot_Claw_Jnt2";
+	rename -uid "806098C9-489B-796C-ADA6-FEA9F0B80FC0";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_FK_Foot_Claw_Jnt2W0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "L_IK_Foot_Claw_Jnt2W1" -dv 1 -min 
+		0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".o" -type "double3" 0.99999999999999956 1 1.0000000000000004 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode joint -n "L_RK_Foot_Claw_Jnt3" -p "L_RK_Foot_Jnt2";
+	rename -uid "88E9F077-43F9-9A8C-8D33-DD9879131636";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 14;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jo" -type "double3" -77.382539441437686 -4.0062664230515956 97.749886107324741 ;
+	setAttr ".radi" 0.1;
+createNode parentConstraint -n "L_RK_Foot_Claw_Jnt3_parentConstraint1" -p "L_RK_Foot_Claw_Jnt3";
+	rename -uid "2B7C2500-45A0-3ABD-B40E-59A7C99C5F8C";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_FK_Foot_Claw_Jnt3W0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "L_IK_Foot_Claw_Jnt3W1" -dv 1 -min 
+		0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".tg[0].tot" -type "double3" 8.8817841970012523e-16 1.7763568394002505e-15 
+		-7.7715611723760958e-16 ;
+	setAttr ".tg[0].tor" -type "double3" -1.5902773407317576e-15 -6.3611093629270335e-15 
+		-1.0237410380960695e-14 ;
+	setAttr ".tg[1].tot" -type "double3" 2.6645352591003757e-15 6.6613381477509392e-16 
+		-8.8817841970012523e-16 ;
+	setAttr ".tg[1].tor" -type "double3" -1.3517357396219944e-14 -4.7708320221952752e-15 
+		2.2263882770244617e-14 ;
+	setAttr ".lr" -type "double3" 85.687368870147623 -36.150805823924898 -3.9389278479976413e-15 ;
+	setAttr ".rst" -type "double3" -0.65394749852549872 -0.93670588962819901 0.12985052934255259 ;
+	setAttr ".rsrr" -type "double3" 85.687368870147623 -36.150805823924912 -3.9389278479976413e-15 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode scaleConstraint -n "L_RK_Foot_Claw_Jnt3_scaleConstraint1" -p "L_RK_Foot_Claw_Jnt3";
+	rename -uid "A2AE9AA1-4D96-B428-28D4-D1B097C5701B";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_FK_Foot_Claw_Jnt3W0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "L_IK_Foot_Claw_Jnt3W1" -dv 1 -min 
+		0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".o" -type "double3" 0.99999999999999956 1 1.0000000000000004 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode joint -n "L_RK_Foot_Claw_Jnt1" -p "L_RK_Foot_Jnt2";
+	rename -uid "371A0C28-4DD3-72F6-B96B-59BB57482B01";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 14;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jo" -type "double3" -77.382539441437686 -4.0062664230515956 97.749886107324741 ;
+	setAttr ".radi" 0.1;
+createNode parentConstraint -n "L_RK_Foot_Claw_Jnt1_parentConstraint1" -p "L_RK_Foot_Claw_Jnt1";
+	rename -uid "44DA9A71-4E9A-2EEE-1F8F-91806A21B3D8";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_FK_Foot_Claw_Jnt1W0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "L_IK_Foot_Claw_Jnt1W1" -dv 1 -min 
+		0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".tg[0].tot" -type "double3" -3.8302694349567901e-15 3.5527136788005009e-15 
+		6.6613381477509392e-16 ;
+	setAttr ".tg[0].tor" -type "double3" -3.1805546814635148e-15 1.1131941385122309e-14 
+		1.4908850069360234e-14 ;
+	setAttr ".tg[1].tot" -type "double3" -1.4988010832439613e-15 0 -1.5543122344752192e-15 ;
+	setAttr ".tg[1].tor" -type "double3" -1.5902773407317571e-14 6.3611093629270351e-15 
+		5.1286444238599221e-14 ;
+	setAttr ".lr" -type "double3" 90.738146688816684 59.018339231453965 0.65482228533163045 ;
+	setAttr ".rst" -type "double3" -0.09408441215831953 1.3049764154673831 -0.10588109455766249 ;
+	setAttr ".rsrr" -type "double3" 90.738146688816684 59.018339231453965 0.65482228533164244 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode scaleConstraint -n "L_RK_Foot_Claw_Jnt1_scaleConstraint1" -p "L_RK_Foot_Claw_Jnt1";
+	rename -uid "67E0035E-44F3-6CBF-AA21-CEA07131DD50";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_FK_Foot_Claw_Jnt1W0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "L_IK_Foot_Claw_Jnt1W1" -dv 1 -min 
+		0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".o" -type "double3" 0.99999999999999956 1 1.0000000000000004 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode parentConstraint -n "L_RK_Foot_Jnt2_parentConstraint1" -p "L_RK_Foot_Jnt2";
+	rename -uid "A0403649-47B4-D484-8E87-D69038F3D993";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_FK_Foot_Jnt2W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "L_IK_Foot_Jnt2W1" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".tg[0].tot" -type "double3" -1.3322676295501878e-15 1.3322676295501878e-15 
+		-5.863365348801608e-16 ;
+	setAttr ".tg[0].tor" -type "double3" -1.0634979716143631e-14 -9.5416640443905456e-15 
+		-4.3732626870123336e-15 ;
+	setAttr ".tg[1].tot" -type "double3" 4.4408920985006262e-16 1.7763568394002505e-15 
+		-1.2073675392798577e-15 ;
+	setAttr ".tg[1].tor" -type "double3" -1.0381529264964508e-13 -9.8597195125368979e-14 
+		-1.3114818444347213e-13 ;
+	setAttr ".lr" -type "double3" 8.458656282347647 122.09287684853638 5.0825244781597769 ;
+	setAttr ".rst" -type "double3" 1.3322676295501878e-15 0.74976784175870348 -4.4408920985006262e-16 ;
+	setAttr ".rsrr" -type "double3" 8.4586562823477234 122.09287684853632 5.0825244781599039 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode scaleConstraint -n "L_RK_Foot_Jnt2_scaleConstraint1" -p "L_RK_Foot_Jnt2";
+	rename -uid "27BEE83D-43EA-2C24-581B-8DAB65453E40";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_FK_Foot_Jnt2W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "L_IK_Foot_Jnt2W1" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".o" -type "double3" 0.99999999999999978 0.99999999999999978 0.99999999999999989 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode parentConstraint -n "L_RK_Foot_Jnt3_parentConstraint1" -p "L_RK_Foot_Jnt3";
+	rename -uid "279CC593-4E46-1CC5-0285-6187B9F60C92";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_FK_Foot_Jnt1W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "L_IK_Foot_Jnt1W1" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".tg[0].tot" -type "double3" 8.8817841970012523e-16 1.3322676295501878e-15 
+		-1.5543122344752192e-15 ;
+	setAttr ".tg[0].tor" -type "double3" 5.4069429584879807e-14 -1.1131941385122312e-14 
+		0 ;
+	setAttr ".tg[1].tot" -type "double3" 0.32175558037522611 0.01039167342444236 0.47412356285240587 ;
+	setAttr ".tg[1].tor" -type "double3" 38.76823202066182 29.301101055361656 -44.402040501032857 ;
+	setAttr ".lr" -type "double3" -6.3611093629270335e-15 -9.5416640443905503e-15 5.2966875576601903e-31 ;
+	setAttr ".rst" -type "double3" 0.37066921845719958 0.34468221600565319 0.11576493042740266 ;
+	setAttr ".rsrr" -type "double3" -1.9083328088781101e-14 3.1805546814635183e-15 6.3611093629270327e-15 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode scaleConstraint -n "L_RK_Foot_Jnt3_scaleConstraint1" -p "L_RK_Foot_Jnt3";
+	rename -uid "040585E9-4C75-0D15-5449-CFAC54511778";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_FK_Foot_Jnt1W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "L_IK_Foot_Jnt1W1" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".o" -type "double3" 0.99999999999999956 0.99999999999999978 0.99999999999999978 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode parentConstraint -n "L_RKLeg_Jnt2_parentConstraint1" -p "L_RKLeg_Jnt2";
+	rename -uid "29B06F1F-4D55-7747-CB13-B2BBA64FD2DB";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_FK_Leg_Jnt2W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "L_IKLeg_Jnt2W1" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".tg[0].tot" -type "double3" -0.078645656193418123 0.024967154727267904 
+		-0.080361766535929746 ;
+	setAttr ".tg[0].tor" -type "double3" 171.05002481733646 26.965052246488789 170.59863838949002 ;
+	setAttr ".tg[1].tot" -type "double3" -3.1086244689504383e-15 -2.6645352591003757e-15 
+		0 ;
+	setAttr ".tg[1].tor" -type "double3" -179.99968477918145 -58.18952503455381 99.607971286377079 ;
+	setAttr ".lr" -type "double3" 12.388221216317861 0.058043210650160333 -9.7701139797755481 ;
+	setAttr ".rst" -type "double3" 6.6613381477509392e-16 1.0602735931122984 -4.4408920985006262e-16 ;
+	setAttr ".rsrr" -type "double3" 12.514375226282285 8.1498810363431016 -7.9793928865421808 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode scaleConstraint -n "L_RKLeg_Jnt2_scaleConstraint1" -p "L_RKLeg_Jnt2";
+	rename -uid "0FC73DC1-4D01-7C83-12E9-918799B61170";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_FK_Leg_Jnt2W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "L_IKLeg_Jnt2W1" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".o" -type "double3" 0.99999999999999978 1 0.99999999999999933 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode parentConstraint -n "L_RKLeg_Jnt1_parentConstraint1" -p "L_RKLeg_Jnt1";
+	rename -uid "DAA20AC3-41D3-319F-1037-1C95E33D34D6";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_FK_Leg_Jnt1W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "L_IKLeg_Jnt1W1" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".tg[0].tot" -type "double3" -4.4408920985006262e-16 3.3306690738754696e-16 
+		0 ;
+	setAttr ".tg[0].tor" -type "double3" 5.5464402964161756 153.7510030681448 6.2120465882004288 ;
+	setAttr ".tg[1].tot" -type "double3" -3.5527136788005009e-15 -8.8817841970012523e-16 
+		-1.3322676295501878e-15 ;
+	setAttr ".tg[1].tor" -type "double3" 180 -66.475821471172637 89.999999999999957 ;
+	setAttr ".lr" -type "double3" 5.5464402964161499 153.7510030681448 6.2120465882004288 ;
+	setAttr ".rst" -type "double3" -1.3322676295501878e-15 0.9972437829016233 -2.2204460492503131e-16 ;
+	setAttr ".rsrr" -type "double3" 5.5464402964161499 153.7510030681448 6.2120465882004288 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode scaleConstraint -n "L_RKLeg_Jnt1_scaleConstraint1" -p "L_RKLeg_Jnt1";
+	rename -uid "4A8C5508-4E95-39D2-7F4D-488C45DC32FD";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_FK_Leg_Jnt1W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "L_IKLeg_Jnt1W1" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".o" -type "double3" 1.0000000000000002 0.99999999999999967 1 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
 createNode joint -n "R_Leg_Clav_Jnt" -p "Pelvis_Jnt";
 	rename -uid "30E43791-4D55-58A7-8BFE-9BB875E4B399";
 	setAttr ".ove" yes;
@@ -2625,7 +4478,7 @@ createNode joint -n "R_FK_Foot_Jnt1" -p "R_FK_Leg_Jnt3";
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
 	setAttr ".jot" -type "string" "yxz";
-	setAttr ".jo" -type "double3" -39.270854638347089 -7.6402906140610849 -3.314498949780496 ;
+	setAttr ".jo" -type "double3" -39.270854638347075 -7.6402906140610831 -3.314498949780496 ;
 	setAttr ".radi" 0.3;
 createNode joint -n "R_FK_Foot_Jnt2" -p "R_FK_Foot_Jnt1";
 	rename -uid "7A3DF1B5-4C80-7B76-C36B-2FA71B51286A";
@@ -2660,7 +4513,7 @@ createNode parentConstraint -n "R_FK_Foot_Claw_Jnt2_parentConstraint1" -p "R_FK_
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 448.88979241177475 20.714581650518799 -3.9104314725668273e-14 ;
+	setAttr ".lr" -type "double3" 448.88979241177475 20.714581650518738 -3.2303564338595516e-14 ;
 	setAttr ".rst" -type "double3" 0.9730426706104911 -0.14901157229094775 -0.26323467008607015 ;
 	setAttr ".rsrr" -type "double3" 448.88979241177475 20.714581650518795 -7.3108066661031964e-14 ;
 	setAttr -k on ".w0";
@@ -2705,7 +4558,7 @@ createNode parentConstraint -n "R_FK_Foot_Claw_Jnt3_parentConstraint1" -p "R_FK_
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 445.68736887014757 -36.150805823924827 -3.5450350631978726e-14 ;
+	setAttr ".lr" -type "double3" 445.68736887014757 -36.150805823924877 -5.5144989871966944e-14 ;
 	setAttr ".rst" -type "double3" 0.52662666442853379 0.78343499848229969 -0.00675934618044019 ;
 	setAttr ".rsrr" -type "double3" 445.68736887014757 -36.150805823924856 -6.6961773415959832e-14 ;
 	setAttr -k on ".w0";
@@ -2750,7 +4603,7 @@ createNode parentConstraint -n "R_FK_Foot_Claw_Jnt1_parentConstraint1" -p "R_FK_
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 450.73814668881664 59.018339231454071 0.65482228533157028 ;
+	setAttr ".lr" -type "double3" 450.73814668881664 59.018339231453993 0.65482228533161213 ;
 	setAttr ".rst" -type "double3" 0.29288892444078218 -1.098655404407749 -0.10958334525208227 ;
 	setAttr ".rsrr" -type "double3" 450.73814668881664 59.018339231454057 0.65482228533153908 ;
 	setAttr -k on ".w0";
@@ -2786,7 +4639,7 @@ createNode parentConstraint -n "R_FK_Foot_Jnt2_parentConstraint1" -p "R_FK_Foot_
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 188.45865628234776 57.907123151463672 185.08252447815997 ;
+	setAttr ".lr" -type "double3" 188.45865628234779 57.907123151463686 185.08252447816005 ;
 	setAttr ".rst" -type "double3" 1.3155221711969034e-06 -0.74977130511290513 -5.2499359617375063e-06 ;
 	setAttr ".rsrr" -type "double3" 188.45865628234776 57.907123151463608 185.08252447815997 ;
 	setAttr -k on ".w0";
@@ -2821,7 +4674,7 @@ createNode parentConstraint -n "R_FK_Foot_Jnt1_parentConstraint1" -p "R_FK_Foot_
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 1.1738234621276292e-13 -4.0154502853476895e-14 -1.0734372049939411e-14 ;
+	setAttr ".lr" -type "double3" 8.5079837729149082e-14 -3.7371517507196321e-14 -1.6300342742500559e-14 ;
 	setAttr ".rst" -type "double3" -1.7538066443556488e-06 -0.53670979018221199 -4.4147745530409566e-06 ;
 	setAttr ".rsrr" -type "double3" 1.7383719180874035e-13 -2.7034714792439869e-14 -1.7095481412866451e-14 ;
 	setAttr -k on ".w0";
@@ -2856,7 +4709,7 @@ createNode parentConstraint -n "R_FK_Leg_Jnt3_parentConstraint1" -p "R_FK_Leg_Jn
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 1.3691293980362487e-13 -1.6697912077683533e-14 5.5535466508366862e-14 ;
+	setAttr ".lr" -type "double3" 1.236937594087921e-13 -1.7095481412866464e-14 5.2379759910352281e-14 ;
 	setAttr ".rst" -type "double3" -4.0034035881930663e-06 -0.68110265164917838 6.5740478616405085e-07 ;
 	setAttr ".rsrr" -type "double3" 1.7592443081845078e-13 -9.9392333795735518e-15 3.9707237351396078e-14 ;
 	setAttr -k on ".w0";
@@ -2891,7 +4744,7 @@ createNode parentConstraint -n "R_FK_Leg_Jnt2_parentConstraint1" -p "R_FK_Leg_Jn
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 1.3477600462701648e-13 3.2799470152592467e-14 3.3793393490549893e-14 ;
+	setAttr ".lr" -type "double3" 1.0456073515311309e-13 2.3456590775793409e-14 2.4549906447546538e-14 ;
 	setAttr ".rst" -type "double3" 8.0601723877471443e-06 -1.0602763268294266 -3.6682589099612528e-07 ;
 	setAttr ".rsrr" -type "double3" 1.546544713861635e-13 4.6118042881220944e-14 2.9420130803537585e-14 ;
 	setAttr -k on ".w0";
@@ -2926,7 +4779,7 @@ createNode parentConstraint -n "R_FK_Leg_Jnt1_parentConstraint1" -p "R_FK_Leg_Jn
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 9.9889295464713578e-14 9.5516032777701188e-14 2.1369351766083081e-14 ;
+	setAttr ".lr" -type "double3" 1.0197653447442401e-13 9.8398410457777509e-14 2.6239576122074093e-14 ;
 	setAttr ".rst" -type "double3" -4.5233346437356658e-06 -0.99724098375200421 2.2104866861383243e-06 ;
 	setAttr ".rsrr" -type "double3" 1.0972913651049132e-13 8.5079837729149057e-14 2.3257806108202043e-14 ;
 	setAttr -k on ".w0";
@@ -2983,48 +4836,121 @@ createNode scaleConstraint -n "R_Leg_Clav_Jnt_scaleConstraint1" -p "R_Leg_Clav_J
 	setAttr ".erp" yes;
 	setAttr -k on ".w0";
 createNode joint -n "R_IKLeg_Jnt1" -p "R_Leg_Clav_Jnt";
-	rename -uid "575B52E2-4632-97FC-F122-CF8063E8B7CE";
+	rename -uid "C4A31D39-4831-0978-2690-5C995389367E";
 	setAttr ".v" no;
 	setAttr ".ove" yes;
 	setAttr ".ovc" 13;
-	setAttr ".r" -type "double3" 12.542270639813944 155.64238952763966 8.9618655555045077 ;
+	setAttr ".r" -type "double3" -90.942796292152394 76.436296677666704 -90.691232620580465 ;
 	setAttr ".s" -type "double3" 1 0.99999999999999989 1.0000000000000002 ;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
 	setAttr ".jot" -type "string" "yxz";
-	setAttr ".jo" -type "double3" -6.9410408497010287 -7.8903416032098539 8.769241776533736 ;
-	setAttr ".radi" 0.69008894555939104;
+	setAttr ".jo" -type "double3" -6.9410408497010403 -7.8903416032098477 8.7692417765337236 ;
+	setAttr ".radi" 0.5;
 createNode joint -n "R_IKLeg_Jnt2" -p "R_IKLeg_Jnt1";
-	rename -uid "95E5980E-49F5-254E-BBAA-6F92BD4ABD5B";
+	rename -uid "91F7FAA8-4B1B-2352-4E8C-BA882D763C28";
 	setAttr ".ove" yes;
 	setAttr ".ovc" 13;
-	setAttr ".t" -type "double3" 8.0601723868589659e-06 -1.0602763268294271 0 ;
-	setAttr ".r" -type "double3" 2.0336191657832207e-13 6.0558303402368722e-16 -1.6043465306898882e-13 ;
+	setAttr ".t" -type "double3" 8.0601723866369213e-06 -1.0602763268294275 0 ;
+	setAttr ".r" -type "double3" 0.0054262417475631512 89.999999945201068 -0.0054262417474193209 ;
 	setAttr ".s" -type "double3" 1.0000000000000004 0.99999999999999989 1.0000000000000007 ;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
 	setAttr ".jot" -type "string" "yxz";
-	setAttr ".jo" -type "double3" -13.600321156123302 -6.1410019194533314 9.6074556278218157 ;
+	setAttr ".jo" -type "double3" 0 0 9.606 ;
+	setAttr ".pa" -type "double3" 0 90 0 ;
 	setAttr ".radi" 0.3;
 createNode joint -n "R_IKLeg_Jnt3" -p "R_IKLeg_Jnt2";
-	rename -uid "A0BAAD17-412A-565E-3CFA-33AD21AD3855";
+	rename -uid "82186906-4E99-D07D-37E9-CFB9C84EF793";
 	setAttr ".ove" yes;
 	setAttr ".ovc" 13;
-	setAttr ".t" -type "double3" -4.0034035881930663e-06 -0.68110265164917827 6.574047883844969e-07 ;
-	setAttr ".r" -type "double3" 1.3691293980362487e-13 -1.6697912077683533e-14 5.5535466508366862e-14 ;
+	setAttr ".t" -type "double3" -4.0034035884151109e-06 -0.68110265164917783 6.574047883844969e-07 ;
 	setAttr ".s" -type "double3" 1.0000000000000007 0.99999999999999978 1.0000000000000004 ;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
 	setAttr ".jot" -type "string" "yxz";
-	setAttr ".jo" -type "double3" -7.3918858013798578 -0.76448460671944751 18.714795719062831 ;
 	setAttr ".radi" 0.3;
-createNode ikEffector -n "effector3" -p "R_IKLeg_Jnt2";
-	rename -uid "BE767955-4F14-DB05-D017-CBB5F5D8DD8D";
+createNode joint -n "R_IK_Foot_Jnt1" -p "R_IKLeg_Jnt3";
+	rename -uid "A76D4555-4793-A7FE-9E5C-AF8ABAC179BD";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 13;
+	setAttr ".t" -type "double3" -3.1996674643153256e-08 4.3877047328777508e-08 -9.6282107175937881e-08 ;
+	setAttr ".r" -type "double3" 6.8782286077920074e-14 -9.3316581599404055e-13 -4.0042676303700303e-13 ;
+	setAttr ".s" -type "double3" 1.0000000000000004 1.0000000000000004 1.0000000000000004 ;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "yxz";
+	setAttr ".jo" -type "double3" 121.80024821368075 12.58190304714498 153.11489562112641 ;
+	setAttr ".radi" 0.5;
+createNode joint -n "R_IK_Foot_Jnt2" -p "R_IK_Foot_Jnt1";
+	rename -uid "2C2D39BD-4C8F-ADE0-29C3-FFA5487DC4B5";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 13;
+	setAttr ".t" -type "double3" 0.077641797989552064 -1.0533623685332323 -0.45200378786640627 ;
+	setAttr ".r" -type "double3" 2.8026243747637891 120.52570924295391 5.3798416338886739 ;
+	setAttr ".s" -type "double3" 1.0000000000000004 1.0000000000000007 1.0000000000000007 ;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "yxz";
+	setAttr ".jo" -type "double3" -174.95487965812177 -27.511368045430345 91.145445993265213 ;
+	setAttr ".radi" 0.50736003870225332;
+createNode joint -n "R_IK_Foot_Claw_Jnt2" -p "R_IK_Foot_Jnt2";
+	rename -uid "8B1CC038-4A2F-1A45-BE6A-AA9D7B6871E4";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 18;
+	setAttr ".t" -type "double3" 0.97304267061049288 -0.1490115722909473 -0.26323467008607093 ;
+	setAttr ".r" -type "double3" 448.88979241177475 20.71458165051877 -2.5502813951522793e-14 ;
+	setAttr ".s" -type "double3" 1.0000000000000002 1.0000000000000007 1.0000000000000009 ;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jo" -type "double3" -77.382539441437686 -4.0062664230516054 97.749886107324684 ;
+	setAttr ".radi" 0.1;
+createNode joint -n "R_IK_Foot_Claw_Jnt3" -p "R_IK_Foot_Jnt2";
+	rename -uid "88B5C4D5-4305-1D29-060A-A487D4DDE039";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 18;
+	setAttr ".t" -type "double3" 0.52662666442853379 0.78343499848230214 -0.0067593461804414737 ;
+	setAttr ".r" -type "double3" 445.68736887014762 -36.150805823924856 -5.5144989871966969e-14 ;
+	setAttr ".s" -type "double3" 1.0000000000000002 1.0000000000000007 1.0000000000000009 ;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jo" -type "double3" -77.382539441437686 -4.0062664230516054 97.749886107324684 ;
+	setAttr ".radi" 0.1;
+createNode joint -n "R_IK_Foot_Claw_Jnt1" -p "R_IK_Foot_Jnt2";
+	rename -uid "B985E4E1-45F8-F77E-02C6-47B57643AF97";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 18;
+	setAttr ".t" -type "double3" 0.29288892444078218 -1.0986554044077512 -0.10958334525208244 ;
+	setAttr ".r" -type "double3" 90.738146688816684 59.018339231454043 0.65482228533162568 ;
+	setAttr ".s" -type "double3" 1.0000000000000002 1.0000000000000007 1.0000000000000009 ;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jo" -type "double3" -77.382539441437686 -4.0062664230516054 97.749886107324684 ;
+	setAttr ".radi" 0.1;
+createNode ikEffector -n "effector21" -p "R_IK_Foot_Jnt2";
+	rename -uid "E8F8E707-49B1-1019-6655-B3B08AD1DC94";
+	setAttr ".v" no;
+	setAttr ".hd" yes;
+createNode ikEffector -n "effector23" -p "R_IK_Foot_Jnt2";
+	rename -uid "EC195FB1-4364-DDD6-7BEB-1C98B9A161C8";
+	setAttr ".v" no;
+	setAttr ".hd" yes;
+createNode ikEffector -n "effector24" -p "R_IK_Foot_Jnt2";
+	rename -uid "9D9348B8-43FA-F54E-20C0-F4BA2DCF2F72";
+	setAttr ".v" no;
+	setAttr ".hd" yes;
+createNode ikEffector -n "effector11" -p "R_IK_Foot_Jnt1";
+	rename -uid "6A7AEB8F-49F8-3E60-40FC-6FAF2D1ADE79";
+	setAttr ".v" no;
+	setAttr ".hd" yes;
+createNode ikEffector -n "effector4" -p "R_IKLeg_Jnt2";
+	rename -uid "8E09753F-4A50-C482-E2E6-26B53320B544";
 	setAttr ".v" no;
 	setAttr ".hd" yes;
 createNode pointConstraint -n "R_IKLeg_Jnt1_pointConstraint1" -p "R_IKLeg_Jnt1";
-	rename -uid "643CA58F-46D5-7C2B-40CF-CCA4A33F082A";
-	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "R_Leg_Base_CtrlW0" -dv 1 -min 0 -at "double";
+	rename -uid "86AA616D-4B20-CA58-09EC-B9AF6F2487F5";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "R_Leg_IK_Base_CTRLW0" -dv 1 -min 
+		0 -at "double";
 	setAttr -k on ".nds";
 	setAttr -k off ".v";
 	setAttr -k off ".tx";
@@ -3037,8 +4963,476 @@ createNode pointConstraint -n "R_IKLeg_Jnt1_pointConstraint1" -p "R_IKLeg_Jnt1";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".rst" -type "double3" -2.0075100000000003 3.1269799999999921 1.9755800000000077 ;
+	setAttr ".rst" -type "double3" -2.0075100000000003 3.1269799999999917 1.9755800000000077 ;
 	setAttr -k on ".w0";
+createNode joint -n "R_RKLeg_Jnt1" -p "R_Leg_Clav_Jnt";
+	rename -uid "F4006E72-4F36-8CD3-6BEE-07BFD3B2E95C";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 14;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "yxz";
+	setAttr ".jo" -type "double3" -6.9410408497010341 -7.8903416032098512 8.7692417765337236 ;
+	setAttr ".radi" 0.69008894555939104;
+createNode joint -n "R_RKLeg_Jnt2" -p "R_RKLeg_Jnt1";
+	rename -uid "170AE81A-4AD5-E05D-F18A-CDBE4A1F7ABC";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 14;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "yxz";
+	setAttr ".jo" -type "double3" -13.600321156123304 -6.1410019194533243 9.6074556278218015 ;
+	setAttr ".radi" 0.3;
+createNode joint -n "R_RKLeg_Jnt3" -p "R_RKLeg_Jnt2";
+	rename -uid "B91EBD06-48A0-2ED3-B330-708C9995F29D";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 14;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "yxz";
+	setAttr ".jo" -type "double3" -7.3918858013798534 -0.76448460671947216 18.714795719062874 ;
+	setAttr ".radi" 0.3;
+createNode parentConstraint -n "R_RKLeg_Jnt3_parentConstraint1" -p "R_RKLeg_Jnt3";
+	rename -uid "3CDEF813-4FD5-74B3-E4CA-D5AEF4067943";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "R_FK_Leg_Jnt3W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "R_IKLeg_Jnt3W1" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".tg[0].tot" -type "double3" 0.028233631148126381 -0.066930789509470984 
+		0.1717320745576254 ;
+	setAttr ".tg[0].tor" -type "double3" 160.29091573401161 11.137243627146358 135.51743230566109 ;
+	setAttr ".tg[1].tot" -type "double3" -0.10269801626777664 0.0029795809711394838 
+		-0.049478809042849736 ;
+	setAttr ".tg[1].tor" -type "double3" -8.2393000701631678 -27.105506335430814 13.83353244034428 ;
+	setAttr ".lr" -type "double3" 14.245805187363761 4.8391588640470484 -8.0456623950612354 ;
+	setAttr ".rst" -type "double3" -4.0034035879710217e-06 -0.68110265164917794 6.5740478749631848e-07 ;
+	setAttr ".rsrr" -type "double3" 6.7638850508585655 3.0846843402478648 -18.483080028885286 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode scaleConstraint -n "R_RKLeg_Jnt3_scaleConstraint1" -p "R_RKLeg_Jnt3";
+	rename -uid "888DDD23-4995-2D54-03B5-95BAD1740A9B";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "R_FK_Leg_Jnt3W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "R_IKLeg_Jnt3W1" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".o" -type "double3" 0.99999999999999933 0.99999999999999956 0.99999999999999911 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode joint -n "R_RK_Foot_Jnt1" -p "R_RKLeg_Jnt3";
+	rename -uid "B08D75DF-441B-F754-F44F-9CBFBA33B37C";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 14;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "yxz";
+	setAttr ".jo" -type "double3" 132.79916473873641 -13.467471521616158 141.18318635763961 ;
+	setAttr ".radi" 0.3;
+createNode joint -n "R_RK_Foot_Jnt2" -p "R_RK_Foot_Jnt1";
+	rename -uid "52925468-4F40-7A52-54DC-84AAA8EC75EC";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 14;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "yxz";
+	setAttr ".jo" -type "double3" -174.95487965812174 -27.511368045430338 91.145445993265213 ;
+	setAttr ".radi" 0.3;
+createNode joint -n "R_RK_Foot_Claw_Jnt2" -p "R_RK_Foot_Jnt2";
+	rename -uid "4EEBA9B1-4E1E-9D91-41F2-FEA632216DA6";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 14;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jo" -type "double3" -77.382539441437686 -4.0062664230516054 97.749886107324684 ;
+	setAttr ".radi" 0.1;
+createNode parentConstraint -n "R_RK_Foot_Claw_Jnt2_parentConstraint1" -p "R_RK_Foot_Claw_Jnt2";
+	rename -uid "021F91BF-43BA-0F63-74AB-AEB64008FFBC";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "R_FK_Foot_Claw_Jnt2W0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "R_IK_Foot_Claw_Jnt2W1" -dv 1 -min 
+		0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".tg[0].tot" -type "double3" -6.6613381477509392e-16 8.8817841970012523e-16 
+		1.7763568394002505e-15 ;
+	setAttr ".tg[0].tor" -type "double3" 3.1805546814635187e-15 3.1805546814635187e-15 
+		-2.9817700138720489e-16 ;
+	setAttr ".tg[1].tot" -type "double3" 0.027374550756022131 0.0051836978517476595 
+		-0.042254481241428832 ;
+	setAttr ".tg[1].tor" -type "double3" 2.7652341530138957 -5.330101214212875 1.0432259925348226 ;
+	setAttr ".lr" -type "double3" 448.88979241177475 20.714581650518724 1.3601500774145487e-14 ;
+	setAttr ".rst" -type "double3" 0.97304267061049154 -0.14901157229094597 -0.26323467008607049 ;
+	setAttr ".rsrr" -type "double3" 88.889792411774764 20.714581650518738 -5.1005627903045552e-15 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode scaleConstraint -n "R_RK_Foot_Claw_Jnt2_scaleConstraint1" -p "R_RK_Foot_Claw_Jnt2";
+	rename -uid "C06DB34E-4043-8FB9-83CD-DF945FDCA76B";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "R_FK_Foot_Claw_Jnt2W0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "R_IK_Foot_Claw_Jnt2W1" -dv 1 -min 
+		0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".o" -type "double3" 0.99999999999999933 0.99999999999999933 0.99999999999999933 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode joint -n "R_RK_Foot_Claw_Jnt3" -p "R_RK_Foot_Jnt2";
+	rename -uid "58DB902D-4C09-D462-54BC-AB9094C47294";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 14;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jo" -type "double3" -77.382539441437686 -4.0062664230516054 97.749886107324684 ;
+	setAttr ".radi" 0.1;
+createNode parentConstraint -n "R_RK_Foot_Claw_Jnt3_parentConstraint1" -p "R_RK_Foot_Claw_Jnt3";
+	rename -uid "272FDBAD-4D35-D0A0-D2B1-69BB60705945";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "R_FK_Foot_Claw_Jnt3W0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "R_IK_Foot_Claw_Jnt3W1" -dv 1 -min 
+		0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".tg[0].tot" -type "double3" 0 8.8817841970012523e-16 2.1094237467877974e-15 ;
+	setAttr ".tg[0].tor" -type "double3" -1.0336802714756437e-14 9.5416640443905566e-15 
+		1.4908850069360244e-15 ;
+	setAttr ".tg[1].tot" -type "double3" 0.0098231649698146128 0.0054282114723807062 
+		0.06534140961885615 ;
+	setAttr ".tg[1].tor" -type "double3" -2.9335625700954324 -5.296959036222634 1.0122893661234276 ;
+	setAttr ".lr" -type "double3" 445.68736887014751 -36.150805823924891 2.7572494935983491e-14 ;
+	setAttr ".rst" -type "double3" 0.52662666442853423 0.78343499848230103 -0.0067593461804410782 ;
+	setAttr ".rsrr" -type "double3" 85.687368870147566 -36.150805823924898 -3.9389278479976406e-15 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode scaleConstraint -n "R_RK_Foot_Claw_Jnt3_scaleConstraint1" -p "R_RK_Foot_Claw_Jnt3";
+	rename -uid "978CED76-49E4-4F07-0308-BBB8B963F63C";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "R_FK_Foot_Claw_Jnt3W0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "R_IK_Foot_Claw_Jnt3W1" -dv 1 -min 
+		0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".o" -type "double3" 0.99999999999999933 0.99999999999999933 0.99999999999999933 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode joint -n "R_RK_Foot_Claw_Jnt1" -p "R_RK_Foot_Jnt2";
+	rename -uid "75FA9DD7-494F-6A88-DC6E-B88B1A157766";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 14;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jo" -type "double3" -77.382539441437686 -4.0062664230516054 97.749886107324684 ;
+	setAttr ".radi" 0.1;
+createNode parentConstraint -n "R_RK_Foot_Claw_Jnt1_parentConstraint1" -p "R_RK_Foot_Claw_Jnt1";
+	rename -uid "40457333-45A4-36E1-9D4B-12B588057FAE";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "R_FK_Foot_Claw_Jnt1W0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "R_IK_Foot_Claw_Jnt1W1" -dv 1 -min 
+		0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".tg[0].tot" -type "double3" -9.9920072216264089e-16 -8.8817841970012523e-16 
+		1.1102230246251565e-15 ;
+	setAttr ".tg[0].tor" -type "double3" -3.1805546814635187e-15 -7.9513867036587982e-15 
+		-1.9282112756372583e-14 ;
+	setAttr ".tg[1].tot" -type "double3" 0.026465189175169601 -0.0047073610705892222 
+		-0.11887627507154641 ;
+	setAttr ".tg[1].tor" -type "double3" 5.447055658273392 -2.4553558144297236 1.1974192144799052 ;
+	setAttr ".lr" -type "double3" 90.738146688816656 59.018339231454007 0.65482228533163134 ;
+	setAttr ".rst" -type "double3" 0.29288892444078352 -1.0986554044077508 -0.10958334525208271 ;
+	setAttr ".rsrr" -type "double3" -33.951982267787912 74.769980147552744 -120.80215048769902 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode scaleConstraint -n "R_RK_Foot_Claw_Jnt1_scaleConstraint1" -p "R_RK_Foot_Claw_Jnt1";
+	rename -uid "EF8E2BFC-4FFF-3E93-0E40-4D9D04FE6EBD";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "R_FK_Foot_Claw_Jnt1W0" -dv 1 -min 
+		0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "R_IK_Foot_Claw_Jnt1W1" -dv 1 -min 
+		0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".o" -type "double3" 0.99999999999999933 0.99999999999999933 0.99999999999999933 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode parentConstraint -n "R_RK_Foot_Jnt2_parentConstraint1" -p "R_RK_Foot_Jnt2";
+	rename -uid "9CA53D08-46F5-3EA3-73E3-5AAA82B13668";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "R_FK_Foot_Jnt2W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "R_IK_Foot_Jnt2W1" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".tg[0].tot" -type "double3" -4.4408920985006262e-16 -4.4408920985006262e-16 
+		1.7555401576885288e-15 ;
+	setAttr ".tg[0].tor" -type "double3" -1.2424041724466871e-15 -6.3611093629270375e-15 
+		-6.5598940305185075e-15 ;
+	setAttr ".tg[1].tot" -type "double3" -5.2846615972157451e-14 -2.9753977059954195e-14 
+		-2.8699265186560297e-14 ;
+	setAttr ".tg[1].tor" -type "double3" 5.9111905389855757 1.5726664213871346 0.08120291093782038 ;
+	setAttr ".lr" -type "double3" 8.4586562823478246 122.09287684853631 5.0825244781600825 ;
+	setAttr ".rst" -type "double3" 1.315522170308725e-06 -0.74977130511290602 -5.2499359615154617e-06 ;
+	setAttr ".rsrr" -type "double3" 8.4586562823477998 122.09287684853631 5.0825244781600567 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode scaleConstraint -n "R_RK_Foot_Jnt2_scaleConstraint1" -p "R_RK_Foot_Jnt2";
+	rename -uid "16A832BF-4F8F-B978-EB04-4E8CA756E917";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "R_FK_Foot_Jnt2W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "R_IK_Foot_Jnt2W1" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".o" -type "double3" 0.99999999999999956 0.99999999999999956 0.99999999999999933 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode parentConstraint -n "R_RK_Foot_Jnt1_parentConstraint1" -p "R_RK_Foot_Jnt1";
+	rename -uid "54FA81E7-46DA-FA5A-D7C9-BFBA8929EF6A";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "R_FK_Foot_Jnt1W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "R_IK_Foot_Jnt1W1" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".tg[0].tot" -type "double3" 0 0 6.6613381477509392e-16 ;
+	setAttr ".tg[0].tor" -type "double3" 9.5416640443905424e-15 -1.5902773407317578e-14 
+		6.3611093629270304e-15 ;
+	setAttr ".tg[1].tot" -type "double3" 0.077640482467372873 -0.30359106342029696 -0.45199853793045586 ;
+	setAttr ".tg[1].tor" -type "double3" 3.0533324942049739e-12 -1.7334023013976161e-13 
+		-1.7588467388493241e-12 ;
+	setAttr ".lr" -type "double3" -3.0342491661161924e-12 1.59027734073223e-13 1.7811106216195651e-12 ;
+	setAttr ".rst" -type "double3" -0.27003320566317979 -0.41111731471238888 0.095118818262765803 ;
+	setAttr ".rsrr" -type "double3" -1.5203051377395605e-12 7.6333312355136216e-14 8.9055531080978366e-13 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode scaleConstraint -n "R_RK_Foot_Jnt1_scaleConstraint1" -p "R_RK_Foot_Jnt1";
+	rename -uid "B9CE902D-4FBF-70E7-6E1A-BA8970BFF17E";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "R_FK_Foot_Jnt1W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "R_IK_Foot_Jnt1W1" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".o" -type "double3" 0.99999999999999933 0.99999999999999978 0.99999999999999933 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode parentConstraint -n "R_RKLeg_Jnt2_parentConstraint1" -p "R_RKLeg_Jnt2";
+	rename -uid "76C686BC-4583-906D-78F4-119D1B465FE5";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "R_FK_Leg_Jnt2W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "R_IKLeg_Jnt2W1" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".tg[0].tot" -type "double3" 0.092359103065841275 -0.036026563354341491 
+		0.19810859775769663 ;
+	setAttr ".tg[0].tor" -type "double3" 161.56087008021603 23.133345205594047 164.38868660731711 ;
+	setAttr ".tg[1].tot" -type "double3" -0.062527151801710978 -0.0039875113629873754 
+		0.038998115002432332 ;
+	setAttr ".tg[1].tor" -type "double3" -9.7201462241041003 -32.244693160705928 3.2067267845556593 ;
+	setAttr ".lr" -type "double3" -1.6002165741113319e-14 -2.2860236773019027e-14 -1.9878466759146659e-16 ;
+	setAttr ".rst" -type "double3" 8.0601723861928321e-06 -1.0602763268294271 0 ;
+	setAttr ".rsrr" -type "double3" 12.514375226282352 8.1498810363430572 -7.9793928865421462 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode scaleConstraint -n "R_RKLeg_Jnt2_scaleConstraint1" -p "R_RKLeg_Jnt2";
+	rename -uid "FF0BA2D1-4D03-ACC1-DDDC-2598C2574430";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "R_FK_Leg_Jnt2W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "R_IKLeg_Jnt2W1" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".o" -type "double3" 0.99999999999999978 0.99999999999999989 0.99999999999999978 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode parentConstraint -n "R_RKLeg_Jnt1_parentConstraint1" -p "R_RKLeg_Jnt1";
+	rename -uid "2F9E8671-4AEA-8C8D-A1C3-CDAA6409E9CD";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "R_FK_Leg_Jnt1W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "R_IKLeg_Jnt1W1" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".tg[0].tot" -type "double3" 8.8817841970012523e-16 -1.5543122344752192e-15 
+		-4.4408920985006262e-16 ;
+	setAttr ".tg[0].tor" -type "double3" 12.542270639813969 155.64238952763966 8.9618655555045077 ;
+	setAttr ".tg[1].tot" -type "double3" 5.773159728050814e-15 6.9944050551384862e-15 
+		-5.773159728050814e-15 ;
+	setAttr ".tg[1].tor" -type "double3" -7.7331065214699297 64.00347920067324 -4.8405214908990137 ;
+	setAttr ".lr" -type "double3" -167.45772936018605 24.357610472360331 -171.03813444449548 ;
+	setAttr ".rst" -type "double3" -4.523334641959309e-06 -0.99724098375200421 2.210486688580815e-06 ;
+	setAttr ".rsrr" -type "double3" 12.542270639813944 155.64238952763966 8.9618655555045077 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode scaleConstraint -n "R_RKLeg_Jnt1_scaleConstraint1" -p "R_RKLeg_Jnt1";
+	rename -uid "C73F071D-4E41-44CA-4CA8-5EAE25C5C526";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "R_FK_Leg_Jnt1W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "R_IKLeg_Jnt1W1" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".o" -type "double3" 1 0.99999999999999989 0.99999999999999978 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
 createNode parentConstraint -n "Pelvis_Jnt_parentConstraint1" -p "Pelvis_Jnt";
 	rename -uid "B333B48E-490A-FA28-D7D6-C99D0D7543BF";
 	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "Pelvise_CtrlW0" -dv 1 -min 0 -at "double";
@@ -3176,7 +5570,7 @@ createNode parentConstraint -n "L_Ear_jnt_parentConstraint1" -p "L_Ear_jnt";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -43.971349595569436 -16.799553101240932 -66.862272045919312 ;
+	setAttr ".lr" -type "double3" -43.971349595569436 -16.799553101240928 -66.862272045919298 ;
 	setAttr ".rst" -type "double3" 0.68545669070284898 1.6714696833912939 -1.2232662041267506 ;
 	setAttr ".rsrr" -type "double3" -43.971349595569421 -16.799553101240917 -66.862272045919283 ;
 	setAttr -k on ".w0";
@@ -3211,7 +5605,7 @@ createNode parentConstraint -n "Head_Jnt_parentConstraint1" -p "Head_Jnt";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 2.083356496671537e-13 4.0229047103823698e-14 -1.228427125506588e-15 ;
+	setAttr ".lr" -type "double3" 2.0833409666193813e-13 4.0278743270721568e-14 -1.2268741202910293e-15 ;
 	setAttr ".rst" -type "double3" 0 2.245867604650142 5.9952043329758453e-15 ;
 	setAttr ".rsrr" -type "double3" 2.0794895136847966e-13 4.0079958603130105e-14 -3.2209328170679613e-15 ;
 	setAttr -k on ".w0";
@@ -3242,23 +5636,26 @@ createNode joint -n "L_ArmClav_Jnt" -p "Spine_Jnt3";
 	setAttr ".radi" 0.5;
 createNode joint -n "L_FK_Arm_Jnt1" -p "L_ArmClav_Jnt";
 	rename -uid "DF745462-4BBB-33B7-5FDA-568E5C2DC177";
-	setAttr ".v" no;
 	setAttr ".ove" yes;
 	setAttr ".ovc" 18;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
 	setAttr ".jot" -type "string" "yxz";
 	setAttr ".jo" -type "double3" -0.33786498012224575 -0.057607134681066083 12.836242371323147 ;
-	setAttr ".radi" 0.52804495769253823;
+	setAttr ".radi" 0.4;
 createNode joint -n "L_FK_Arm_Jnt2" -p "L_FK_Arm_Jnt1";
 	rename -uid "2AD7A76C-455D-4A3E-CCD5-7AB1FB89245F";
 	setAttr ".ove" yes;
 	setAttr ".ovc" 18;
+	setAttr ".t" -type "double3" -0.0055841542886945206 2.6546686219436841 -0.086208876781400434 ;
+	setAttr -av ".tx";
+	setAttr -av ".ty";
+	setAttr -av ".tz";
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
 	setAttr ".jot" -type "string" "yxz";
 	setAttr ".jo" -type "double3" -4.3196043230750973 1.2302298979687543 25.543399283330981 ;
-	setAttr ".radi" 0.54340962358045897;
+	setAttr ".radi" 0.4;
 createNode joint -n "L_FK_Arm_Jnt3" -p "L_FK_Arm_Jnt2";
 	rename -uid "F4CCFDB1-4CB4-27D2-80BC-0C8679A6DB8D";
 	setAttr ".ove" yes;
@@ -3267,15 +5664,304 @@ createNode joint -n "L_FK_Arm_Jnt3" -p "L_FK_Arm_Jnt2";
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
 	setAttr ".jot" -type "string" "yxz";
 	setAttr ".jo" -type "double3" 1.2007403774612644 -0.39298912415937393 2.206427644351157 ;
-	setAttr ".radi" 0.50785514731028025;
-createNode joint -n "L_FK_Hand_Jnt1" -p "L_FK_Arm_Jnt3";
+	setAttr ".radi" 0.3;
+createNode parentConstraint -n "L_FK_Arm_Jnt3_parentConstraint1" -p "L_FK_Arm_Jnt3";
+	rename -uid "65EF0BEE-4B85-C5D4-6ADF-C3B6787179B9";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_Arm_Ctrl_3W0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr ".lr" -type "double3" 6.0070241737797288e-15 -9.0695504588608205e-16 1.9471579392670694e-14 ;
+	setAttr ".rst" -type "double3" -7.1054273576010019e-15 1.8392527225555337 4.4408920985006262e-16 ;
+	setAttr ".rsrr" -type "double3" 5.7911564488171566e-15 2.6888732302177408e-14 1.6431183431911316e-13 ;
+	setAttr -k on ".w0";
+createNode scaleConstraint -n "L_FK_Arm_Jnt3_scaleConstraint1" -p "L_FK_Arm_Jnt3";
+	rename -uid "52AEBBD4-4420-4045-D346-309DB7A7A803";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_Arm_Ctrl_3W0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -k on ".w0";
+createNode parentConstraint -n "L_FK_Arm_Jnt2_parentConstraint1" -p "L_FK_Arm_Jnt2";
+	rename -uid "1FF87858-4801-2E30-E455-19A8E01FA4D5";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_Arm_Ctrl_2W0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr ".lr" -type "double3" 8.4235002891885332e-15 -5.3671860249696796e-15 -5.4266661247255684e-14 ;
+	setAttr ".rst" -type "double3" -1.7763568394002505e-15 1.5422025153890759 4.4408920985006262e-16 ;
+	setAttr ".rsrr" -type "double3" 5.1435532739292987e-15 1.9282112756372561e-14 1.0909085136689682e-13 ;
+	setAttr -k on ".w0";
+createNode scaleConstraint -n "L_FK_Arm_Jnt2_scaleConstraint1" -p "L_FK_Arm_Jnt2";
+	rename -uid "5138A404-4771-BADC-30D9-2B9F76FEC957";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_Arm_Ctrl_2W0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -k on ".w0";
+createNode parentConstraint -n "L_FK_Arm_Jnt1_parentConstraint1" -p "L_FK_Arm_Jnt1";
+	rename -uid "1DEC59CB-4BE5-EB95-1342-D0AA371CC6B9";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_Arm_Ctrl_1W0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr ".lr" -type "double3" 1.3888525642738397e-14 1.7722895519951976e-14 1.594819880987267e-14 ;
+	setAttr ".rst" -type "double3" -1.7763568394002505e-15 0.62216196818413572 4.4408920985006262e-16 ;
+	setAttr ".rsrr" -type "double3" -9.1161406153267617e-16 5.1808253991026815e-14 1.7667555149723817e-13 ;
+	setAttr -k on ".w0";
+createNode scaleConstraint -n "L_FK_Arm_Jnt1_scaleConstraint1" -p "L_FK_Arm_Jnt1";
+	rename -uid "E2D2A88E-40B5-9964-D2E1-EF96207F693D";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_Arm_Ctrl_1W0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -k on ".w0";
+createNode parentConstraint -n "L_ArmClav_Jnt_parentConstraint1" -p "L_ArmClav_Jnt";
+	rename -uid "FFF20899-4E55-9F74-8483-3694063A7698";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_Arm_Clav_CtrlW0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr ".lr" -type "double3" -0.11994444931708143 0.30988325017436247 2.7053060173833896 ;
+	setAttr ".rst" -type "double3" -0.0078822461944048072 -0.62542363678580415 2.8386834670696746 ;
+	setAttr ".rsrr" -type "double3" -3.1805546814635142e-14 3.1805546814635218e-14 1.431249606658583e-13 ;
+	setAttr -k on ".w0";
+createNode scaleConstraint -n "L_ArmClav_Jnt_scaleConstraint1" -p "L_ArmClav_Jnt";
+	rename -uid "64D677F1-4E65-190F-18D5-C1900A5CBF65";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_Arm_Clav_CtrlW0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -k on ".w0";
+createNode joint -n "L_IKArm_Jnt1" -p "L_ArmClav_Jnt";
+	rename -uid "CBF62951-4748-6843-634B-4090F0DB8B1F";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 13;
+	setAttr ".r" -type "double3" -0.95546063693664907 -1.233153982721408 -5.8930010837882367 ;
+	setAttr ".s" -type "double3" 0.99999999999999967 0.99999999999999989 1 ;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "yxz";
+	setAttr ".jo" -type "double3" -2.3065098910216917 7.6417498683762313 9.6006215797090135 ;
+	setAttr ".radi" 0.52804495769253823;
+createNode joint -n "L_IKArm_Jnt2" -p "L_IKArm_Jnt1";
+	rename -uid "78019B67-44A6-6494-31CF-B3AE81BA9C4F";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 13;
+	setAttr ".t" -type "double3" 0 1.5422025153890759 0 ;
+	setAttr ".r" -type "double3" 3.7348240694996305e-15 -1.7848935463506646e-15 4.9282445085086293 ;
+	setAttr ".s" -type "double3" 1 1.0000000000000002 1.0000000000000002 ;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "yxz";
+	setAttr ".jo" -type "double3" 0 0 25.543399283330984 ;
+	setAttr ".radi" 0.54340962358045897;
+createNode joint -n "L_IKArm_Jnt3" -p "L_IKArm_Jnt2";
+	rename -uid "BC8FB741-4099-1768-9038-FB8ECB3ACFCE";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 13;
+	setAttr ".t" -type "double3" 0 1.8392527225555342 6.6613381477509392e-16 ;
+	setAttr ".s" -type "double3" 0.99999999999999967 0.99999999999999967 0.99999999999999989 ;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "yxz";
+	setAttr ".radi" 0.4;
+createNode orientConstraint -n "L_IKArm_Jnt3_orientConstraint1" -p "L_IKArm_Jnt3";
+	rename -uid "EED492C6-4B46-EA14-BFC9-43824A7C2542";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_Arm_IK_CTRLW0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr ".lr" -type "double3" 172.64259560598569 4.7582421420986831 74.62819638462274 ;
+	setAttr ".o" -type "double3" -173.46204181620294 -5.8353022337305118 74.600718130146134 ;
+	setAttr ".rsrr" -type "double3" 1.0684675883041503e-14 -1.192708005548816e-15 -3.1805546814635174e-14 ;
+	setAttr -k on ".w0";
+createNode ikEffector -n "effector1" -p "L_IKArm_Jnt2";
+	rename -uid "72ED23A3-4958-53F6-F385-AA99B6F8CA92";
+	setAttr ".v" no;
+	setAttr ".hd" yes;
+createNode pointConstraint -n "L_IKArm_Jnt1_pointConstraint1" -p "L_IKArm_Jnt1";
+	rename -uid "9E6BA4FF-43C8-475A-1AC3-B792D39E9047";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_Arm_IK_Base_CTRLW0" -dv 1 -min 
+		0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr ".rst" -type "double3" 3.3104825019836395 8.6104183197021449 3.1854112148285072 ;
+	setAttr -k on ".w0";
+createNode joint -n "L_RKArm_Jnt1" -p "L_ArmClav_Jnt";
+	rename -uid "82C3E74F-4D80-531F-5130-FD9CECBFC671";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 14;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "yxz";
+	setAttr ".jo" -type "double3" -0.27429685396201453 -0.38375636981285727 10.130367153392891 ;
+	setAttr ".radi" 0.6;
+createNode joint -n "L_RKArm_Jnt2" -p "L_RKArm_Jnt1";
+	rename -uid "ECF36ABC-40E7-3BA8-D692-C3B24C903AA4";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 14;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "yxz";
+	setAttr ".jo" -type "double3" -4.3196043230751169 1.2302298979687567 25.543399283330992 ;
+	setAttr ".radi" 0.6;
+createNode joint -n "L_RKArm_Jnt3" -p "L_RKArm_Jnt2";
+	rename -uid "9AE92BE3-4E1C-CE3B-AF60-228BD7B9BFB3";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 14;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "yxz";
+	setAttr ".jo" -type "double3" 1.2007403774612952 -0.39298912415937226 2.2064276443511397 ;
+	setAttr ".radi" 0.6;
+createNode parentConstraint -n "L_RKArm_Jnt3_parentConstraint1" -p "L_RKArm_Jnt3";
+	rename -uid "4229ADAA-4226-8B85-B77F-EC94C81ADB03";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_FK_Arm_Jnt3W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "L_IKArm_Jnt3W1" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".tg[0].tot" -type "double3" 1.7763568394002505e-15 -4.4408920985006262e-16 
+		8.8817841970012523e-16 ;
+	setAttr ".tg[0].tor" -type "double3" 1.9580246912083927 7.8853312092622252 -2.4693418667747169 ;
+	setAttr ".tg[1].tot" -type "double3" 1.7763568394002505e-15 -4.4408920985006262e-16 
+		-4.4408920985006262e-16 ;
+	setAttr ".tg[1].tor" -type "double3" -1.5885172411813644 1.4997065429708716 3.2374237589509409 ;
+	setAttr ".lr" -type "double3" 6.7136415468587721e-15 -1.4206891711927865e-14 7.4480577132963306e-14 ;
+	setAttr ".rst" -type "double3" 0.032514028062770706 1.8366230831966492 0.092785050931276647 ;
+	setAttr ".rsrr" -type "double3" -1.0016883640351407e-15 -1.5219451112471912e-16 
+		-1.5863948276928627e-15 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode scaleConstraint -n "L_RKArm_Jnt3_scaleConstraint1" -p "L_RKArm_Jnt3";
+	rename -uid "BEA62B1C-4DAA-4526-BE82-908C523EC4EB";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_FK_Arm_Jnt3W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "L_IKArm_Jnt3W1" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode joint -n "L_FK_Hand_Jnt1" -p "L_RKArm_Jnt3";
 	rename -uid "37E1B350-4AEF-4344-C22C-5AB3268346E5";
 	setAttr ".ove" yes;
 	setAttr ".ovc" 18;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
 	setAttr ".jot" -type "string" "yxz";
-	setAttr ".jo" -type "double3" 4.0617172196093776 -3.8771411461062835 20.74757815298932 ;
+	setAttr ".jo" -type "double3" -0.9211381284013197 -10.324300473790728 23.969192529393631 ;
 	setAttr ".radi" 0.1;
 createNode joint -n "L_FK_Claw_Jnt3" -p "L_FK_Hand_Jnt1";
 	rename -uid "761DD4C3-43FD-072F-F6C6-2BBD0993BD6B";
@@ -3301,7 +5987,7 @@ createNode parentConstraint -n "L_FK_Claw_Jnt3_parentConstraint1" -p "L_FK_Claw_
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 15.448162387488697 173.58448568787952 -62.000000000000163 ;
+	setAttr ".lr" -type "double3" 15.448162387488162 173.5844856878806 -62.000000000000263 ;
 	setAttr ".rst" -type "double3" 0.37211651480192032 -0.13790871866911403 -0.017727499658206192 ;
 	setAttr ".rsrr" -type "double3" 15.448162387488697 173.58448568787952 -62.000000000000163 ;
 	setAttr -k on ".w0";
@@ -3346,7 +6032,7 @@ createNode parentConstraint -n "L_FK_Claw_Jnt1_parentConstraint1" -p "L_FK_Claw_
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 171.29993433464304 -12.475625354477424 56.014082934457946 ;
+	setAttr ".lr" -type "double3" 171.29993433464375 -12.475625354478421 56.014082934457747 ;
 	setAttr ".rst" -type "double3" -0.41763238119666468 0.076921590740891221 -0.084795247715770294 ;
 	setAttr ".rsrr" -type "double3" 171.29993433464304 -12.475625354477424 56.014082934457946 ;
 	setAttr -k on ".w0";
@@ -3391,7 +6077,7 @@ createNode parentConstraint -n "L_FK_Claw_Jnt2_parentConstraint1" -p "L_FK_Claw_
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -174.99245258695345 15.033482880357342 68.978617411106754 ;
+	setAttr ".lr" -type "double3" -174.99245258695296 15.03348288035621 68.978617411106853 ;
 	setAttr ".rst" -type "double3" -0.033413158343536864 0.16262867165005401 -0.050667764791394454 ;
 	setAttr ".rsrr" -type "double3" -174.99245258695345 15.033482880357342 68.978617411106754 ;
 	setAttr -k on ".w0";
@@ -3427,7 +6113,7 @@ createNode parentConstraint -n "L_FK_Hand_Jnt1_parentConstraint1" -p "L_FK_Hand_
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 2.7233499460031402e-14 3.6476986503034681e-14 1.2212833015150925e-13 ;
+	setAttr ".lr" -type "double3" 8.2694421718051437e-13 9.6157113330683726e-13 -6.1623246953286247e-15 ;
 	setAttr ".rst" -type "double3" -3.5527136788005009e-15 1.1518661813320836 1.7763568394002505e-15 ;
 	setAttr ".rsrr" -type "double3" 2.7233499460031402e-14 3.6476986503034681e-14 1.2212833015150925e-13 ;
 	setAttr -k on ".w0";
@@ -3447,9 +6133,10 @@ createNode scaleConstraint -n "L_FK_Hand_Jnt1_scaleConstraint1" -p "L_FK_Hand_Jn
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
 	setAttr -k on ".w0";
-createNode parentConstraint -n "L_FK_Arm_Jnt3_parentConstraint1" -p "L_FK_Arm_Jnt3";
-	rename -uid "65EF0BEE-4B85-C5D4-6ADF-C3B6787179B9";
-	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_Arm_Ctrl_3W0" -dv 1 -min 0 -at "double";
+createNode parentConstraint -n "L_RKArm_Jnt2_parentConstraint1" -p "L_RKArm_Jnt2";
+	rename -uid "4D68132E-4A55-058B-1FEC-9B9E2D58CFA9";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_FK_Arm_Jnt2W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "L_IKArm_Jnt2W1" -dv 1 -min 0 -at "double";
 	setAttr -k on ".nds";
 	setAttr -k off ".v";
 	setAttr -k off ".tx";
@@ -3462,13 +6149,22 @@ createNode parentConstraint -n "L_FK_Arm_Jnt3_parentConstraint1" -p "L_FK_Arm_Jn
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 5.7911564488171566e-15 2.6888732302177408e-14 1.6431183431911316e-13 ;
-	setAttr ".rst" -type "double3" -7.1054273576010019e-15 1.8392527225555337 4.4408920985006262e-16 ;
-	setAttr ".rsrr" -type "double3" 5.7911564488171566e-15 2.6888732302177408e-14 1.6431183431911316e-13 ;
+	setAttr -s 2 ".tg";
+	setAttr ".tg[0].tot" -type "double3" 3.5527136788005009e-15 -2.4424906541753444e-15 
+		-8.8817841970012523e-16 ;
+	setAttr ".tg[0].tor" -type "double3" 1.6774644227975744 8.0059441246056444 -2.3071463691358347 ;
+	setAttr ".tg[1].tot" -type "double3" 1.7763568394002505e-15 -6.6613381477509392e-16 
+		-4.4408920985006262e-16 ;
+	setAttr ".tg[1].tor" -type "double3" -2.8605453331683894 1.7834644042618091 1.0134097440361192 ;
+	setAttr ".lr" -type "double3" 3.8763010180336515e-15 -1.471006540176877e-14 7.9119403711836105e-14 ;
+	setAttr ".rst" -type "double3" 0.15886802143844214 1.5337824224538057 -0.025710519410653276 ;
+	setAttr ".rsrr" -type "double3" 1.6834576536652599e-15 3.9756933518293984e-16 -1.5888796360377559e-14 ;
 	setAttr -k on ".w0";
-createNode scaleConstraint -n "L_FK_Arm_Jnt3_scaleConstraint1" -p "L_FK_Arm_Jnt3";
-	rename -uid "52AEBBD4-4420-4045-D346-309DB7A7A803";
-	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_Arm_Ctrl_3W0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".w1";
+createNode scaleConstraint -n "L_RKArm_Jnt2_scaleConstraint1" -p "L_RKArm_Jnt2";
+	rename -uid "7F2E4A7D-4662-AC71-1350-CDA12C87415A";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_FK_Arm_Jnt2W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "L_IKArm_Jnt2W1" -dv 1 -min 0 -at "double";
 	setAttr -k on ".nds";
 	setAttr -k off ".v";
 	setAttr -k off ".tx";
@@ -3481,10 +6177,14 @@ createNode scaleConstraint -n "L_FK_Arm_Jnt3_scaleConstraint1" -p "L_FK_Arm_Jnt3
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".o" -type "double3" 1.1661507061877077 1.1661507061877074 1.1661507061877072 ;
 	setAttr -k on ".w0";
-createNode parentConstraint -n "L_FK_Arm_Jnt2_parentConstraint1" -p "L_FK_Arm_Jnt2";
-	rename -uid "1FF87858-4801-2E30-E455-19A8E01FA4D5";
-	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_Arm_Ctrl_2W0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".w1";
+createNode parentConstraint -n "L_RKArm_Jnt1_parentConstraint1" -p "L_RKArm_Jnt1";
+	rename -uid "046BE76E-4587-78D6-3C8A-E4BAE6BF9894";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_FK_Arm_Jnt1W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "L_IKArm_Jnt1W1" -dv 1 -min 0 -at "double";
 	setAttr -k on ".nds";
 	setAttr -k off ".v";
 	setAttr -k off ".tx";
@@ -3497,13 +6197,19 @@ createNode parentConstraint -n "L_FK_Arm_Jnt2_parentConstraint1" -p "L_FK_Arm_Jn
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 5.1435532739292987e-15 1.9282112756372561e-14 1.0909085136689682e-13 ;
-	setAttr ".rst" -type "double3" -1.7763568394002505e-15 1.5422025153890759 4.4408920985006262e-16 ;
-	setAttr ".rsrr" -type "double3" 5.1435532739292987e-15 1.9282112756372561e-14 1.0909085136689682e-13 ;
+	setAttr -s 2 ".tg";
+	setAttr ".tg[0].tor" -type "double3" -1.9693807637883602 7.7182032255499946 -3.1903969158406533 ;
+	setAttr ".tg[1].tot" -type "double3" 8.8817841970012523e-16 0 0 ;
+	setAttr ".tg[1].tor" -type "double3" 1.0772214728175313 1.1283513316459044 5.913891472822562 ;
+	setAttr ".lr" -type "double3" -2.0330933435817049 8.0279356408596509 -0.49155508471104159 ;
+	setAttr ".rst" -type "double3" 3.1301153229269181 8.5311816773339633 3.140773499573029 ;
+	setAttr ".rsrr" -type "double3" -2.033093343581946 8.0279356408608944 -0.49155508471107645 ;
 	setAttr -k on ".w0";
-createNode scaleConstraint -n "L_FK_Arm_Jnt2_scaleConstraint1" -p "L_FK_Arm_Jnt2";
-	rename -uid "5138A404-4771-BADC-30D9-2B9F76FEC957";
-	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_Arm_Ctrl_2W0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".w1";
+createNode scaleConstraint -n "L_RKArm_Jnt1_scaleConstraint1" -p "L_RKArm_Jnt1";
+	rename -uid "BF5709F5-4DF5-420E-91E0-A6864D633CB6";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_FK_Arm_Jnt1W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "L_IKArm_Jnt1W1" -dv 1 -min 0 -at "double";
 	setAttr -k on ".nds";
 	setAttr -k off ".v";
 	setAttr -k off ".tx";
@@ -3516,144 +6222,32 @@ createNode scaleConstraint -n "L_FK_Arm_Jnt2_scaleConstraint1" -p "L_FK_Arm_Jnt2
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".o" -type "double3" 0.99999999999999967 0.99999999999999989 0.99999999999999956 ;
 	setAttr -k on ".w0";
-createNode parentConstraint -n "L_FK_Arm_Jnt1_parentConstraint1" -p "L_FK_Arm_Jnt1";
-	rename -uid "1DEC59CB-4BE5-EB95-1342-D0AA371CC6B9";
-	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_Arm_Ctrl_1W0" -dv 1 -min 0 -at "double";
-	setAttr -k on ".nds";
-	setAttr -k off ".v";
-	setAttr -k off ".tx";
-	setAttr -k off ".ty";
-	setAttr -k off ".tz";
-	setAttr -k off ".rx";
-	setAttr -k off ".ry";
-	setAttr -k off ".rz";
-	setAttr -k off ".sx";
-	setAttr -k off ".sy";
-	setAttr -k off ".sz";
-	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 2.1942410690624042e-14 3.0619050829948574e-14 2.5523931906179533e-14 ;
-	setAttr ".rst" -type "double3" -1.7763568394002505e-15 0.62216196818413572 4.4408920985006262e-16 ;
-	setAttr ".rsrr" -type "double3" -9.1161406153267617e-16 5.1808253991026815e-14 1.7667555149723817e-13 ;
-	setAttr -k on ".w0";
-createNode scaleConstraint -n "L_FK_Arm_Jnt1_scaleConstraint1" -p "L_FK_Arm_Jnt1";
-	rename -uid "E2D2A88E-40B5-9964-D2E1-EF96207F693D";
-	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_Arm_Ctrl_1W0" -dv 1 -min 0 -at "double";
-	setAttr -k on ".nds";
-	setAttr -k off ".v";
-	setAttr -k off ".tx";
-	setAttr -k off ".ty";
-	setAttr -k off ".tz";
-	setAttr -k off ".rx";
-	setAttr -k off ".ry";
-	setAttr -k off ".rz";
-	setAttr -k off ".sx";
-	setAttr -k off ".sy";
-	setAttr -k off ".sz";
-	setAttr ".erp" yes;
-	setAttr -k on ".w0";
-createNode parentConstraint -n "L_ArmClav_Jnt_parentConstraint1" -p "L_ArmClav_Jnt";
-	rename -uid "FFF20899-4E55-9F74-8483-3694063A7698";
-	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_Arm_Clav_CtrlW0" -dv 1 -min 0 -at "double";
-	setAttr -k on ".nds";
-	setAttr -k off ".v";
-	setAttr -k off ".tx";
-	setAttr -k off ".ty";
-	setAttr -k off ".tz";
-	setAttr -k off ".rx";
-	setAttr -k off ".ry";
-	setAttr -k off ".rz";
-	setAttr -k off ".sx";
-	setAttr -k off ".sy";
-	setAttr -k off ".sz";
-	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -0.11994444931708773 0.3098832501743658 2.7053060173833834 ;
-	setAttr ".rst" -type "double3" -0.0078822461944048072 -0.62542363678580415 2.8386834670696746 ;
-	setAttr ".rsrr" -type "double3" -3.1805546814635142e-14 3.1805546814635218e-14 1.431249606658583e-13 ;
-	setAttr -k on ".w0";
-createNode scaleConstraint -n "L_ArmClav_Jnt_scaleConstraint1" -p "L_ArmClav_Jnt";
-	rename -uid "64D677F1-4E65-190F-18D5-C1900A5CBF65";
-	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_Arm_Clav_CtrlW0" -dv 1 -min 0 -at "double";
-	setAttr -k on ".nds";
-	setAttr -k off ".v";
-	setAttr -k off ".tx";
-	setAttr -k off ".ty";
-	setAttr -k off ".tz";
-	setAttr -k off ".rx";
-	setAttr -k off ".ry";
-	setAttr -k off ".rz";
-	setAttr -k off ".sx";
-	setAttr -k off ".sy";
-	setAttr -k off ".sz";
-	setAttr ".erp" yes;
-	setAttr -k on ".w0";
-createNode joint -n "L_IKArm_Jnt1" -p "L_ArmClav_Jnt";
-	rename -uid "1317DD56-4AC3-215F-629F-93AC503E21AF";
-	setAttr ".v" no;
-	setAttr ".ove" yes;
-	setAttr ".ovc" 13;
-	setAttr ".r" -type "double3" -5.030797388028569 15.91659014786425 -1.5957236615106041 ;
-	setAttr ".s" -type "double3" 0.99999999999999967 0.99999999999999989 1 ;
-	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
-	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".jot" -type "string" "yxz";
-	setAttr ".jo" -type "double3" -0.33786498012224059 -0.057607134681082618 12.836242371323102 ;
-	setAttr -av ".is" -type "double3" 1 0.99999999999999978 1 ;
-	setAttr -av ".is";
-	setAttr ".radi" 0.52804495769253823;
-createNode joint -n "L_IKArm_Jnt2" -p "L_IKArm_Jnt1";
-	rename -uid "0A4AED05-4661-F57E-490D-BF994505905C";
-	setAttr ".ove" yes;
-	setAttr ".ovc" 13;
-	setAttr ".t" -type "double3" -1.7763568394002505e-15 1.5422025153890759 4.4408920985006262e-16 ;
-	setAttr ".r" -type "double3" -0.55605450805350842 -2.882880872351612e-15 3.105506696302422 ;
-	setAttr ".s" -type "double3" 1 1.0000000000000002 1.0000000000000002 ;
-	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
-	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".jot" -type "string" "yxz";
-	setAttr ".jo" -type "double3" -4.3196043230750991 1.2302298979687549 25.543399283330981 ;
-	setAttr ".radi" 0.54340962358045897;
-createNode joint -n "L_IKArm_Jnt3" -p "L_IKArm_Jnt2";
-	rename -uid "7B8DD180-4E29-FFC9-6944-B0BE9C120CD9";
-	setAttr ".ove" yes;
-	setAttr ".ovc" 13;
-	setAttr ".t" -type "double3" -7.1054273576010019e-15 1.8392527225555337 4.4408920985006262e-16 ;
-	setAttr ".r" -type "double3" 5.7911564488171566e-15 2.6888732302177408e-14 1.6431183431911316e-13 ;
-	setAttr ".s" -type "double3" 0.99999999999999967 0.99999999999999967 0.99999999999999989 ;
-	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
-	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".jot" -type "string" "yxz";
-	setAttr ".jo" -type "double3" 1.2007403774612637 -0.39298912415937359 2.2064276443511548 ;
-	setAttr ".radi" 0.50785514731028025;
-createNode ikEffector -n "effector2" -p "L_IKArm_Jnt2";
-	rename -uid "31C1F31C-4E67-0DEB-1A38-D9875F146BA5";
-	setAttr ".v" no;
-	setAttr ".hd" yes;
-createNode pointConstraint -n "L_IKArm_Jnt1_pointConstraint1" -p "L_IKArm_Jnt1";
-	rename -uid "C2CAB6B6-495B-7A0E-C1DE-E5860177B8E5";
-	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "nurbsCircle1W0" -dv 1 -min 0 -at "double";
-	setAttr -k on ".nds";
-	setAttr -k off ".v";
-	setAttr -k off ".tx";
-	setAttr -k off ".ty";
-	setAttr -k off ".tz";
-	setAttr -k off ".rx";
-	setAttr -k off ".ry";
-	setAttr -k off ".rz";
-	setAttr -k off ".sx";
-	setAttr -k off ".sy";
-	setAttr -k off ".sz";
-	setAttr ".erp" yes;
-	setAttr ".rst" -type "double3" -1.7763568394002505e-15 0.62216196818413572 4.4408920985006262e-16 ;
-	setAttr -k on ".w0";
+	setAttr -k on ".w1";
 createNode joint -n "R_Arm_Clav_Jnt" -p "Spine_Jnt3";
 	rename -uid "8D47B8BC-4122-1BC4-9FCF-58BD0CA9D646";
 	setAttr ".ove" yes;
 	setAttr ".ovc" 18;
+	setAttr ".t" -type "double3" -0.78310239578302898 0.44473854523509537 -3.5660879133027494 ;
+	setAttr -av ".tx";
+	setAttr -av ".ty";
+	setAttr -av ".tz";
+	setAttr ".r" -type "double3" 22.117067771284642 8.1957318214979207 -3.3984273663984483 ;
+	setAttr -av ".rx";
+	setAttr -av ".ry";
+	setAttr -av ".rz";
+	setAttr ".s" -type "double3" 0.73534414833144601 0.7353441483314459 0.73534414833144623 ;
+	setAttr -av ".sx";
+	setAttr -av ".sy";
+	setAttr -av ".sz";
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
 	setAttr ".jot" -type "string" "yxz";
 	setAttr ".jo" -type "double3" -82.596464588673939 -19.157602924854395 94.791595405721935 ;
+	setAttr -av ".is" -type "double3" 0.73534414833144623 0.73534414833144612 0.73534414833144623 ;
+	setAttr -av ".is";
 	setAttr ".radi" 0.5;
 createNode joint -n "R_FK_Arm_Jnt4" -p "R_Arm_Clav_Jnt";
 	rename -uid "064E2885-43C3-EDA8-6DB8-CEACB759E5BB";
@@ -3683,180 +6277,6 @@ createNode joint -n "R_FK_Arm_Jnt6" -p "R_FK_Arm_Jnt5";
 	setAttr ".jot" -type "string" "yxz";
 	setAttr ".jo" -type "double3" 1.2007403774608123 -0.39298912415934451 2.2064276443510389 ;
 	setAttr ".radi" 0.50785514731028025;
-createNode joint -n "R_FK_Hand_Jnt2" -p "R_FK_Arm_Jnt6";
-	rename -uid "0D1EDB47-4D40-6CF4-7A45-0DB8CCE53314";
-	setAttr ".ove" yes;
-	setAttr ".ovc" 18;
-	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
-	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".jot" -type "string" "yxz";
-	setAttr ".jo" -type "double3" 4.0617172196096858 -3.8771411461064433 20.747578152989412 ;
-	setAttr ".radi" 0.1;
-createNode joint -n "R_FK_Claw_Jnt4" -p "R_FK_Hand_Jnt2";
-	rename -uid "F7111322-4F59-E353-4787-75A9DBBD9F0A";
-	setAttr ".ove" yes;
-	setAttr ".ovc" 18;
-	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
-	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".jo" -type "double3" -179.53244485976703 9.0255038228959759 51.041466866433531 ;
-	setAttr ".radi" 0.1;
-createNode parentConstraint -n "R_FK_Claw_Jnt4_parentConstraint1" -p "R_FK_Claw_Jnt4";
-	rename -uid "141815CB-4A3A-2FB4-14FC-01A35E2F61B9";
-	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "nurbsCircle1W0" -dv 1 -min 0 -at "double";
-	setAttr -k on ".nds";
-	setAttr -k off ".v";
-	setAttr -k off ".tx";
-	setAttr -k off ".ty";
-	setAttr -k off ".tz";
-	setAttr -k off ".rx";
-	setAttr -k off ".ry";
-	setAttr -k off ".rz";
-	setAttr -k off ".sx";
-	setAttr -k off ".sy";
-	setAttr -k off ".sz";
-	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 195.44816238748874 6.4155143121204823 118.00000000000007 ;
-	setAttr ".rst" -type "double3" 0.37211510381895074 -0.13791433878921455 -0.017728605871469849 ;
-	setAttr ".rsrr" -type "double3" 195.44816238748874 6.4155143121204823 118.00000000000007 ;
-	setAttr -k on ".w0";
-createNode scaleConstraint -n "R_FK_Claw_Jnt4_scaleConstraint1" -p "R_FK_Claw_Jnt4";
-	rename -uid "9A766942-4F62-B508-9372-90B74019BFBC";
-	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "nurbsCircle1W0" -dv 1 -min 0 -at "double";
-	setAttr -k on ".nds";
-	setAttr -k off ".v";
-	setAttr -k off ".tx";
-	setAttr -k off ".ty";
-	setAttr -k off ".tz";
-	setAttr -k off ".rx";
-	setAttr -k off ".ry";
-	setAttr -k off ".rz";
-	setAttr -k off ".sx";
-	setAttr -k off ".sy";
-	setAttr -k off ".sz";
-	setAttr ".erp" yes;
-	setAttr -k on ".w0";
-createNode joint -n "R_FK_Claw_Jnt5" -p "R_FK_Hand_Jnt2";
-	rename -uid "056DC583-47D1-60B1-E431-00BB8E9884FD";
-	setAttr ".ove" yes;
-	setAttr ".ovc" 18;
-	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
-	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".jo" -type "double3" -179.53244485976703 9.0255038228959759 51.041466866433531 ;
-	setAttr ".radi" 0.1;
-createNode parentConstraint -n "R_FK_Claw_Jnt5_parentConstraint1" -p "R_FK_Claw_Jnt5";
-	rename -uid "7D8CF903-4912-85E1-9130-9985C330EAE2";
-	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "nurbsCircle2W0" -dv 1 -min 0 -at "double";
-	setAttr -k on ".nds";
-	setAttr -k off ".v";
-	setAttr -k off ".tx";
-	setAttr -k off ".ty";
-	setAttr -k off ".tz";
-	setAttr -k off ".rx";
-	setAttr -k off ".ry";
-	setAttr -k off ".rz";
-	setAttr -k off ".sx";
-	setAttr -k off ".sy";
-	setAttr -k off ".sz";
-	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 171.29993433464304 -12.47562535447738 56.014082934458123 ;
-	setAttr ".rst" -type "double3" -0.41762931170475071 0.076923542070873596 -0.084789279866525735 ;
-	setAttr ".rsrr" -type "double3" 171.29993433464304 -12.47562535447738 56.014082934458123 ;
-	setAttr -k on ".w0";
-createNode scaleConstraint -n "R_FK_Claw_Jnt5_scaleConstraint1" -p "R_FK_Claw_Jnt5";
-	rename -uid "BAD97F5A-4A26-BBF1-33A3-F2B42F9F9930";
-	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "nurbsCircle2W0" -dv 1 -min 0 -at "double";
-	setAttr -k on ".nds";
-	setAttr -k off ".v";
-	setAttr -k off ".tx";
-	setAttr -k off ".ty";
-	setAttr -k off ".tz";
-	setAttr -k off ".rx";
-	setAttr -k off ".ry";
-	setAttr -k off ".rz";
-	setAttr -k off ".sx";
-	setAttr -k off ".sy";
-	setAttr -k off ".sz";
-	setAttr ".erp" yes;
-	setAttr -k on ".w0";
-createNode joint -n "R_FK_Claw_Jnt6" -p "R_FK_Hand_Jnt2";
-	rename -uid "9008C672-4408-871C-6C6E-6C99C0F7E6DB";
-	setAttr ".ove" yes;
-	setAttr ".ovc" 18;
-	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
-	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".jo" -type "double3" -179.53244485976703 9.0255038228959759 51.041466866433531 ;
-	setAttr ".radi" 0.1;
-createNode parentConstraint -n "R_FK_Claw_Jnt6_parentConstraint1" -p "R_FK_Claw_Jnt6";
-	rename -uid "E2777905-4627-B3A6-140F-14BDC0F5F544";
-	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "nurbsCircle1W0" -dv 1 -min 0 -at "double";
-	setAttr -k on ".nds";
-	setAttr -k off ".v";
-	setAttr -k off ".tx";
-	setAttr -k off ".ty";
-	setAttr -k off ".tz";
-	setAttr -k off ".rx";
-	setAttr -k off ".ry";
-	setAttr -k off ".rz";
-	setAttr -k off ".sx";
-	setAttr -k off ".sy";
-	setAttr -k off ".sz";
-	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 185.00754741304655 15.033482880357358 -291.021382588893 ;
-	setAttr ".rst" -type "double3" 0.0095781466588640285 0.15025035937911357 -0.041790087687335831 ;
-	setAttr ".rsrr" -type "double3" 185.00754741304655 15.033482880357358 -291.021382588893 ;
-	setAttr -k on ".w0";
-createNode scaleConstraint -n "R_FK_Claw_Jnt6_scaleConstraint1" -p "R_FK_Claw_Jnt6";
-	rename -uid "247F4740-4CB2-7377-5D1C-579FCD5AA442";
-	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "nurbsCircle1W0" -dv 1 -min 0 -at "double";
-	setAttr -k on ".nds";
-	setAttr -k off ".v";
-	setAttr -k off ".tx";
-	setAttr -k off ".ty";
-	setAttr -k off ".tz";
-	setAttr -k off ".rx";
-	setAttr -k off ".ry";
-	setAttr -k off ".rz";
-	setAttr -k off ".sx";
-	setAttr -k off ".sy";
-	setAttr -k off ".sz";
-	setAttr ".erp" yes;
-	setAttr -k on ".w0";
-createNode parentConstraint -n "R_FK_Hand_Jnt2_parentConstraint1" -p "R_FK_Hand_Jnt2";
-	rename -uid "1B6E699E-4F6E-449C-EF36-17BD06183E03";
-	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "nurbsCircle1W0" -dv 1 -min 0 -at "double";
-	setAttr -k on ".nds";
-	setAttr -k off ".v";
-	setAttr -k off ".tx";
-	setAttr -k off ".ty";
-	setAttr -k off ".tz";
-	setAttr -k off ".rx";
-	setAttr -k off ".ry";
-	setAttr -k off ".rz";
-	setAttr -k off ".sx";
-	setAttr -k off ".sy";
-	setAttr -k off ".sz";
-	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -6.0629323615398238e-15 -1.3318572728628482e-14 -5.3497923665554323e-14 ;
-	setAttr ".rst" -type "double3" -5.6614527643716883e-07 1.1518636923689716 -1.3424971538888997e-06 ;
-	setAttr ".rsrr" -type "double3" -6.0629323615398238e-15 -1.3318572728628482e-14 
-		-5.3497923665554323e-14 ;
-	setAttr -k on ".w0";
-createNode scaleConstraint -n "R_FK_Hand_Jnt2_scaleConstraint1" -p "R_FK_Hand_Jnt2";
-	rename -uid "9A571D48-42C3-D4F9-89FA-6F868701CCBD";
-	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "nurbsCircle1W0" -dv 1 -min 0 -at "double";
-	setAttr -k on ".nds";
-	setAttr -k off ".v";
-	setAttr -k off ".tx";
-	setAttr -k off ".ty";
-	setAttr -k off ".tz";
-	setAttr -k off ".rx";
-	setAttr -k off ".ry";
-	setAttr -k off ".rz";
-	setAttr -k off ".sx";
-	setAttr -k off ".sy";
-	setAttr -k off ".sz";
-	setAttr ".erp" yes;
-	setAttr -k on ".w0";
 createNode parentConstraint -n "R_FK_Arm_Jnt6_parentConstraint1" -p "R_FK_Arm_Jnt6";
 	rename -uid "1F3F4DC5-4DBE-E37A-89B8-40A735F90D8B";
 	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "nurbsCircle1W0" -dv 1 -min 0 -at "double";
@@ -3872,7 +6292,7 @@ createNode parentConstraint -n "R_FK_Arm_Jnt6_parentConstraint1" -p "R_FK_Arm_Jn
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 9.8429470562088781e-15 -1.5318843446267634e-14 -6.6672843411743609e-14 ;
+	setAttr ".lr" -type "double3" 7.0444316577727156e-15 -8.7496313844557853e-15 -4.7646976515938199e-14 ;
 	setAttr ".rst" -type "double3" 2.3990934554518617e-06 1.8392537521724814 3.6993728591561137e-06 ;
 	setAttr ".rsrr" -type "double3" 9.8429470562088781e-15 -1.5318843446267634e-14 -6.6672843411743609e-14 ;
 	setAttr -k on ".w0";
@@ -3907,7 +6327,7 @@ createNode parentConstraint -n "R_FK_Arm_Jnt5_parentConstraint1" -p "R_FK_Arm_Jn
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 0.66580970066244538 2.0312859664296452 4.4654568911446253 ;
+	setAttr ".lr" -type "double3" 0.66580970066243961 2.0312859664296443 4.465456891144628 ;
 	setAttr ".rst" -type "double3" -2.2874793952354366e-06 1.542206767647972 -3.9440013908098592e-06 ;
 	setAttr ".rsrr" -type "double3" 0.66580970066244538 2.0312859664296452 4.4654568911446253 ;
 	setAttr -k on ".w0";
@@ -3942,7 +6362,7 @@ createNode parentConstraint -n "R_FK_Arm_Jnt4_parentConstraint1" -p "R_FK_Arm_Jn
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -2.9243088208963868e-15 6.6220142391408363e-15 4.7918461240182988e-15 ;
+	setAttr ".lr" -type "double3" -3.1060104311167415e-17 4.7087118135729408e-15 -6.3473264416389528e-15 ;
 	setAttr ".rst" -type "double3" 7.7698466647291298e-06 0.62216009581767207 3.4318468875582653e-06 ;
 	setAttr ".rsrr" -type "double3" 3.1370705354278823e-15 4.3856867287368028e-15 -1.9072165863794275e-14 ;
 	setAttr -k on ".w0";
@@ -3998,49 +6418,42 @@ createNode scaleConstraint -n "R_Arm_Clav_Jnt_scaleConstraint1" -p "R_Arm_Clav_J
 	setAttr ".erp" yes;
 	setAttr -k on ".w0";
 createNode joint -n "R_IKArm_Jnt1" -p "R_Arm_Clav_Jnt";
-	rename -uid "53DD5E1B-4BEF-AFFF-3C4B-C7BC5913DE63";
-	setAttr ".v" no;
+	rename -uid "BC82773B-47F3-7130-F7FA-55A3509595C8";
 	setAttr ".ove" yes;
 	setAttr ".ovc" 13;
-	setAttr ".r" -type "double3" -1.9964357060163362 9.5158371813159857 -0.45809173574328577 ;
+	setAttr ".r" -type "double3" 6.020500192645402 -0.46990177492014579 -2.8738235800314187 ;
 	setAttr ".s" -type "double3" 1 1.0000000000000004 1.0000000000000007 ;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
 	setAttr ".jot" -type "string" "yxz";
-	setAttr ".jo" -type "double3" -0.33786498012181992 -0.057607134681044822 12.836242371323136 ;
+	setAttr ".jo" -type "double3" -2.3384761891353461 9.4553641417003274 12.321612434112655 ;
+	setAttr ".ssc" no;
 	setAttr ".radi" 0.52804495769253823;
 createNode joint -n "R_IKArm_Jnt2" -p "R_IKArm_Jnt1";
-	rename -uid "DADCF44F-43EC-0D4B-A383-91B28F4AE04C";
+	rename -uid "CEBC8424-4D48-296F-310C-8BAC951537D5";
 	setAttr ".ove" yes;
 	setAttr ".ovc" 13;
-	setAttr ".t" -type "double3" -2.2874793952354366e-06 1.542206767647972 -3.9440013908098592e-06 ;
-	setAttr ".r" -type "double3" -0.75551649971949231 -7.5017750935492772e-06 4.2196943301259386 ;
+	setAttr ".t" -type "double3" -0.032261962874471806 1.6084844549191359 -9.0522642715029633e-09 ;
+	setAttr ".r" -type "double3" 3.1125799674819311e-12 1.1584578198064395e-12 -8.5912706088109804e-07 ;
 	setAttr ".s" -type "double3" 0.99999999999999989 1.0000000000000004 1.0000000000000007 ;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
 	setAttr ".jot" -type "string" "yxz";
-	setAttr ".jo" -type "double3" -4.3196043230754739 1.2302298979689565 25.543399283330974 ;
+	setAttr ".jo" -type "double3" 5.2847342076646876e-06 -2.8703183060244682e-06 31.721945755397449 ;
 	setAttr ".radi" 0.54340962358045897;
 createNode joint -n "R_IKArm_Jnt3" -p "R_IKArm_Jnt2";
-	rename -uid "5A4482CC-4CC3-F1A9-7D93-828E20AF04E7";
+	rename -uid "CF54B9E5-41A2-9322-C21F-CABCA71C1F6B";
 	setAttr ".ove" yes;
 	setAttr ".ovc" 13;
-	setAttr ".t" -type "double3" 2.3990934554518617e-06 1.8392537521724814 3.6993728591561137e-06 ;
-	setAttr ".r" -type "double3" 9.8429470562088781e-15 -1.5318843446267634e-14 -6.6672843411743609e-14 ;
+	setAttr ".t" -type "double3" 2.3994185589515382e-06 2.5381470979206044 3.6993736753920814e-06 ;
 	setAttr ".s" -type "double3" 0.99999999999999956 1.0000000000000002 1.0000000000000004 ;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
 	setAttr ".jot" -type "string" "yxz";
-	setAttr ".jo" -type "double3" 1.2007403774608123 -0.39298912415934445 2.2064276443510389 ;
 	setAttr ".radi" 0.50785514731028025;
-createNode ikEffector -n "effector1" -p "R_IKArm_Jnt2";
-	rename -uid "2890B90D-4A4D-2AA3-B825-4CA558BF610B";
-	setAttr ".v" no;
-	setAttr ".hd" yes;
-createNode pointConstraint -n "R_IKArm_Jnt1_pointConstraint1" -p "R_IKArm_Jnt1";
-	rename -uid "C844149D-46E9-58B4-F3CD-F58C66EA8E12";
-	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "R_Arm_Base_IK_CtrlW0" -dv 1 -min 
-		0 -at "double";
+createNode orientConstraint -n "R_IKArm_Jnt3_orientConstraint1" -p "R_IKArm_Jnt3";
+	rename -uid "4AFD5FD8-484E-8199-E036-ECA3DE1C62EA";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "R_Arm_IK_CTRLW0" -dv 1 -min 0 -at "double";
 	setAttr -k on ".nds";
 	setAttr -k off ".v";
 	setAttr -k off ".tx";
@@ -4053,8 +6466,379 @@ createNode pointConstraint -n "R_IKArm_Jnt1_pointConstraint1" -p "R_IKArm_Jnt1";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".rst" -type "double3" -2.9878591392068925 8.8966330048912852 4.1910866432438665 ;
+	setAttr ".lr" -type "double3" 5.9900213770536954 -35.973991875236194 -107.35079770630713 ;
+	setAttr ".o" -type "double3" 36.184976974997802 -4.2792326198154758 104.00580996566114 ;
+	setAttr ".rsrr" -type "double3" -9.5416640443905503e-15 0 0 ;
 	setAttr -k on ".w0";
+createNode ikEffector -n "effector2" -p "R_IKArm_Jnt2";
+	rename -uid "E5943790-47CD-4B4F-DB5D-E4A49532522B";
+	setAttr ".v" no;
+	setAttr ".hd" yes;
+createNode pointConstraint -n "R_IKArm_Jnt1_pointConstraint1" -p "R_IKArm_Jnt1";
+	rename -uid "A18A49E2-4702-225E-0A13-F3ABE707D6F6";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "R_Arm_IK_Base_CTRLW0" -dv 1 -min 
+		0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".rp" -type "double3" 0 8.8817841970012523e-16 -4.4408920985006262e-16 ;
+	setAttr ".sp" -type "double3" 0 8.8817841970012523e-16 -4.4408920985006262e-16 ;
+	setAttr ".erp" yes;
+	setAttr ".rst" -type "double3" -2.9878591392068867 8.8966330048912869 4.1910866432438629 ;
+	setAttr -k on ".w0";
+createNode joint -n "R_RKArm_Jnt1" -p "R_Arm_Clav_Jnt";
+	rename -uid "D98DD81F-4E81-9ED0-538B-0DBBEF4E63A9";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 14;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "yxz";
+	setAttr ".jo" -type "double3" -0.33786498012181354 -0.057607134681048028 12.836242371323129 ;
+	setAttr ".radi" 0.6;
+createNode joint -n "R_RKArm_Jnt2" -p "R_RKArm_Jnt1";
+	rename -uid "85B3AC15-4805-7433-7E40-DB87A7D3F6B1";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 14;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "yxz";
+	setAttr ".jo" -type "double3" -4.3196043230754713 1.2302298979689541 25.543399283330963 ;
+	setAttr ".radi" 0.6;
+createNode joint -n "R_RKArm_Jnt3" -p "R_RKArm_Jnt2";
+	rename -uid "9F36327B-4A61-B09B-DED0-93B673CB498F";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 14;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "yxz";
+	setAttr ".jo" -type "double3" 1.2007403774608176 -0.39298912415934018 2.2064276443510469 ;
+	setAttr ".radi" 0.6;
+createNode parentConstraint -n "R_RKArm_Jnt3_parentConstraint1" -p "R_RKArm_Jnt3";
+	rename -uid "C30E9C24-4072-C6D0-E285-078D99D793EA";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "R_FK_Arm_Jnt6W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "R_IKArm_Jnt3W1" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".tg[0].tot" -type "double3" -0.057121996377732742 -0.21957421221958562 
+		0.017495806252751933 ;
+	setAttr ".tg[0].tor" -type "double3" 1.9258400827502329 7.1218517448721705 0.24256505155208496 ;
+	setAttr ".tg[1].tot" -type "double3" 3.5527136788005009e-15 -8.8817841970012523e-16 
+		-4.4408920985006262e-16 ;
+	setAttr ".tg[1].tor" -type "double3" -4.9076538398391323 0.96858321593575503 4.8508869023269492 ;
+	setAttr ".lr" -type "double3" -2.0644098330417254e-14 1.0995276926153182e-15 5.227415555569433e-15 ;
+	setAttr ".rst" -type "double3" 0.083893067887434114 1.8265643276779411 0.19869341940502494 ;
+	setAttr ".rsrr" -type "double3" -6.0567203406775955e-16 -3.4476715785395543e-16 
+		-7.8970315211142498e-16 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode scaleConstraint -n "R_RKArm_Jnt3_scaleConstraint1" -p "R_RKArm_Jnt3";
+	rename -uid "29C38C65-469E-0954-623B-BF8DA8821EF6";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "R_FK_Arm_Jnt6W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "R_IKArm_Jnt3W1" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".o" -type "double3" 0.99999999999999989 0.99999999999999978 1 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode joint -n "R_FK_Hand_Jnt2" -p "R_RKArm_Jnt3";
+	rename -uid "0D1EDB47-4D40-6CF4-7A45-0DB8CCE53314";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 18;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "yxz";
+	setAttr ".jo" -type "double3" -2.4657203604399593 -4.1149544738476962 9.2254563682740276 ;
+	setAttr ".radi" 0.1;
+createNode joint -n "R_FK_Claw_Jnt4" -p "R_FK_Hand_Jnt2";
+	rename -uid "F7111322-4F59-E353-4787-75A9DBBD9F0A";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 18;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jo" -type "double3" -179.53244485976703 9.0255038228959759 51.041466866433531 ;
+	setAttr ".radi" 0.1;
+createNode parentConstraint -n "R_FK_Claw_Jnt4_parentConstraint1" -p "R_FK_Claw_Jnt4";
+	rename -uid "141815CB-4A3A-2FB4-14FC-01A35E2F61B9";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "nurbsCircle1W0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr ".lr" -type "double3" -173.25216793227861 6.0258974291997598 51.360142613931316 ;
+	setAttr ".rst" -type "double3" 0.37211510381895074 -0.13791433878921455 -0.017728605871469849 ;
+	setAttr ".rsrr" -type "double3" 195.44816238748874 6.4155143121204823 118.00000000000007 ;
+	setAttr -k on ".w0";
+createNode scaleConstraint -n "R_FK_Claw_Jnt4_scaleConstraint1" -p "R_FK_Claw_Jnt4";
+	rename -uid "9A766942-4F62-B508-9372-90B74019BFBC";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "nurbsCircle1W0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -k on ".w0";
+createNode joint -n "R_FK_Claw_Jnt5" -p "R_FK_Hand_Jnt2";
+	rename -uid "056DC583-47D1-60B1-E431-00BB8E9884FD";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 18;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jo" -type "double3" -179.53244485976703 9.0255038228959759 51.041466866433531 ;
+	setAttr ".radi" 0.1;
+createNode parentConstraint -n "R_FK_Claw_Jnt5_parentConstraint1" -p "R_FK_Claw_Jnt5";
+	rename -uid "7D8CF903-4912-85E1-9130-9985C330EAE2";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "nurbsCircle2W0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr ".lr" -type "double3" -173.25216793227861 6.0258974291997598 51.360142613931316 ;
+	setAttr ".rst" -type "double3" -0.41762931170475071 0.076923542070873596 -0.084789279866525735 ;
+	setAttr ".rsrr" -type "double3" 171.29993433464304 -12.47562535447738 56.014082934458123 ;
+	setAttr -k on ".w0";
+createNode scaleConstraint -n "R_FK_Claw_Jnt5_scaleConstraint1" -p "R_FK_Claw_Jnt5";
+	rename -uid "BAD97F5A-4A26-BBF1-33A3-F2B42F9F9930";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "nurbsCircle2W0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -k on ".w0";
+createNode joint -n "R_FK_Claw_Jnt6" -p "R_FK_Hand_Jnt2";
+	rename -uid "9008C672-4408-871C-6C6E-6C99C0F7E6DB";
+	setAttr ".ove" yes;
+	setAttr ".ovc" 18;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jo" -type "double3" -179.53244485976703 9.0255038228959759 51.041466866433531 ;
+	setAttr ".radi" 0.1;
+createNode parentConstraint -n "R_FK_Claw_Jnt6_parentConstraint1" -p "R_FK_Claw_Jnt6";
+	rename -uid "E2777905-4627-B3A6-140F-14BDC0F5F544";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "nurbsCircle1W0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr ".lr" -type "double3" -173.25216793227861 6.0258974291997598 51.360142613931316 ;
+	setAttr ".rst" -type "double3" 0.0095781466588640285 0.15025035937911357 -0.041790087687335831 ;
+	setAttr ".rsrr" -type "double3" 185.00754741304655 15.033482880357358 -291.021382588893 ;
+	setAttr -k on ".w0";
+createNode scaleConstraint -n "R_FK_Claw_Jnt6_scaleConstraint1" -p "R_FK_Claw_Jnt6";
+	rename -uid "247F4740-4CB2-7377-5D1C-579FCD5AA442";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "nurbsCircle1W0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -k on ".w0";
+createNode parentConstraint -n "R_FK_Hand_Jnt2_parentConstraint1" -p "R_FK_Hand_Jnt2";
+	rename -uid "1B6E699E-4F6E-449C-EF36-17BD06183E03";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "nurbsCircle1W0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr ".lr" -type "double3" -0.72266840683352129 -30.929004738987985 -117.87940121502139 ;
+	setAttr ".rst" -type "double3" -5.6614527643716883e-07 1.1518636923689716 -1.3424971538888997e-06 ;
+	setAttr ".rsrr" -type "double3" -6.0629323615398238e-15 -1.3318572728628482e-14 
+		-5.3497923665554323e-14 ;
+	setAttr -k on ".w0";
+createNode scaleConstraint -n "R_FK_Hand_Jnt2_scaleConstraint1" -p "R_FK_Hand_Jnt2";
+	rename -uid "9A571D48-42C3-D4F9-89FA-6F868701CCBD";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "nurbsCircle1W0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -k on ".w0";
+createNode parentConstraint -n "R_RKArm_Jnt2_parentConstraint1" -p "R_RKArm_Jnt2";
+	rename -uid "A9219400-4E0B-21CF-C50C-9293582B5A9D";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "R_FK_Arm_Jnt5W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "R_IKArm_Jnt2W1" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".tg[0].tot" -type "double3" -0.062207446917106779 -0.26858615822450016 
+		-0.1788050152712497 ;
+	setAttr ".tg[0].tor" -type "double3" 1.65738509053839 7.184131748543181 0.38935068410977375 ;
+	setAttr ".tg[1].tot" -type "double3" 1.7763568394002505e-15 2.2204460492503131e-15 
+		-3.1086244689504383e-15 ;
+	setAttr ".tg[1].tor" -type "double3" -6.1567916165741572 1.1235837332278804 2.6147447382354359 ;
+	setAttr ".lr" -type "double3" -0.97275766737620206 -0.7633847802042133 12.445990960094385 ;
+	setAttr ".rst" -type "double3" -0.098019315244738614 1.538907384485662 0.023621811820129235 ;
+	setAttr ".rsrr" -type "double3" -0.75551649971949075 -7.5017750937626753e-06 4.2196943301259351 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode scaleConstraint -n "R_RKArm_Jnt2_scaleConstraint1" -p "R_RKArm_Jnt2";
+	rename -uid "C9B27FBB-44A6-E9B0-55F7-87BDB0CE1FC8";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "R_FK_Arm_Jnt5W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "R_IKArm_Jnt2W1" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".o" -type "double3" 0.99999999999999989 0.99999999999999978 1 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode parentConstraint -n "R_RKArm_Jnt1_parentConstraint1" -p "R_RKArm_Jnt1";
+	rename -uid "3E8DC692-4FB3-FE0E-AD33-7EA1DDA28678";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "R_FK_Arm_Jnt4W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "R_IKArm_Jnt1W1" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".tg[0].tot" -type "double3" 0.062429074602869505 -0.27612042579358764 -0.15397934533442803 ;
+	setAttr ".tg[0].tor" -type "double3" -1.9964357060163436 9.5158371813159928 -0.45809173574327788 ;
+	setAttr ".tg[1].tot" -type "double3" -1.7763568394002505e-15 -8.8817841970012523e-16 
+		-1.3322676295501878e-15 ;
+	setAttr ".tg[1].tor" -type "double3" -0.81874886961454207 -0.95233822548015423 -3.6445557462697309 ;
+	setAttr ".lr" -type "double3" 2.1435306540598855 8.1904573467809847 -7.083047154909127 ;
+	setAttr ".rst" -type "double3" 5.7135112836448343e-06 0.45750178578484935 2.5235885237062661e-06 ;
+	setAttr ".rsrr" -type "double3" -1.9964357060163362 9.5158371813159839 -0.45809173574328205 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
+createNode scaleConstraint -n "R_RKArm_Jnt1_scaleConstraint1" -p "R_RKArm_Jnt1";
+	rename -uid "0070D132-4460-641C-DF03-F8839CBC8ED9";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "R_FK_Arm_Jnt4W0" -dv 1 -min 0 -at "double";
+	addAttr -dcb 0 -ci true -k true -sn "w1" -ln "R_IKArm_Jnt1W1" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -s 2 ".tg";
+	setAttr ".o" -type "double3" 0.99999999999999978 1 1.0000000000000002 ;
+	setAttr -k on ".w0";
+	setAttr -k on ".w1";
 createNode parentConstraint -n "Spine_Jnt3_parentConstraint1" -p "Spine_Jnt3";
 	rename -uid "C5AE37A3-402B-F446-10BC-2B968438B1D4";
 	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "Spine_Ctrl_3W0" -dv 1 -min 0 -at "double";
@@ -4070,7 +6854,7 @@ createNode parentConstraint -n "Spine_Jnt3_parentConstraint1" -p "Spine_Jnt3";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 1.1247019071595181e-13 4.0154502853476901e-14 -7.058408704712695e-15 ;
+	setAttr ".lr" -type "double3" 1.1127903571561855e-13 4.0104806686579031e-14 -3.8782422745530693e-15 ;
 	setAttr ".rst" -type "double3" 0 1.7557436325973832 4.8086534754077093e-15 ;
 	setAttr ".rsrr" -type "double3" 1.1168437007687928e-13 3.9955718185885431e-14 -7.0568556994971367e-15 ;
 	setAttr -k on ".w0";
@@ -4105,7 +6889,7 @@ createNode parentConstraint -n "Spine_Jnt2_parentConstraint1" -p "Spine_Jnt2";
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 1.0587069505243658e-13 2.4820129355053663e-14 1.188048989902146e-14 ;
+	setAttr ".lr" -type "double3" 1.0109928065328547e-13 2.5105882314716402e-14 1.1330726052713801e-14 ;
 	setAttr ".rst" -type "double3" -1.7763568394002505e-15 2.1897015001853886 -2.1094237467877974e-15 ;
 	setAttr ".rsrr" -type "double3" 1.0507536225641876e-13 2.4773539198586912e-14 1.1833899742554709e-14 ;
 	setAttr -k on ".w0";
@@ -4242,167 +7026,15 @@ createNode transform -n "Geo" -p "Bear_Enemy";
 	addAttr -ci true -sn "Follow" -ln "Follow" -min 0 -max 3 -en "WorldTransform:Cog:Geo:Clav" 
 		-at "enum";
 	setAttr -k on ".Follow";
-createNode joint -n "R_RKLeg_Jnt1";
-	rename -uid "F4006E72-4F36-8CD3-6BEE-07BFD3B2E95C";
-	setAttr ".ove" yes;
-	setAttr ".ovc" 14;
-	setAttr ".t" -type "double3" -2.0075100000000003 3.1269799999999917 1.9755800000000077 ;
-	setAttr ".r" -type "double3" 12.542270639813944 155.64238952763966 8.9618655555045077 ;
-	setAttr ".s" -type "double3" 1 0.99999999999999989 1.0000000000000002 ;
-	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
-	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".jot" -type "string" "yxz";
-	setAttr ".jo" -type "double3" -8.4719166273834485 -5.561279561122868 -33.048965900111469 ;
-	setAttr ".is" -type "double3" 1.0000000000000002 1 1.0000000000000002 ;
-	setAttr ".radi" 0.69008894555939104;
-createNode joint -n "R_RKLeg_Jnt2" -p "R_RKLeg_Jnt1";
-	rename -uid "170AE81A-4AD5-E05D-F18A-CDBE4A1F7ABC";
-	setAttr ".ove" yes;
-	setAttr ".ovc" 14;
-	setAttr ".t" -type "double3" 8.0601723864148767e-06 -1.0602763268294271 -4.4408920985006262e-16 ;
-	setAttr ".r" -type "double3" 2.0336191657832207e-13 6.0558303402368722e-16 -1.6043465306898882e-13 ;
-	setAttr ".s" -type "double3" 1.0000000000000004 0.99999999999999989 1.0000000000000007 ;
-	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
-	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".jot" -type "string" "yxz";
-	setAttr ".jo" -type "double3" -13.600321156123304 -6.1410019194533243 9.6074556278217997 ;
-	setAttr ".radi" 0.3;
-createNode joint -n "R_RKLeg_Jnt3" -p "R_RKLeg_Jnt2";
-	rename -uid "B91EBD06-48A0-2ED3-B330-708C9995F29D";
-	setAttr ".ove" yes;
-	setAttr ".ovc" 14;
-	setAttr ".t" -type "double3" -4.0034035884151109e-06 -0.68110265164917783 6.574047883844969e-07 ;
-	setAttr ".r" -type "double3" 1.3691293980362487e-13 -1.6697912077683533e-14 5.5535466508366862e-14 ;
-	setAttr ".s" -type "double3" 1.0000000000000007 0.99999999999999978 1.0000000000000004 ;
-	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
-	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".jot" -type "string" "yxz";
-	setAttr ".jo" -type "double3" -7.3918858013798534 -0.76448460671947216 18.714795719062874 ;
-	setAttr ".radi" 0.3;
-createNode joint -n "L_RKLeg_Jnt1";
-	rename -uid "FC0426DD-47F2-5285-3E2D-18B47D23CAFA";
-	setAttr ".ove" yes;
-	setAttr ".ovc" 14;
-	setAttr ".t" -type "double3" 2.3431608676910396 3.1269769668579093 1.9755766391754159 ;
-	setAttr ".r" -type "double3" 5.5464402964161756 153.7510030681448 6.2120465882004288 ;
-	setAttr ".s" -type "double3" 1.0000000000000002 0.99999999999999967 1.0000000000000007 ;
-	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
-	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".jot" -type "string" "yxz";
-	setAttr ".jo" -type "double3" 171.52808337261641 5.5612795611228716 33.048965900111455 ;
-	setAttr ".is" -type "double3" 0.99999999999999989 1.0000000000000002 1 ;
-	setAttr ".radi" 0.3;
-createNode joint -n "L_RKLeg_Jnt2" -p "L_RKLeg_Jnt1";
-	rename -uid "CB487D49-44C3-9987-3038-1DBA6C68668C";
-	setAttr ".ove" yes;
-	setAttr ".ovc" 14;
-	setAttr ".t" -type "double3" 6.6613381477509392e-16 1.060273593112298 4.4408920985006262e-16 ;
-	setAttr ".r" -type "double3" 12.388221216317875 0.058043210650156087 -9.7701139797755587 ;
-	setAttr ".s" -type "double3" 1.0000000000000002 1 1.0000000000000002 ;
-	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
-	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".jot" -type "string" "yxz";
-	setAttr ".jo" -type "double3" -13.600321156123247 -6.1410019194533678 9.6074556278218406 ;
-	setAttr ".radi" 0.3;
-createNode joint -n "L_RKLeg_Jnt3" -p "L_RKLeg_Jnt2";
-	rename -uid "0FA009B3-4274-A329-D35F-C2BD76C3B5FF";
-	setAttr ".ove" yes;
-	setAttr ".ovc" 14;
-	setAttr ".t" -type "double3" -1.7763568394002505e-15 0.68110864462800547 1.7763568394002505e-15 ;
-	setAttr ".r" -type "double3" 6.9574633657014412e-15 -8.9453100416161387e-15 8.9453100416161387e-15 ;
-	setAttr ".s" -type "double3" 1.0000000000000004 1 1.0000000000000002 ;
-	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
-	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".jot" -type "string" "yxz";
-	setAttr ".jo" -type "double3" -7.3918858013799378 -0.76448460671949081 18.714795719062778 ;
-	setAttr ".radi" 0.3;
-createNode joint -n "L_RKArm_Jnt1";
-	rename -uid "82C3E74F-4D80-531F-5130-FD9CECBFC671";
-	setAttr ".ove" yes;
-	setAttr ".ovc" 14;
-	setAttr ".t" -type "double3" 3.3104825019836395 8.6104183197021449 3.1854112148285072 ;
-	setAttr ".r" -type "double3" -2.0330933435819456 8.0279356408608926 -0.49155508471107767 ;
-	setAttr ".s" -type "double3" 0.99999999999999967 0.99999999999999989 1 ;
-	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
-	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".jot" -type "string" "yxz";
-	setAttr ".jo" -type "double3" -173.43438694269338 -1.1168764741515411 99.612070427247247 ;
-	setAttr ".is" -type "double3" 1 0.99999999999999989 1 ;
-	setAttr ".radi" 0.52804495769253823;
-createNode joint -n "L_RKArm_Jnt2" -p "L_RKArm_Jnt1";
-	rename -uid "ECF36ABC-40E7-3BA8-D692-C3B24C903AA4";
-	setAttr ".ove" yes;
-	setAttr ".ovc" 14;
-	setAttr ".t" -type "double3" -1.7763568394002505e-15 1.5422025153890768 -4.4408920985006262e-16 ;
-	setAttr ".r" -type "double3" -1.5802802485754616e-13 -8.193009202498642e-28 8.8257011190588228e-13 ;
-	setAttr ".s" -type "double3" 1 1.0000000000000002 1.0000000000000002 ;
-	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
-	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".jot" -type "string" "yxz";
-	setAttr ".jo" -type "double3" -4.319604323075116 1.2302298979687567 25.543399283330988 ;
-	setAttr ".radi" 0.54340962358045897;
-createNode joint -n "L_RKArm_Jnt3" -p "L_RKArm_Jnt2";
-	rename -uid "9AE92BE3-4E1C-CE3B-AF60-228BD7B9BFB3";
-	setAttr ".ove" yes;
-	setAttr ".ovc" 14;
-	setAttr ".t" -type "double3" -7.1054273576010019e-15 1.8392527225555322 8.8817841970012523e-16 ;
-	setAttr ".r" -type "double3" 5.7911564488171566e-15 2.6888732302177408e-14 1.6431183431911316e-13 ;
-	setAttr ".s" -type "double3" 0.99999999999999967 0.99999999999999967 0.99999999999999989 ;
-	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
-	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".jot" -type "string" "yxz";
-	setAttr ".jo" -type "double3" 1.2007403774612952 -0.39298912415937226 2.2064276443511397 ;
-	setAttr ".radi" 0.50785514731028025;
-createNode joint -n "R_RKArm_Jnt1";
-	rename -uid "D98DD81F-4E81-9ED0-538B-0DBBEF4E63A9";
-	setAttr ".ove" yes;
-	setAttr ".ovc" 14;
-	setAttr ".t" -type "double3" -2.9878591392068867 8.8966330048912869 4.1910866432438629 ;
-	setAttr ".r" -type "double3" -1.9964357060163362 9.5158371813159857 -0.45809173574328577 ;
-	setAttr ".s" -type "double3" 1 1.0000000000000004 1.0000000000000007 ;
-	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
-	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".jot" -type "string" "yxz";
-	setAttr ".jo" -type "double3" 29.783241149783564 4.8409988373471613 76.439680141390923 ;
-	setAttr ".is" -type "double3" 0.99999999999999989 0.99999999999999978 1 ;
-	setAttr ".radi" 0.52804495769253823;
-createNode joint -n "R_RKArm_Jnt2" -p "R_RKArm_Jnt1";
-	rename -uid "85B3AC15-4805-7433-7E40-DB87A7D3F6B1";
-	setAttr ".ove" yes;
-	setAttr ".ovc" 14;
-	setAttr ".t" -type "double3" -2.2874793943472582e-06 1.5422067676479712 -3.9440013912539484e-06 ;
-	setAttr ".r" -type "double3" -0.75551649971949231 -7.5017750935492772e-06 4.2196943301259386 ;
-	setAttr ".s" -type "double3" 0.99999999999999989 1.0000000000000004 1.0000000000000007 ;
-	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
-	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".jot" -type "string" "yxz";
-	setAttr ".jo" -type "double3" -4.3196043230754713 1.2302298979689541 25.543399283330963 ;
-	setAttr ".radi" 0.54340962358045897;
-createNode joint -n "R_RKArm_Jnt3" -p "R_RKArm_Jnt2";
-	rename -uid "9F36327B-4A61-B09B-DED0-93B673CB498F";
-	setAttr ".ove" yes;
-	setAttr ".ovc" 14;
-	setAttr ".t" -type "double3" 2.3990934536755049e-06 1.8392537521724837 3.6993728582679353e-06 ;
-	setAttr ".r" -type "double3" 9.8429470562088781e-15 -1.5318843446267634e-14 -6.6672843411743609e-14 ;
-	setAttr ".s" -type "double3" 0.99999999999999956 1.0000000000000002 1.0000000000000004 ;
-	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
-	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".jot" -type "string" "yxz";
-	setAttr ".jo" -type "double3" 1.2007403774608176 -0.39298912415934018 2.2064276443510464 ;
-	setAttr ".radi" 0.50785514731028025;
 createNode fosterParent -n "Bear_EnemieRNfosterParent1";
-	rename -uid "2D9E68AC-483F-7910-CAEF-D8A795B576C2";
-createNode mesh -n "Bear_ModelShapeDeformed" -p "Bear_EnemieRNfosterParent1";
-	rename -uid "363C38A8-40B9-06DB-37ED-6CB7B73F44EE";
+	rename -uid "551EBBD8-45FD-DD43-A2A6-D18A8844F11E";
+createNode mesh -n "Bear_ModelShapeDeformedOrig" -p "Bear_EnemieRNfosterParent1";
+	rename -uid "B31C1CA2-49B1-F7BD-5679-53A88230E254";
 	setAttr -k off ".v";
-	setAttr -s 4 ".iog[0].og";
-	setAttr ".iog[0].og[1].gcl" -type "componentList" 4 "f[0:519]" "f[640:1279]" "f[1400:2839]" "f[3034:4150]";
-	setAttr ".iog[0].og[2].gcl" -type "componentList" 3 "f[520:639]" "f[1280:1399]" "f[4151:4270]";
-	setAttr ".iog[0].og[3].gcl" -type "componentList" 3 "f[2840:2966]" "f[2976:3010]" "f[3012:3033]";
-	setAttr ".iog[0].og[4].gcl" -type "componentList" 2 "f[2967:2975]" "f[3011]";
+	setAttr ".io" yes;
 	setAttr ".vir" yes;
 	setAttr ".vif" yes;
-	setAttr -s 24 ".gtag";
+	setAttr -s 26 ".gtag";
 	setAttr ".gtag[0].gtagnm" -type "string" "cluster1";
 	setAttr ".gtag[0].gtagcmp" -type "componentList" 1 "f[3034:4150]";
 	setAttr ".gtag[1].gtagnm" -type "string" "cluster10";
@@ -4451,7 +7083,10 @@ createNode mesh -n "Bear_ModelShapeDeformed" -p "Bear_EnemieRNfosterParent1";
 	setAttr ".gtag[22].gtagcmp" -type "componentList" 18 "e[1898:1899]" "e[1901]" "e[1903]" "e[1906]" "e[1908]" "e[1910]" "e[1912]" "e[1914:1915]" "e[1917]" "e[1919]" "e[1921]" "e[1923]" "e[1926]" "e[1928]" "e[1930]" "e[1932]" "e[1935]" "e[1937]";
 	setAttr ".gtag[23].gtagnm" -type "string" "cluster9";
 	setAttr ".gtag[23].gtagcmp" -type "componentList" 1 "f[520:559]";
-	setAttr ".pv" -type "double2" 1.0403146967291832 0.60134750604629517 ;
+	setAttr ".gtag[24].gtagnm" -type "string" "cluster1_1";
+	setAttr ".gtag[24].gtagcmp" -type "componentList" 1 "f[2440:2839]";
+	setAttr ".gtag[25].gtagnm" -type "string" "cluster1_2";
+	setAttr ".gtag[25].gtagcmp" -type "componentList" 1 "f[2040:2439]";
 	setAttr ".uvst[0].uvsn" -type "string" "map1";
 	setAttr -s 2615 ".uvst[0].uvsp";
 	setAttr ".uvst[0].uvsp[0:249]" -type "float2" 0 0.050000001 0.050000001 0.050000001
@@ -5018,33 +7653,6 @@ createNode mesh -n "Bear_ModelShapeDeformed" -p "Bear_EnemieRNfosterParent1";
 	setAttr ".dcc" -type "string" "Ambient+Diffuse";
 	setAttr ".covm[0]"  0 1 1;
 	setAttr ".cdvm[0]"  0 1 1;
-	setAttr -s 26 ".pt";
-	setAttr ".pt[2945]" -type "float3" 0 0 2.9802322e-08 ;
-	setAttr ".pt[2955]" -type "float3" 0 0 2.9802322e-08 ;
-	setAttr ".pt[2957]" -type "float3" 0 0 2.9802322e-08 ;
-	setAttr ".pt[3099]" -type "float3" 0 0 2.9802322e-08 ;
-	setAttr ".pt[3100]" -type "float3" 0 0 2.9802322e-08 ;
-	setAttr ".pt[3315]" -type "float3" 0 0 2.9802322e-08 ;
-	setAttr ".pt[3316]" -type "float3" 0 0 2.9802322e-08 ;
-	setAttr ".pt[3344]" -type "float3" 0 0 2.9802322e-08 ;
-	setAttr ".pt[3565]" -type "float3" 0 0 2.9802322e-08 ;
-	setAttr ".pt[3566]" -type "float3" 0 0 2.9802322e-08 ;
-	setAttr ".pt[3568]" -type "float3" 0 0 2.9802322e-08 ;
-	setAttr ".pt[3574]" -type "float3" 0 0 2.9802322e-08 ;
-	setAttr ".pt[3577]" -type "float3" 0 0 2.9802322e-08 ;
-	setAttr ".pt[3578]" -type "float3" 0 0 2.9802322e-08 ;
-	setAttr ".pt[3579]" -type "float3" 0 0 2.9802322e-08 ;
-	setAttr ".pt[3716]" -type "float3" 0 0 2.9802322e-08 ;
-	setAttr ".pt[3719]" -type "float3" 0 0 2.9802322e-08 ;
-	setAttr ".pt[3720]" -type "float3" 0 0 2.9802322e-08 ;
-	setAttr ".pt[3799]" -type "float3" 0 0 2.9802322e-08 ;
-	setAttr ".pt[3804]" -type "float3" 0 0 2.9802322e-08 ;
-	setAttr ".pt[3805]" -type "float3" 0 0 2.9802322e-08 ;
-	setAttr ".pt[3856]" -type "float3" 0 0 2.9802322e-08 ;
-	setAttr ".pt[3911]" -type "float3" 0 0 2.9802322e-08 ;
-	setAttr ".pt[3923]" -type "float3" 0 0 2.9802322e-08 ;
-	setAttr ".pt[3933]" -type "float3" 0 0 2.9802322e-08 ;
-	setAttr ".pt[3936]" -type "float3" 0 0 2.9802322e-08 ;
 	setAttr -s 4191 ".vt";
 	setAttr ".vt[0:165]"  -4.23903847 9.64079285 2.81547928 -4.27516222 9.63936234 2.73978209
 		 -4.33142567 9.63822651 2.67970848 -4.40232229 9.6374979 2.64113903 -4.48091125 9.63724613 2.62784863
@@ -20655,39 +23263,84 @@ createNode mesh -n "Bear_ModelShapeDeformed" -p "Bear_EnemieRNfosterParent1";
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
+createNode mesh -n "Bear_ModelShapeDeformed" -p "Bear_EnemieRNfosterParent1";
+	rename -uid "363C38A8-40B9-06DB-37ED-6CB7B73F44EE";
+	setAttr -k off ".v";
+	setAttr -s 8 ".iog[0].og";
+	setAttr ".vir" yes;
+	setAttr ".vif" yes;
+	setAttr ".pv" -type "double2" 1.0403146967291832 0.60134750604629517 ;
+	setAttr ".uvst[0].uvsn" -type "string" "map1";
+	setAttr ".cuvs" -type "string" "map1";
+	setAttr ".dcc" -type "string" "Ambient+Diffuse";
+	setAttr ".covm[0]"  0 1 1;
+	setAttr ".cdvm[0]"  0 1 1;
+	setAttr -s 27 ".pt";
+	setAttr ".pt[2945]" -type "float3" 0 0 2.9802322e-08 ;
+	setAttr ".pt[2955]" -type "float3" 0 0 2.9802322e-08 ;
+	setAttr ".pt[2957]" -type "float3" 0 0 2.9802322e-08 ;
+	setAttr ".pt[3099]" -type "float3" 0 0 2.9802322e-08 ;
+	setAttr ".pt[3100]" -type "float3" 0 0 2.9802322e-08 ;
+	setAttr ".pt[3315]" -type "float3" 0 0 2.9802322e-08 ;
+	setAttr ".pt[3316]" -type "float3" 0 0 2.9802322e-08 ;
+	setAttr ".pt[3344]" -type "float3" 0 0 2.9802322e-08 ;
+	setAttr ".pt[3565]" -type "float3" 0 0 2.9802322e-08 ;
+	setAttr ".pt[3566]" -type "float3" 0 0 2.9802322e-08 ;
+	setAttr ".pt[3568]" -type "float3" 0 0 2.9802322e-08 ;
+	setAttr ".pt[3574]" -type "float3" 0 0 2.9802322e-08 ;
+	setAttr ".pt[3577]" -type "float3" 0 0 2.9802322e-08 ;
+	setAttr ".pt[3578]" -type "float3" 0 0 2.9802322e-08 ;
+	setAttr ".pt[3579]" -type "float3" 0 0 2.9802322e-08 ;
+	setAttr ".pt[3716]" -type "float3" 0 0 2.9802322e-08 ;
+	setAttr ".pt[3719]" -type "float3" 0 0 2.9802322e-08 ;
+	setAttr ".pt[3720]" -type "float3" 0 0 2.9802322e-08 ;
+	setAttr ".pt[3799]" -type "float3" 0 0 2.9802322e-08 ;
+	setAttr ".pt[3804]" -type "float3" 0 0 2.9802322e-08 ;
+	setAttr ".pt[3805]" -type "float3" 0 0 2.9802322e-08 ;
+	setAttr ".pt[3856]" -type "float3" 0 0 2.9802322e-08 ;
+	setAttr ".pt[3911]" -type "float3" 0 0 2.9802322e-08 ;
+	setAttr ".pt[3923]" -type "float3" 0 0 2.9802322e-08 ;
+	setAttr ".pt[3933]" -type "float3" 0 0 2.9802322e-08 ;
+	setAttr ".pt[3936]" -type "float3" 0 0 2.9802322e-08 ;
 createNode UsdDefaultSettings -n "UsdDefaultRenderSettings";
+	rename -uid "720AE96C-4EDD-D727-8FE3-43B1D7370C3E";
+	setAttr ".srl" -type "string" "#usda 1.0\n(\n    renderSettingsPrimPath = \"/Render/SceneRenderSettings\"\n)\n\ndef Scope \"Render\"\n{\n    def RenderSettings \"SceneRenderSettings\"\n    {\n        custom string adskUsd:externalCamera = \"|persp\" (\n            displayName = \"External Camera\"\n        )\n        rel products = </Render/BeautyProduct>\n    }\n\n    def RenderVar \"color\"\n    {\n        uniform string sourceName = \"color\"\n    }\n\n    def RenderProduct \"BeautyProduct\"\n    {\n        rel orderedVars = </Render/color>\n        token productName = \"./default.png\"\n    }\n}\n\n";
+	setAttr ".ssl" -type "string" "#usda 1.0\n\n";
+	setAttr ".asp" -type "string" "UsdDefaultRenderSettings,/Render/SceneRenderSettings";
+lockNode -l 1 ;
+createNode UsdDefaultSettings -n "UsdDefaultRenderSettings1";
 	rename -uid "B0AB5396-4A4E-D549-54B2-1298E0197B76";
 	setAttr ".srl" -type "string" "#usda 1.0\n(\n    renderSettingsPrimPath = \"/Render/SceneRenderSettings\"\n)\n\ndef Scope \"Render\"\n{\n    def RenderSettings \"SceneRenderSettings\"\n    {\n        custom string adskUsd:externalCamera = \"|persp\" (\n            displayName = \"External Camera\"\n        )\n        rel products = </Render/BeautyProduct>\n    }\n\n    def RenderVar \"color\"\n    {\n        uniform string sourceName = \"color\"\n    }\n\n    def RenderProduct \"BeautyProduct\"\n    {\n        rel orderedVars = </Render/color>\n        token productName = \"./default.png\"\n    }\n}\n\n";
 	setAttr ".ssl" -type "string" "#usda 1.0\n\n";
 	setAttr ".asp" -type "string" "UsdDefaultRenderSettings,/Render/SceneRenderSettings";
 lockNode -l 1 ;
 createNode lightLinker -s -n "lightLinker1";
-	rename -uid "EE722BCC-439F-C4FA-A2C7-E18D37005B0E";
+	rename -uid "851B64AB-4D5C-5168-525C-3CAC3BB403FA";
 	setAttr -s 6 ".lnk";
 	setAttr -s 6 ".slnk";
-createNode UsdDefaultSettings -n "UsdDefaultRenderSettings1";
+createNode UsdDefaultSettings -n "UsdDefaultRenderSettings2";
 	rename -uid "997B8AD4-4DE0-6DA5-5D4E-81840796C700";
 	setAttr ".srl" -type "string" "#usda 1.0\n(\n    renderSettingsPrimPath = \"/Render/SceneRenderSettings\"\n)\n\ndef Scope \"Render\"\n{\n    def RenderSettings \"SceneRenderSettings\"\n    {\n        custom string adskUsd:externalCamera = \"|persp\" (\n            displayName = \"External Camera\"\n        )\n        rel products = </Render/BeautyProduct>\n    }\n\n    def RenderVar \"color\"\n    {\n        uniform string sourceName = \"color\"\n    }\n\n    def RenderProduct \"BeautyProduct\"\n    {\n        rel orderedVars = </Render/color>\n        token productName = \"./default.png\"\n    }\n}\n\n";
 	setAttr ".ssl" -type "string" "#usda 1.0\n\n";
 	setAttr ".asp" -type "string" "UsdDefaultRenderSettings,/Render/SceneRenderSettings";
 lockNode -l 1 ;
 createNode shapeEditorManager -n "shapeEditorManager";
-	rename -uid "A1316FEB-4CD7-F720-8B06-3E9BF7CBA9C4";
+	rename -uid "7673F4CB-4BDC-697B-90CD-DD856A9289B7";
 createNode poseInterpolatorManager -n "poseInterpolatorManager";
-	rename -uid "5AC3B90D-43B6-1947-147A-1F86A0F51982";
+	rename -uid "4A680034-4143-CAE6-E9B7-C182573010D8";
 createNode displayLayerManager -n "layerManager";
-	rename -uid "28056FDB-4799-7C9E-8CA9-EFADC6EB988B";
+	rename -uid "ADC202BA-4D85-B5DC-02C6-1F98D28413BC";
 createNode displayLayer -n "defaultLayer";
 	rename -uid "2DC20D76-4858-0022-84A9-8F9B428C8B80";
 	setAttr ".ufem" -type "stringArray" 0  ;
 createNode renderLayerManager -n "renderLayerManager";
-	rename -uid "67EB639F-4775-BA93-8CDA-04B2DB96B1A0";
+	rename -uid "DBE1DCA2-4E69-CEE9-7032-0FAA3D57F146";
 createNode renderLayer -n "defaultRenderLayer";
 	rename -uid "33D034A4-4E41-FFB9-725E-61A618619591";
 	setAttr ".g" yes;
 createNode reference -n "Bear_EnemieRN";
 	rename -uid "2BC8749B-4F96-40F7-073D-04A55C2D54EB";
-	setAttr -s 12 ".phl";
+	setAttr -s 120 ".phl";
 	setAttr ".phl[1]" 0;
 	setAttr ".phl[2]" 0;
 	setAttr ".phl[3]" 0;
@@ -20700,12 +23353,122 @@ createNode reference -n "Bear_EnemieRN";
 	setAttr ".phl[10]" 0;
 	setAttr ".phl[11]" 0;
 	setAttr ".phl[12]" 0;
+	setAttr ".phl[13]" 0;
+	setAttr ".phl[14]" 0;
+	setAttr ".phl[15]" 0;
+	setAttr ".phl[16]" 0;
+	setAttr ".phl[17]" 0;
+	setAttr ".phl[18]" 0;
+	setAttr ".phl[19]" 0;
+	setAttr ".phl[20]" 0;
+	setAttr ".phl[21]" 0;
+	setAttr ".phl[22]" 0;
+	setAttr ".phl[23]" 0;
+	setAttr ".phl[24]" 0;
+	setAttr ".phl[25]" 0;
+	setAttr ".phl[26]" 0;
+	setAttr ".phl[27]" 0;
+	setAttr ".phl[28]" 0;
+	setAttr ".phl[29]" 0;
+	setAttr ".phl[30]" 0;
+	setAttr ".phl[31]" 0;
+	setAttr ".phl[32]" 0;
+	setAttr ".phl[33]" 0;
+	setAttr ".phl[34]" 0;
+	setAttr ".phl[35]" 0;
+	setAttr ".phl[36]" 0;
+	setAttr ".phl[37]" 0;
+	setAttr ".phl[38]" 0;
+	setAttr ".phl[39]" 0;
+	setAttr ".phl[40]" 0;
+	setAttr ".phl[41]" 0;
+	setAttr ".phl[42]" 0;
+	setAttr ".phl[43]" 0;
+	setAttr ".phl[44]" 0;
+	setAttr ".phl[45]" 0;
+	setAttr ".phl[46]" 0;
+	setAttr ".phl[47]" 0;
+	setAttr ".phl[48]" 0;
+	setAttr ".phl[49]" 0;
+	setAttr ".phl[50]" 0;
+	setAttr ".phl[51]" 0;
+	setAttr ".phl[52]" 0;
+	setAttr ".phl[53]" 0;
+	setAttr ".phl[54]" 0;
+	setAttr ".phl[55]" 0;
+	setAttr ".phl[56]" 0;
+	setAttr ".phl[57]" 0;
+	setAttr ".phl[58]" 0;
+	setAttr ".phl[59]" 0;
+	setAttr ".phl[60]" 0;
+	setAttr ".phl[61]" 0;
+	setAttr ".phl[62]" 0;
+	setAttr ".phl[63]" 0;
+	setAttr ".phl[64]" 0;
+	setAttr ".phl[65]" 0;
+	setAttr ".phl[66]" 0;
+	setAttr ".phl[67]" 0;
+	setAttr ".phl[68]" 0;
+	setAttr ".phl[69]" 0;
+	setAttr ".phl[70]" 0;
+	setAttr ".phl[71]" 0;
+	setAttr ".phl[72]" 0;
+	setAttr ".phl[73]" 0;
+	setAttr ".phl[74]" 0;
+	setAttr ".phl[75]" 0;
+	setAttr ".phl[76]" 0;
+	setAttr ".phl[77]" 0;
+	setAttr ".phl[78]" 0;
+	setAttr ".phl[79]" 0;
+	setAttr ".phl[80]" 0;
+	setAttr ".phl[81]" 0;
+	setAttr ".phl[82]" 0;
+	setAttr ".phl[83]" 0;
+	setAttr ".phl[84]" 0;
+	setAttr ".phl[85]" 0;
+	setAttr ".phl[86]" 0;
+	setAttr ".phl[87]" 0;
+	setAttr ".phl[88]" 0;
+	setAttr ".phl[89]" 0;
+	setAttr ".phl[90]" 0;
+	setAttr ".phl[91]" 0;
+	setAttr ".phl[92]" 0;
+	setAttr ".phl[93]" 0;
+	setAttr ".phl[94]" 0;
+	setAttr ".phl[95]" 0;
+	setAttr ".phl[96]" 0;
+	setAttr ".phl[97]" 0;
+	setAttr ".phl[98]" 0;
+	setAttr ".phl[99]" 0;
+	setAttr ".phl[100]" 0;
+	setAttr ".phl[101]" 0;
+	setAttr ".phl[102]" 0;
+	setAttr ".phl[103]" 0;
+	setAttr ".phl[104]" 0;
+	setAttr ".phl[105]" 0;
+	setAttr ".phl[106]" 0;
+	setAttr ".phl[107]" 0;
+	setAttr ".phl[108]" 0;
+	setAttr ".phl[109]" 0;
+	setAttr ".phl[110]" 0;
+	setAttr ".phl[111]" 0;
+	setAttr ".phl[112]" 0;
+	setAttr ".phl[113]" 0;
+	setAttr ".phl[114]" 0;
+	setAttr ".phl[115]" 0;
+	setAttr ".phl[116]" 0;
+	setAttr ".phl[117]" 0;
+	setAttr ".phl[118]" 0;
+	setAttr ".phl[119]" 0;
+	setAttr ".phl[120]" 0;
 	setAttr ".ed" -type "dataReferenceEdits" 
 		"Bear_EnemieRN"
 		"Bear_EnemieRN" 0
-		"Bear_EnemieRN" 35
+		"Bear_EnemieRN" 144
 		0 "|Bear_Enemie:Bear_Model" "|Bear_Enemy|Geo" "-s -r "
 		0 "|Bear_EnemieRNfosterParent1|Bear_ModelShapeDeformed" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model" 
+		"-s -r "
+		0 "|Bear_EnemieRNfosterParent1|Bear_ModelShapeDeformedOrig" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model" 
 		"-s -r "
 		2 "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model" "visibility" " 1"
 		2 "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model" "translate" " -type \"double3\" 4.5445113929645462 0 0"
@@ -20719,14 +23482,6 @@ createNode reference -n "Bear_EnemieRN";
 		3 "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model|Bear_Enemie:Bear_ModelShape.instObjGroups.objectGroups[2]" 
 		"Bear_Enemie:Bear_ModelSG2.dagSetMembers" "-na"
 		3 "Bear_Enemie:groupId3.message" "Bear_Enemie:Bear_ModelSG2.groupNodes" "-na"
-		
-		3 "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model|Bear_Enemie:Bear_ModelShape.instObjGroups.objectGroups[3]" 
-		"Bear_Enemie:Bear_ModelSG3.dagSetMembers" "-na"
-		3 "Bear_Enemie:groupId4.message" "Bear_Enemie:Bear_ModelSG3.groupNodes" "-na"
-		
-		3 "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model|Bear_Enemie:Bear_ModelShape.instObjGroups.objectGroups[1]" 
-		"Bear_Enemie:Bear_ModelSG1.dagSetMembers" "-na"
-		3 "Bear_Enemie:groupId2.message" "Bear_Enemie:Bear_ModelSG1.groupNodes" "-na"
 		
 		3 "Bear_Enemie:groupId1.groupId" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model|Bear_Enemie:Bear_ModelShape.instObjGroups.objectGroups[0].objectGroupId" 
 		""
@@ -20748,30 +23503,254 @@ createNode reference -n "Bear_EnemieRN";
 		"Bear_Enemie:Bear_ModelSG.dagSetMembers" "-na"
 		3 "Bear_Enemie:groupId1.message" "Bear_Enemie:Bear_ModelSG.groupNodes" "-na"
 		
-		5 4 "Bear_EnemieRN" "Bear_Enemie:Bear_ModelSG.groupNodes" "Bear_EnemieRN.placeHolderList[1]" 
+		3 "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model|Bear_Enemie:Bear_ModelShape.instObjGroups.objectGroups[3]" 
+		"Bear_Enemie:Bear_ModelSG3.dagSetMembers" "-na"
+		3 "Bear_Enemie:groupId4.message" "Bear_Enemie:Bear_ModelSG3.groupNodes" "-na"
+		
+		3 "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model|Bear_Enemie:Bear_ModelShape.instObjGroups.objectGroups[1]" 
+		"Bear_Enemie:Bear_ModelSG1.dagSetMembers" "-na"
+		3 "Bear_Enemie:groupId2.message" "Bear_Enemie:Bear_ModelSG1.groupNodes" "-na"
+		
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.translate" 
+		"Bear_EnemieRN.placeHolderList[1]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.translate" 
+		"Bear_EnemieRN.placeHolderList[2]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.translate" 
+		"Bear_EnemieRN.placeHolderList[3]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.translate" 
+		"Bear_EnemieRN.placeHolderList[4]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.translate" 
+		"Bear_EnemieRN.placeHolderList[5]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.translate" 
+		"Bear_EnemieRN.placeHolderList[6]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.translate" 
+		"Bear_EnemieRN.placeHolderList[7]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.translate" 
+		"Bear_EnemieRN.placeHolderList[8]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.translate" 
+		"Bear_EnemieRN.placeHolderList[9]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.translate" 
+		"Bear_EnemieRN.placeHolderList[10]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.translate" 
+		"Bear_EnemieRN.placeHolderList[11]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.translate" 
+		"Bear_EnemieRN.placeHolderList[12]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotatePivot" 
+		"Bear_EnemieRN.placeHolderList[13]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotatePivot" 
+		"Bear_EnemieRN.placeHolderList[14]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotatePivot" 
+		"Bear_EnemieRN.placeHolderList[15]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotatePivot" 
+		"Bear_EnemieRN.placeHolderList[16]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotatePivot" 
+		"Bear_EnemieRN.placeHolderList[17]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotatePivot" 
+		"Bear_EnemieRN.placeHolderList[18]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotatePivot" 
+		"Bear_EnemieRN.placeHolderList[19]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotatePivot" 
+		"Bear_EnemieRN.placeHolderList[20]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotatePivot" 
+		"Bear_EnemieRN.placeHolderList[21]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotatePivot" 
+		"Bear_EnemieRN.placeHolderList[22]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotatePivot" 
+		"Bear_EnemieRN.placeHolderList[23]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotatePivot" 
+		"Bear_EnemieRN.placeHolderList[24]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotatePivotTranslate" 
+		"Bear_EnemieRN.placeHolderList[25]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotatePivotTranslate" 
+		"Bear_EnemieRN.placeHolderList[26]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotatePivotTranslate" 
+		"Bear_EnemieRN.placeHolderList[27]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotatePivotTranslate" 
+		"Bear_EnemieRN.placeHolderList[28]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotatePivotTranslate" 
+		"Bear_EnemieRN.placeHolderList[29]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotatePivotTranslate" 
+		"Bear_EnemieRN.placeHolderList[30]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotatePivotTranslate" 
+		"Bear_EnemieRN.placeHolderList[31]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotatePivotTranslate" 
+		"Bear_EnemieRN.placeHolderList[32]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotatePivotTranslate" 
+		"Bear_EnemieRN.placeHolderList[33]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotatePivotTranslate" 
+		"Bear_EnemieRN.placeHolderList[34]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotatePivotTranslate" 
+		"Bear_EnemieRN.placeHolderList[35]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotatePivotTranslate" 
+		"Bear_EnemieRN.placeHolderList[36]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotate" 
+		"Bear_EnemieRN.placeHolderList[37]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotate" 
+		"Bear_EnemieRN.placeHolderList[38]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotate" 
+		"Bear_EnemieRN.placeHolderList[39]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotate" 
+		"Bear_EnemieRN.placeHolderList[40]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotate" 
+		"Bear_EnemieRN.placeHolderList[41]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotate" 
+		"Bear_EnemieRN.placeHolderList[42]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotate" 
+		"Bear_EnemieRN.placeHolderList[43]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotate" 
+		"Bear_EnemieRN.placeHolderList[44]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotate" 
+		"Bear_EnemieRN.placeHolderList[45]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotate" 
+		"Bear_EnemieRN.placeHolderList[46]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotate" 
+		"Bear_EnemieRN.placeHolderList[47]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotate" 
+		"Bear_EnemieRN.placeHolderList[48]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotateOrder" 
+		"Bear_EnemieRN.placeHolderList[49]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotateOrder" 
+		"Bear_EnemieRN.placeHolderList[50]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotateOrder" 
+		"Bear_EnemieRN.placeHolderList[51]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotateOrder" 
+		"Bear_EnemieRN.placeHolderList[52]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotateOrder" 
+		"Bear_EnemieRN.placeHolderList[53]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotateOrder" 
+		"Bear_EnemieRN.placeHolderList[54]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotateOrder" 
+		"Bear_EnemieRN.placeHolderList[55]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotateOrder" 
+		"Bear_EnemieRN.placeHolderList[56]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotateOrder" 
+		"Bear_EnemieRN.placeHolderList[57]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotateOrder" 
+		"Bear_EnemieRN.placeHolderList[58]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotateOrder" 
+		"Bear_EnemieRN.placeHolderList[59]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.rotateOrder" 
+		"Bear_EnemieRN.placeHolderList[60]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.scale" "Bear_EnemieRN.placeHolderList[61]" 
 		""
-		5 4 "Bear_EnemieRN" "Bear_Enemie:Bear_ModelSG.dagSetMembers" "Bear_EnemieRN.placeHolderList[2]" 
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.scale" "Bear_EnemieRN.placeHolderList[62]" 
+		""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.scale" "Bear_EnemieRN.placeHolderList[63]" 
+		""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.scale" "Bear_EnemieRN.placeHolderList[64]" 
+		""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.scale" "Bear_EnemieRN.placeHolderList[65]" 
+		""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.scale" "Bear_EnemieRN.placeHolderList[66]" 
+		""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.scale" "Bear_EnemieRN.placeHolderList[67]" 
+		""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.scale" "Bear_EnemieRN.placeHolderList[68]" 
+		""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.scale" "Bear_EnemieRN.placeHolderList[69]" 
+		""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.scale" "Bear_EnemieRN.placeHolderList[70]" 
+		""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.scale" "Bear_EnemieRN.placeHolderList[71]" 
+		""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.scale" "Bear_EnemieRN.placeHolderList[72]" 
+		""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.scale" "Bear_EnemieRN.placeHolderList[73]" 
+		""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.scale" "Bear_EnemieRN.placeHolderList[74]" 
+		""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.scale" "Bear_EnemieRN.placeHolderList[75]" 
+		""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.scale" "Bear_EnemieRN.placeHolderList[76]" 
+		""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.scale" "Bear_EnemieRN.placeHolderList[77]" 
+		""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.scale" "Bear_EnemieRN.placeHolderList[78]" 
+		""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.scale" "Bear_EnemieRN.placeHolderList[79]" 
+		""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.scale" "Bear_EnemieRN.placeHolderList[80]" 
+		""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.scale" "Bear_EnemieRN.placeHolderList[81]" 
+		""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.scale" "Bear_EnemieRN.placeHolderList[82]" 
+		""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.scale" "Bear_EnemieRN.placeHolderList[83]" 
+		""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.scale" "Bear_EnemieRN.placeHolderList[84]" 
+		""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.parentMatrix" 
+		"Bear_EnemieRN.placeHolderList[85]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.parentMatrix" 
+		"Bear_EnemieRN.placeHolderList[86]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.parentMatrix" 
+		"Bear_EnemieRN.placeHolderList[87]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.parentMatrix" 
+		"Bear_EnemieRN.placeHolderList[88]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.parentMatrix" 
+		"Bear_EnemieRN.placeHolderList[89]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.parentMatrix" 
+		"Bear_EnemieRN.placeHolderList[90]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.parentMatrix" 
+		"Bear_EnemieRN.placeHolderList[91]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.parentMatrix" 
+		"Bear_EnemieRN.placeHolderList[92]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.parentMatrix" 
+		"Bear_EnemieRN.placeHolderList[93]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.parentMatrix" 
+		"Bear_EnemieRN.placeHolderList[94]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.parentMatrix" 
+		"Bear_EnemieRN.placeHolderList[95]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.parentMatrix" 
+		"Bear_EnemieRN.placeHolderList[96]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.parentMatrix" 
+		"Bear_EnemieRN.placeHolderList[97]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.parentMatrix" 
+		"Bear_EnemieRN.placeHolderList[98]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.parentMatrix" 
+		"Bear_EnemieRN.placeHolderList[99]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.parentMatrix" 
+		"Bear_EnemieRN.placeHolderList[100]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.parentMatrix" 
+		"Bear_EnemieRN.placeHolderList[101]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.parentMatrix" 
+		"Bear_EnemieRN.placeHolderList[102]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.parentMatrix" 
+		"Bear_EnemieRN.placeHolderList[103]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.parentMatrix" 
+		"Bear_EnemieRN.placeHolderList[104]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.parentMatrix" 
+		"Bear_EnemieRN.placeHolderList[105]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.parentMatrix" 
+		"Bear_EnemieRN.placeHolderList[106]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.parentMatrix" 
+		"Bear_EnemieRN.placeHolderList[107]" ""
+		5 3 "Bear_EnemieRN" "|Bear_Enemy|Geo|Bear_Enemie:Bear_Model.parentMatrix" 
+		"Bear_EnemieRN.placeHolderList[108]" ""
+		5 4 "Bear_EnemieRN" "Bear_Enemie:Bear_ModelSG.groupNodes" "Bear_EnemieRN.placeHolderList[109]" 
+		""
+		5 4 "Bear_EnemieRN" "Bear_Enemie:Bear_ModelSG.dagSetMembers" "Bear_EnemieRN.placeHolderList[110]" 
 		""
 		5 3 "Bear_EnemieRN" "Bear_Enemie:Bear_ModelSG.memberWireframeColor" 
-		"Bear_EnemieRN.placeHolderList[3]" "Bear_Enemie:Bear_ModelShape.iog.og[0].gco"
-		5 4 "Bear_EnemieRN" "Bear_Enemie:Bear_ModelSG1.groupNodes" "Bear_EnemieRN.placeHolderList[4]" 
+		"Bear_EnemieRN.placeHolderList[111]" "Bear_Enemie:Bear_ModelShape.iog.og[0].gco"
+		5 4 "Bear_EnemieRN" "Bear_Enemie:Bear_ModelSG1.groupNodes" "Bear_EnemieRN.placeHolderList[112]" 
 		""
-		5 4 "Bear_EnemieRN" "Bear_Enemie:Bear_ModelSG1.dagSetMembers" "Bear_EnemieRN.placeHolderList[5]" 
+		5 4 "Bear_EnemieRN" "Bear_Enemie:Bear_ModelSG1.dagSetMembers" "Bear_EnemieRN.placeHolderList[113]" 
 		""
 		5 3 "Bear_EnemieRN" "Bear_Enemie:Bear_ModelSG1.memberWireframeColor" 
-		"Bear_EnemieRN.placeHolderList[6]" "Bear_Enemie:Bear_ModelShape.iog.og[1].gco"
-		5 4 "Bear_EnemieRN" "Bear_Enemie:Bear_ModelSG2.groupNodes" "Bear_EnemieRN.placeHolderList[7]" 
+		"Bear_EnemieRN.placeHolderList[114]" "Bear_Enemie:Bear_ModelShape.iog.og[1].gco"
+		5 4 "Bear_EnemieRN" "Bear_Enemie:Bear_ModelSG2.groupNodes" "Bear_EnemieRN.placeHolderList[115]" 
 		""
-		5 4 "Bear_EnemieRN" "Bear_Enemie:Bear_ModelSG2.dagSetMembers" "Bear_EnemieRN.placeHolderList[8]" 
+		5 4 "Bear_EnemieRN" "Bear_Enemie:Bear_ModelSG2.dagSetMembers" "Bear_EnemieRN.placeHolderList[116]" 
 		""
 		5 3 "Bear_EnemieRN" "Bear_Enemie:Bear_ModelSG2.memberWireframeColor" 
-		"Bear_EnemieRN.placeHolderList[9]" "Bear_Enemie:Bear_ModelShape.iog.og[2].gco"
-		5 4 "Bear_EnemieRN" "Bear_Enemie:Bear_ModelSG3.groupNodes" "Bear_EnemieRN.placeHolderList[10]" 
+		"Bear_EnemieRN.placeHolderList[117]" "Bear_Enemie:Bear_ModelShape.iog.og[2].gco"
+		5 4 "Bear_EnemieRN" "Bear_Enemie:Bear_ModelSG3.groupNodes" "Bear_EnemieRN.placeHolderList[118]" 
 		""
-		5 4 "Bear_EnemieRN" "Bear_Enemie:Bear_ModelSG3.dagSetMembers" "Bear_EnemieRN.placeHolderList[11]" 
+		5 4 "Bear_EnemieRN" "Bear_Enemie:Bear_ModelSG3.dagSetMembers" "Bear_EnemieRN.placeHolderList[119]" 
 		""
 		5 3 "Bear_EnemieRN" "Bear_Enemie:Bear_ModelSG3.memberWireframeColor" 
-		"Bear_EnemieRN.placeHolderList[12]" "Bear_Enemie:Bear_ModelShape.iog.og[3].gco";
+		"Bear_EnemieRN.placeHolderList[120]" "Bear_Enemie:Bear_ModelShape.iog.og[3].gco";
 	setAttr ".ptag" -type "string" "";
 lockNode -l 1 ;
 createNode script -n "uiConfigurationScriptNode";
@@ -20780,17 +23759,17 @@ createNode script -n "uiConfigurationScriptNode";
 		"// Maya Mel UI Configuration File.\n//\n//  This script is machine generated.  Edit at your own risk.\n//\n//\n\nglobal string $gMainPane;\nif (`paneLayout -exists $gMainPane`) {\n\n\tglobal int $gUseScenePanelConfig;\n\tint    $useSceneConfig = $gUseScenePanelConfig;\n\tint    $nodeEditorPanelVisible = stringArrayContains(\"nodeEditorPanel1\", `getPanel -vis`);\n\tint    $nodeEditorWorkspaceControlOpen = (`workspaceControl -exists nodeEditorPanel1Window` && `workspaceControl -q -visible nodeEditorPanel1Window`);\n\tint    $menusOkayInPanels = `optionVar -q allowMenusInPanels`;\n\tint    $nVisPanes = `paneLayout -q -nvp $gMainPane`;\n\tint    $nPanes = 0;\n\tstring $editorName;\n\tstring $panelName;\n\tstring $itemFilterName;\n\tstring $panelConfig;\n\n\t//\n\t//  get current state of the UI\n\t//\n\tsceneUIReplacement -update $gMainPane;\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Top View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tmodelPanel -edit -l (localizedPanelLabel(\"Top View\")) -mbv $menusOkayInPanels  $panelName;\n"
 		+ "\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|top\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 0\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 32768\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n"
 		+ "            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n"
-		+ "            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 520\n            -height 277\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n"
+		+ "            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1\n            -height 1\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n"
 		+ "            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Side View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tmodelPanel -edit -l (localizedPanelLabel(\"Side View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|side\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 0\n            -smoothWireframe 0\n            -lineWidth 1\n"
 		+ "            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 32768\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n"
 		+ "            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n"
-		+ "            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 519\n            -height 276\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Front View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tmodelPanel -edit -l (localizedPanelLabel(\"Front View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|front\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n"
+		+ "            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1\n            -height 1\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Front View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tmodelPanel -edit -l (localizedPanelLabel(\"Front View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|front\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n"
 		+ "            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 0\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 32768\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n"
 		+ "            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n"
-		+ "            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 520\n            -height 276\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Persp View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n"
+		+ "            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1\n            -height 1\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Persp View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n"
 		+ "\t\tmodelPanel -edit -l (localizedPanelLabel(\"Persp View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|persp\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"wireframe\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 0\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 32768\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n"
 		+ "            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n"
-		+ "            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1046\n            -height 600\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n"
+		+ "            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 861\n            -height 411\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n"
 		+ "        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"outlinerPanel\" (localizedPanelLabel(\"ToggledOutliner\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\toutlinerPanel -edit -l (localizedPanelLabel(\"ToggledOutliner\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        outlinerEditor -e \n            -docTag \"isolOutln_fromSeln\" \n            -showShapes 0\n            -showAssignedMaterials 0\n            -showTimeEditor 1\n            -showReferenceNodes 1\n            -showReferenceMembers 1\n            -showAttributes 0\n            -showConnected 0\n            -showAnimCurvesOnly 0\n            -showMuteInfo 0\n            -organizeByLayer 1\n            -organizeByClip 1\n            -showAnimLayerWeight 1\n            -autoExpandLayers 1\n"
 		+ "            -autoExpand 0\n            -showDagOnly 1\n            -showAssets 1\n            -showContainedOnly 1\n            -showPublishedAsConnected 0\n            -showParentContainers 0\n            -showContainerContents 1\n            -ignoreDagHierarchy 0\n            -expandConnections 0\n            -showUpstreamCurves 1\n            -showUnitlessCurves 1\n            -showCompounds 1\n            -showLeafs 1\n            -showNumericAttrsOnly 0\n            -highlightActive 1\n            -autoSelectNewObjects 0\n            -doNotSelectNewObjects 0\n            -dropIsParent 1\n            -transmitFilters 0\n            -setFilter \"defaultSetFilter\" \n            -showSetMembers 1\n            -allowMultiSelection 1\n            -alwaysToggleSelect 0\n            -directSelect 0\n            -isSet 0\n            -isSetMember 0\n            -showUfeItems 1\n            -displayMode \"DAG\" \n            -expandObjects 0\n            -setsIgnoreFilters 1\n            -containersIgnoreFilters 0\n            -editAttrName 0\n            -showAttrValues 0\n"
 		+ "            -highlightSecondary 0\n            -showUVAttrsOnly 0\n            -showTextureNodesOnly 0\n            -attrAlphaOrder \"default\" \n            -animLayerFilterOptions \"allAffecting\" \n            -sortOrder \"none\" \n            -longNames 0\n            -niceNames 1\n            -selectCommand \"print(\\\"\\\")\" \n            -showNamespace 1\n            -showPinIcons 0\n            -mapMotionTrails 0\n            -ignoreHiddenAttribute 0\n            -ignoreOutlinerColor 0\n            -renderFilterVisible 0\n            -renderFilterIndex 0\n            -selectionOrder \"chronological\" \n            -expandAttribute 0\n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"outlinerPanel\" (localizedPanelLabel(\"Outliner\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\toutlinerPanel -edit -l (localizedPanelLabel(\"Outliner\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        outlinerEditor -e \n"
@@ -20813,9 +23792,13 @@ createNode script -n "uiConfigurationScriptNode";
 		+ "\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tshapePanel -edit -l (localizedPanelLabel(\"Shape Editor\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"posePanel\" (localizedPanelLabel(\"Pose Editor\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tposePanel -edit -l (localizedPanelLabel(\"Pose Editor\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"dynRelEdPanel\" (localizedPanelLabel(\"Dynamic Relationships\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Dynamic Relationships\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"relationshipPanel\" (localizedPanelLabel(\"Relationship Editor\")) `;\n"
 		+ "\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Relationship Editor\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"referenceEditorPanel\" (localizedPanelLabel(\"Reference Editor\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Reference Editor\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"dynPaintScriptedPanelType\" (localizedPanelLabel(\"Paint Effects\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Paint Effects\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"scriptEditorPanel\" (localizedPanelLabel(\"Script Editor\")) `;\n"
 		+ "\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Script Editor\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"profilerPanel\" (localizedPanelLabel(\"Profiler Tool\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Profiler Tool\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"motionMakerEditorPanel\" (localizedPanelLabel(\"MotionMaker Editor\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"MotionMaker Editor\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"contentBrowserPanel\" (localizedPanelLabel(\"Content Browser\")) `;\n"
-		+ "\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Content Browser\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\tif ($useSceneConfig) {\n        string $configName = `getPanel -cwl (localizedPanelLabel(\"Current Layout\"))`;\n        if (\"\" != $configName) {\n\t\t\tpanelConfiguration -edit -label (localizedPanelLabel(\"Current Layout\")) \n\t\t\t\t-userCreated false\n\t\t\t\t-defaultImage \"vacantCell.png\"\n\t\t\t\t-image \"\"\n\t\t\t\t-sc false\n\t\t\t\t-configString \"global string $gMainPane; paneLayout -e -cn \\\"single\\\" -ps 1 100 100 $gMainPane;\"\n\t\t\t\t-removeAllPanels\n\t\t\t\t-ap false\n\t\t\t\t\t(localizedPanelLabel(\"Persp View\")) \n\t\t\t\t\t\"modelPanel\"\n"
-		+ "\t\t\t\t\t\"$panelName = `modelPanel -unParent -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels `;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"wireframe\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 0\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 32768\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 1046\\n    -height 600\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
-		+ "\t\t\t\t\t\"modelPanel -edit -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels  $panelName;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"wireframe\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 0\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 32768\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 1046\\n    -height 600\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
+		+ "\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Content Browser\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"Stereo\" (localizedPanelLabel(\"Stereo\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Stereo\")) -mbv $menusOkayInPanels  $panelName;\n{ string $editorName = ($panelName+\"Editor\");\n            stereoCameraView -e \n                -camera \"|persp\" \n                -useInteractiveMode 0\n                -displayLights \"default\" \n                -displayAppearance \"wireframe\" \n                -activeOnly 0\n                -ignorePanZoom 0\n                -wireframeOnShaded 0\n                -headsUpDisplay 1\n                -holdOuts 1\n                -selectionHiliteDisplay 1\n                -useDefaultMaterial 0\n                -bufferMode \"double\" \n                -twoSidedLighting 1\n"
+		+ "                -backfaceCulling 0\n                -xray 0\n                -jointXray 0\n                -activeComponentsXray 0\n                -displayTextures 0\n                -smoothWireframe 0\n                -lineWidth 1\n                -textureAnisotropic 0\n                -textureHilight 1\n                -textureSampling 2\n                -textureDisplay \"modulate\" \n                -textureMaxSize 32768\n                -fogging 0\n                -fogSource \"fragment\" \n                -fogMode \"linear\" \n                -fogStart 0\n                -fogEnd 100\n                -fogDensity 0.1\n                -fogColor 0.5 0.5 0.5 1 \n                -depthOfFieldPreview 1\n                -maxConstantTransparency 1\n                -objectFilterShowInHUD 1\n                -isFiltered 0\n                -colorResolution 4 4 \n                -bumpResolution 4 4 \n                -textureCompression 0\n                -transparencyAlgorithm \"frontAndBackCull\" \n                -transpInShadows 0\n                -cullingOverride \"none\" \n"
+		+ "                -lowQualityLighting 0\n                -maximumNumHardwareLights 0\n                -occlusionCulling 0\n                -shadingModel 0\n                -useBaseRenderer 0\n                -useReducedRenderer 0\n                -smallObjectCulling 0\n                -smallObjectThreshold -1 \n                -interactiveDisableShadows 0\n                -interactiveBackFaceCull 0\n                -sortTransparent 1\n                -controllers 1\n                -nurbsCurves 1\n                -nurbsSurfaces 1\n                -polymeshes 1\n                -subdivSurfaces 1\n                -planes 1\n                -lights 1\n                -cameras 1\n                -controlVertices 1\n                -hulls 1\n                -grid 1\n                -imagePlane 1\n                -joints 1\n                -ikHandles 1\n                -deformers 1\n                -dynamics 1\n                -particleInstancers 1\n                -fluids 1\n                -hairSystems 1\n                -follicles 1\n                -nCloths 1\n"
+		+ "                -nParticles 1\n                -nRigids 1\n                -dynamicConstraints 1\n                -locators 1\n                -manipulators 1\n                -pluginShapes 1\n                -dimensions 1\n                -handles 1\n                -pivots 1\n                -textures 1\n                -strokes 1\n                -motionTrails 1\n                -clipGhosts 1\n                -bluePencil 1\n                -greasePencils 0\n                -shadows 0\n                -captureSequenceNumber -1\n                -width 0\n                -height 0\n                -sceneRenderFilter 0\n                -displayMode \"centerEye\" \n                -viewColor 0 0 0 1 \n                -useCustomBackground 1\n                $editorName;\n            stereoCameraView -e -viewSelected 0 $editorName;\n            stereoCameraView -e \n                -pluginObjects \"gpuCacheDisplayFilter\" 1 \n                -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n                $editorName; };\n\t\tif (!$useSceneConfig) {\n"
+		+ "\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\tif ($useSceneConfig) {\n        string $configName = `getPanel -cwl (localizedPanelLabel(\"Current Layout\"))`;\n        if (\"\" != $configName) {\n\t\t\tpanelConfiguration -edit -label (localizedPanelLabel(\"Current Layout\")) \n\t\t\t\t-userCreated false\n\t\t\t\t-defaultImage \"vacantCell.png\"\n\t\t\t\t-image \"\"\n\t\t\t\t-sc false\n\t\t\t\t-configString \"global string $gMainPane; paneLayout -e -cn \\\"single\\\" -ps 1 100 100 $gMainPane;\"\n\t\t\t\t-removeAllPanels\n\t\t\t\t-ap false\n\t\t\t\t\t(localizedPanelLabel(\"Persp View\")) \n\t\t\t\t\t\"modelPanel\"\n"
+		+ "\t\t\t\t\t\"$panelName = `modelPanel -unParent -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels `;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"wireframe\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 0\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 32768\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 861\\n    -height 411\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
+		+ "\t\t\t\t\t\"modelPanel -edit -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels  $panelName;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"wireframe\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 0\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 32768\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 861\\n    -height 411\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
 		+ "\t\t\t\t$configName;\n\n            setNamedPanelLayout (localizedPanelLabel(\"Current Layout\"));\n        }\n\n        panelHistory -e -clear mainPanelHistory;\n        sceneUIReplacement -clear;\n\t}\n\n\ngrid -spacing 5 -size 12 -divisions 5 -displayAxes yes -displayGridLines yes -displayDivisionLines yes -displayPerspectiveLabels no -displayOrthographicLabels no -displayAxesBold yes -perspectiveLabelPosition axis -orthographicLabelPosition edge;\nviewManip -drawCompass 0 -compassAngle 0 -frontParameters \"\" -homeParameters \"\" -selectionLockParameters \"\";\n}\n");
 	setAttr ".st" 3;
 createNode script -n "sceneConfigurationScriptNode";
@@ -20824,1257 +23807,1289 @@ createNode script -n "sceneConfigurationScriptNode";
 	setAttr ".st" 6;
 createNode ikRPsolver -n "ikRPsolver";
 	rename -uid "BB3DC782-409A-0575-4907-3EA83C1A08F3";
+createNode ikSCsolver -n "ikSCsolver";
+	rename -uid "DAEF9388-49A0-C5B8-4BAD-7C8AC08EF679";
 createNode groupId -n "groupId1";
-	rename -uid "AE543CB2-467A-0DCE-3B42-B1BD52F8AE69";
+	rename -uid "9208C8F3-417E-C3C5-6CD9-35BD0AEE2578";
 	setAttr ".ihi" 0;
+createNode groupParts -n "groupParts1";
+	rename -uid "C91A107A-4210-5C18-A035-E282EA16CBF3";
+	setAttr ".ihi" 0;
+	setAttr ".ic" -type "componentList" 4 "f[0:519]" "f[640:1279]" "f[1400:2839]" "f[3034:4150]";
 createNode groupId -n "groupId2";
-	rename -uid "7D865D83-4BF6-47AC-2390-89998F3E7BE2";
+	rename -uid "2B90877E-440B-C294-0BA8-8A85AE75FE8C";
 	setAttr ".ihi" 0;
+createNode groupParts -n "groupParts2";
+	rename -uid "9EC60BFE-439F-5052-6D95-0785B8A98C36";
+	setAttr ".ihi" 0;
+	setAttr ".ic" -type "componentList" 3 "f[520:639]" "f[1280:1399]" "f[4151:4270]";
 createNode groupId -n "groupId3";
-	rename -uid "DCBA450C-45BF-4924-B1DA-8F94A0AC9380";
+	rename -uid "71B8E72F-4B54-62D0-E9BB-EA9DDBA1EBC7";
 	setAttr ".ihi" 0;
+createNode groupParts -n "groupParts3";
+	rename -uid "5E016A8A-4E8A-9E3F-9A29-D58363DFB395";
+	setAttr ".ihi" 0;
+	setAttr ".ic" -type "componentList" 3 "f[2840:2966]" "f[2976:3010]" "f[3012:3033]";
 createNode groupId -n "groupId4";
-	rename -uid "E1D2DB94-4923-E410-7709-34BD251CE14F";
+	rename -uid "25C8CC54-4D8F-AC4F-D13D-BFA9A1DF3628";
 	setAttr ".ihi" 0;
+createNode groupParts -n "groupParts4";
+	rename -uid "FF8B50BC-4F41-8E85-787B-22ACCB9F0B64";
+	setAttr ".ihi" 0;
+	setAttr ".ic" -type "componentList" 2 "f[2967:2975]" "f[3011]";
+createNode polyUnite -n "polyUnite1";
+	rename -uid "9BD0197F-4CC8-D6F4-D590-98977EE255A2";
+createNode reverse -n "reverse1";
+	rename -uid "A423654C-4F7B-0168-FF7E-89B5CF5B78FC";
+createNode reverse -n "reverse3";
+	rename -uid "E98396E9-4620-ED1A-3634-5B8190ABFFD5";
+createNode reverse -n "reverse2";
+	rename -uid "90C3FF0A-412E-8D3B-E676-CC9664295D36";
+createNode reverse -n "L_Arm_KFK_Reverse";
+	rename -uid "83F7D89E-4385-499C-F0F3-D1B331500897";
 createNode makeNurbCircle -n "makeNurbCircle1";
-	rename -uid "C9F04E17-4EBF-77B9-6F42-AEAFF0AC2E02";
+	rename -uid "DEFA27D6-4D3E-AA9E-73ED-9FBA5ABCE1B4";
 	setAttr ".nr" -type "double3" 0 1 0 ;
 	setAttr ".tol" 10;
-createNode animCurveUU -n "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1_WorldTransform_CtrlW0";
-	rename -uid "8EA1241E-432B-0A7D-062F-B08BC465AAAE";
-	setAttr ".tan" 2;
-	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 1 1 0 2 0 3 0;
-	setAttr -s 4 ".kit[2:3]"  18 18;
-	setAttr -s 4 ".kot[2:3]"  18 18;
-createNode animCurveUU -n "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1_Cog_CtrlW1";
-	rename -uid "15A3EE14-459A-5977-8814-DABA48C04644";
-	setAttr ".tan" 2;
-	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 1 1 2 0 3 0;
-createNode animCurveUU -n "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1_GeoW2";
-	rename -uid "108815DF-4A13-01D3-2546-A5A830AB3912";
-	setAttr ".tan" 2;
-	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 1 3 0;
-createNode animCurveUU -n "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1_L_Arm_Clav_CtrlW3";
-	rename -uid "487D4045-4CF9-372D-8B50-B3A95FCA03EB";
+createNode animCurveUU -n "L_Arm_IK_Base_CTRL_GRP_parentConstraint1_L_Arm_Clav_CtrlW3";
+	rename -uid "DA82CF74-45BB-62AD-5CFC-FAABCF243C55";
 	setAttr ".tan" 2;
 	setAttr ".wgt" no;
 	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 0 3 1;
-createNode animCurveUU -n "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1_WorldTransform_CtrlW0";
-	rename -uid "55372023-403C-AD79-EA4E-76B5C3637CB4";
-	setAttr ".tan" 2;
-	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 1 1 0 2 0 3 0;
-createNode animCurveUU -n "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1_Cog_CtrlW1";
-	rename -uid "84392280-4D1C-A67F-217F-EEB245077E3F";
-	setAttr ".tan" 2;
-	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 1 1 2 0 3 0;
-createNode animCurveUU -n "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1_GeoW2";
-	rename -uid "3906CCB4-49EF-F5B5-2A8A-8688981AB305";
+createNode animCurveUU -n "L_Arm_IK_Base_CTRL_GRP_parentConstraint1_Bear_ModelW2";
+	rename -uid "16F789A0-4CA4-1A67-7964-E9BC4F375778";
 	setAttr ".tan" 2;
 	setAttr ".wgt" no;
 	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 1 3 0;
-createNode animCurveUU -n "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1_L_Arm_Clav_CtrlW3";
-	rename -uid "71D69098-4E47-FE5B-3686-508C29B822B7";
+createNode animCurveUU -n "L_Arm_IK_Base_CTRL_GRP_parentConstraint1_Cog_CtrlW1";
+	rename -uid "C74686B9-4905-3995-7333-DD9B70C473BC";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 1 2 0 3 0;
+createNode animCurveUU -n "L_Arm_IK_Base_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0";
+	rename -uid "17C4E949-4A90-154F-253B-049BE469384B";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 1 1 0 2 0 3 0;
+createNode animCurveUU -n "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1_offsetY";
+	rename -uid "03C7E834-4622-5591-F119-DA9660B671C7";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0.5 1 0.9 2 0.9 3 0.9;
+createNode animCurveUU -n "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1_offsetZ";
+	rename -uid "E60987FA-4FDC-6CA8-0B21-B29B0E2165EA";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0.5 1 0.9 2 0.9 3 0.9;
+createNode animCurveUU -n "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1_offsetX";
+	rename -uid "2DF9FAB0-4E94-DA61-6D03-1BBB44EDAEFA";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0.5 1 0.9 2 0.9 3 0.9;
+createNode animCurveUU -n "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1_Cog_CtrlW1";
+	rename -uid "5149F293-42C2-9C8F-7D93-14B1AF05A6F6";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 1 2 0 3 0;
+createNode animCurveUU -n "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1_Bear_ModelW2";
+	rename -uid "5201468D-40A3-9414-9993-2CBCDD56E8C0";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 1 3 0;
+createNode animCurveUU -n "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0";
+	rename -uid "E921A5D6-4850-5FC1-A086-28915BE1D066";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 1 1 0 2 0 3 0;
+createNode animCurveUU -n "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1_L_Arm_Clav_CtrlW3";
+	rename -uid "BE79DB9B-4DFF-09A9-0913-C39D5342F836";
 	setAttr ".tan" 2;
 	setAttr ".wgt" no;
 	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 0 3 1;
-createNode animCurveUU -n "L_Arm_IK_Ctrl_GRP_parentConstraint1_WorldTransform_CtrlW0";
-	rename -uid "CFBC9306-4D99-0FCB-6997-6581A2843F0E";
-	setAttr ".tan" 18;
-	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 1 1 0 2 0 3 0;
-createNode animCurveUU -n "L_Arm_IK_Ctrl_GRP_parentConstraint1_Cog_CtrlW1";
-	rename -uid "51E9FFCA-42DF-F4FB-F8C2-9FB51628934D";
-	setAttr ".tan" 18;
+createNode animCurveUU -n "L_Arm_IK_CTRL_GRP_parentConstraint1_Cog_CtrlW1";
+	rename -uid "A4F1FC59-407F-6354-041D-51A0F5D40932";
+	setAttr ".tan" 2;
 	setAttr ".wgt" no;
 	setAttr -s 4 ".ktv[0:3]"  0 0 1 1 2 0 3 0;
-createNode animCurveUU -n "L_Arm_IK_Ctrl_GRP_parentConstraint1_GeoW2";
-	rename -uid "6621B33C-48E9-03A7-5870-DFA61FBDC1FA";
-	setAttr ".tan" 18;
+createNode animCurveUU -n "L_Arm_IK_CTRL_GRP_parentConstraint1_Bear_ModelW2";
+	rename -uid "47AAF483-41FF-5ABE-6DD9-B4863513219B";
+	setAttr ".tan" 2;
 	setAttr ".wgt" no;
 	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 1 3 0;
-createNode animCurveUU -n "L_Arm_IK_Ctrl_GRP_parentConstraint1_L_Arm_Clav_CtrlW3";
-	rename -uid "24DAF873-4460-1069-F26B-E79B7846F810";
-	setAttr ".tan" 18;
+createNode animCurveUU -n "L_Arm_IK_CTRL_GRP_parentConstraint1_L_Arm_Clav_CtrlW3";
+	rename -uid "331F4C0C-4B28-9402-24C9-C9846A3471EB";
+	setAttr ".tan" 2;
 	setAttr ".wgt" no;
 	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 0 3 1;
-createNode animCurveUU -n "L_Arm_IK_Ctrl_GRP_scaleConstraint1_WorldTransform_CtrlW0";
-	rename -uid "66B434C6-4FDF-D216-A904-64A1866AFEDB";
-	setAttr ".tan" 18;
+createNode animCurveUU -n "L_Arm_IK_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0";
+	rename -uid "A2320CC5-4BE5-CFCD-E59B-9D8BE78B5C03";
+	setAttr ".tan" 2;
 	setAttr ".wgt" no;
 	setAttr -s 4 ".ktv[0:3]"  0 1 1 0 2 0 3 0;
-createNode animCurveUU -n "L_Arm_IK_Ctrl_GRP_scaleConstraint1_Cog_CtrlW1";
-	rename -uid "DB2C0D63-418E-CCCA-6E67-9782DD6ABA4B";
-	setAttr ".tan" 18;
+createNode animCurveUU -n "L_Arm_IK_CTRL_GRP_scaleConstraint1_offsetZ";
+	rename -uid "5CDFCE35-469F-E751-ACCE-9EB8CD75045D";
+	setAttr ".tan" 2;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 1 1 2 0 3 0;
-createNode animCurveUU -n "L_Arm_IK_Ctrl_GRP_scaleConstraint1_GeoW2";
-	rename -uid "46A4E917-4B9E-BA1F-6066-2DA91559CB55";
-	setAttr ".tan" 18;
+	setAttr -s 4 ".ktv[0:3]"  0 0.62547999600153403 1 1 2 1 3 1.1;
+createNode animCurveUU -n "L_Arm_IK_CTRL_GRP_scaleConstraint1_offsetY";
+	rename -uid "AF91B0B9-4D67-DFAE-31CA-598D5EDE6DB0";
+	setAttr ".tan" 2;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 1 3 0;
-createNode animCurveUU -n "L_Arm_IK_Ctrl_GRP_scaleConstraint1_L_Arm_Clav_CtrlW3";
-	rename -uid "ACFDBB41-4650-7268-FDAA-BDA67FD7B101";
-	setAttr ".tan" 18;
+	setAttr -s 4 ".ktv[0:3]"  0 0.62547999600153392 1 1 2 1 3 1.1;
+createNode animCurveUU -n "L_Arm_IK_CTRL_GRP_scaleConstraint1_offsetX";
+	rename -uid "861C97B1-4E73-0D0A-B47C-7880E0C4D765";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0.62547999600153381 1 1 2 1 3 1.2;
+createNode animCurveUU -n "L_Arm_IK_CTRL_GRP_scaleConstraint1_L_Arm_Clav_CtrlW3";
+	rename -uid "20A1F365-43A1-6199-DBA6-9FB6E658A86A";
+	setAttr ".tan" 2;
 	setAttr ".wgt" no;
 	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 0 3 1;
-createNode animCurveUU -n "L_Arm_IK_PV_GRP_parentConstraint1_WorldTransform_CtrlW0";
-	rename -uid "EA32BE16-4CC8-05C8-9D4B-728D3D9D8088";
-	setAttr ".tan" 18;
+createNode animCurveUU -n "L_Arm_IK_CTRL_GRP_scaleConstraint1_Cog_CtrlW1";
+	rename -uid "C91B330E-42E6-7FCA-D661-9BB72D8710A5";
+	setAttr ".tan" 2;
 	setAttr ".wgt" no;
-	setAttr -s 5 ".ktv[0:4]"  0 1 1 0 2 0 3 0 4 0;
-createNode animCurveUU -n "L_Arm_IK_PV_GRP_parentConstraint1_Cog_CtrlW1";
-	rename -uid "14F9B2C1-4868-A985-29A2-0ABD6E5710F6";
-	setAttr ".tan" 18;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 1 2 0 3 0;
+createNode animCurveUU -n "L_Arm_IK_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0";
+	rename -uid "CC0AD936-4BB7-595A-7CBA-7C93F4299C21";
+	setAttr ".tan" 2;
 	setAttr ".wgt" no;
-	setAttr -s 5 ".ktv[0:4]"  0 0 1 1 2 0 3 0 4 0;
-createNode animCurveUU -n "L_Arm_IK_PV_GRP_parentConstraint1_GeoW2";
-	rename -uid "A5610DAF-4AAC-9ADE-B7B9-C4A4CEC61818";
+	setAttr -s 4 ".ktv[0:3]"  0 1 1 0 2 0 3 0;
+createNode animCurveUU -n "L_Arm_IK_CTRL_GRP_scaleConstraint1_Bear_ModelW2";
+	rename -uid "B61638F0-4458-C333-2741-CD8206FE06B4";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 1 3 0;
+createNode animCurveUU -n "L_Arm_PV_CTRL_GRP_parentConstraint1_Bear_ModelW2";
+	rename -uid "18F62A83-4159-F6F1-00DC-788BB0152251";
 	setAttr ".tan" 18;
 	setAttr ".wgt" no;
 	setAttr -s 5 ".ktv[0:4]"  0 0 1 0 2 1 3 0 4 0;
-createNode animCurveUU -n "L_Arm_IK_PV_GRP_parentConstraint1_L_Arm_Clav_CtrlW3";
-	rename -uid "AD86FCD6-4D42-7323-EB79-B089974D1D8B";
+createNode animCurveUU -n "L_Arm_PV_CTRL_GRP_parentConstraint1_L_Arm_Clav_CtrlW3";
+	rename -uid "34D8D2F9-4036-E8A2-1161-CFA0198E176D";
 	setAttr ".tan" 18;
 	setAttr ".wgt" no;
 	setAttr -s 5 ".ktv[0:4]"  0 0 1 0 2 0 3 1 4 0;
-createNode animCurveUU -n "L_Arm_IK_PV_GRP_parentConstraint1_L_Arm_IK_CtrlW4";
-	rename -uid "9206D21D-4E29-1178-7DBE-4F99F288EE1F";
+createNode animCurveUU -n "L_Arm_PV_CTRL_GRP_parentConstraint1_Cog_CtrlW1";
+	rename -uid "3AE1C733-4975-E493-F8CA-19856BA07335";
+	setAttr ".tan" 18;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0 1 1 2 0 3 0 4 0;
+createNode animCurveUU -n "L_Arm_PV_CTRL_GRP_parentConstraint1_L_Arm_IK_CTRLW4";
+	rename -uid "88134DF6-434B-A23A-3DA8-C2A957653916";
 	setAttr ".tan" 18;
 	setAttr ".wgt" no;
 	setAttr -s 5 ".ktv[0:4]"  0 0 1 0 2 0 3 0 4 1;
+createNode animCurveUU -n "L_Arm_PV_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0";
+	rename -uid "96B97A5B-45DA-1792-CEB8-5DB22100B207";
+	setAttr ".tan" 18;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 1 1 0 2 0 3 0 4 0;
+createNode animCurveUU -n "L_Arm_PV_CTRL_GRP_scaleConstraint1_offsetZ";
+	rename -uid "F27728DE-4BDC-7795-14FF-8FAECA69A1EA";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0.6 1 1 2 1 3 1 4 1;
+createNode animCurveUU -n "L_Arm_PV_CTRL_GRP_scaleConstraint1_offsetY";
+	rename -uid "1DD25E36-4E68-38ED-67C3-4399EC535459";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0.6 1 1 2 1 3 1 4 1;
+createNode animCurveUU -n "L_Arm_PV_CTRL_GRP_scaleConstraint1_offsetX";
+	rename -uid "9FF72A92-41B2-2686-273F-D39C9E3B6408";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0.6 1 1 2 1 3 1 4 1;
+createNode animCurveUU -n "L_Arm_PV_CTRL_GRP_scaleConstraint1_L_Arm_Clav_CtrlW3";
+	rename -uid "02DF1AF7-4943-76DA-427E-80BBC9205F2A";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0 1 0 2 0 3 1 4 0;
+createNode animCurveUU -n "L_Arm_PV_CTRL_GRP_scaleConstraint1_Cog_CtrlW1";
+	rename -uid "FD00826F-47CD-EF30-A222-6A9166AB4B11";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0 1 1 2 0 3 0 4 0;
+createNode animCurveUU -n "L_Arm_PV_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0";
+	rename -uid "B46AD6A7-41B8-E6F5-DB3C-2C85CBD2146B";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 1 1 0 2 0 3 0 4 0;
+createNode animCurveUU -n "L_Arm_PV_CTRL_GRP_scaleConstraint1_L_Arm_IK_CTRLW4";
+	rename -uid "427FE9C0-4DFB-B569-B916-EAA94862AD33";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0 1 0 2 0 3 0 4 1;
+createNode animCurveUU -n "L_Arm_PV_CTRL_GRP_scaleConstraint1_Bear_ModelW2";
+	rename -uid "6487A985-44A7-FAE1-815E-F49604DE5FE6";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0 1 0 2 1 3 0 4 0;
+createNode animCurveUU -n "R_Arm_PV_CTRL_GRP_parentConstraint1_Cog_CtrlW1";
+	rename -uid "819F3F41-4C00-162A-CA8E-A2852D49CBDC";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0 1 1 2 0 3 0 4 0;
+createNode animCurveUU -n "R_Arm_PV_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0";
+	rename -uid "3E893A03-4C00-0D59-7A4B-96BE6D8EA130";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 1 1 0 2 0 3 0 4 0;
+createNode animCurveUU -n "R_Arm_PV_CTRL_GRP_parentConstraint1_R_Arm_IK_CTRLW4";
+	rename -uid "AEB33FAC-49A7-CB3E-B87F-0091AB671A06";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0 1 0 2 0 3 0 4 1;
+createNode animCurveUU -n "R_Arm_PV_CTRL_GRP_parentConstraint1_R_ArmClav_CtrlW3";
+	rename -uid "F1EFDCA7-474A-29FE-C3BC-4F928BCAC5ED";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0 1 0 2 0 3 1 4 0;
+createNode animCurveUU -n "R_Arm_PV_CTRL_GRP_parentConstraint1_Bear_ModelW2";
+	rename -uid "4175C9B4-41CB-CA58-218A-8FAF6C05925A";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0 1 0 2 1 3 0 4 0;
+createNode animCurveUU -n "R_Arm_PV_CTRL_GRP_scaleConstraint1_offsetZ";
+	rename -uid "0897CA7D-4F7A-8538-EA36-ADB592CE721F";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 2 ".ktv[0:1]"  2 1 3 1;
+createNode animCurveUU -n "R_Arm_PV_CTRL_GRP_scaleConstraint1_offsetY";
+	rename -uid "3F1D0D73-49BD-19EE-812F-AD8DC2373C65";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 2 ".ktv[0:1]"  2 1 3 1;
+createNode animCurveUU -n "R_Arm_PV_CTRL_GRP_scaleConstraint1_R_Arm_IK_CTRLW4";
+	rename -uid "CF6D099F-423A-878F-EA77-45B319287940";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0 1 0 2 0 3 0 4 1;
+createNode animCurveUU -n "R_Arm_PV_CTRL_GRP_scaleConstraint1_offsetX";
+	rename -uid "34884E34-4A46-9C78-207B-0089515DDD3A";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 2 ".ktv[0:1]"  2 1 3 1;
+createNode animCurveUU -n "R_Arm_PV_CTRL_GRP_scaleConstraint1_Cog_CtrlW1";
+	rename -uid "A383ABCD-4B7C-06BD-1CA9-2EB34F51A1AB";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0 1 1 2 0 3 0 4 0;
+createNode animCurveUU -n "R_Arm_PV_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0";
+	rename -uid "C1A66ABD-4FCB-0AAB-11FD-4C92B5C99EE9";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 1 1 0 2 0 3 0 4 0;
+createNode animCurveUU -n "R_Arm_PV_CTRL_GRP_scaleConstraint1_R_ArmClav_CtrlW3";
+	rename -uid "9BF16EF0-4D6D-4C60-9862-F4870D5E6963";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0 1 0 2 0 3 1 4 0;
+createNode animCurveUU -n "R_Arm_PV_CTRL_GRP_scaleConstraint1_Bear_ModelW2";
+	rename -uid "FAE0A958-4A56-C0AB-DA07-73B167213BCE";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0 1 0 2 1 3 0 4 0;
+createNode animCurveUU -n "R_Arm_IK_CTRL_GRP_parentConstraint1_Bear_ModelW2";
+	rename -uid "A434F698-451F-678F-E2ED-0F8726BF2531";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 1 3 0;
+createNode animCurveUU -n "R_Arm_IK_CTRL_GRP_parentConstraint1_Cog_CtrlW1";
+	rename -uid "489335E5-472F-5F5D-98A3-A29B119550D5";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 1 2 0 3 0;
+createNode animCurveUU -n "R_Arm_IK_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0";
+	rename -uid "911E284C-4748-A9F2-11DD-6FAF96356650";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 1 1 0 2 0 3 0;
+createNode animCurveUU -n "R_Arm_IK_CTRL_GRP_parentConstraint1_R_ArmClav_CtrlW3";
+	rename -uid "4418EF7D-472E-D76E-7EA7-2DA5DF84B51C";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 0 3 1;
+createNode animCurveUU -n "R_Arm_IK_CTRL_GRP_scaleConstraint1_offsetY";
+	rename -uid "0FDCD847-423E-09C3-7816-34877F1C355D";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0.6 1 1 2 1 3 1;
+createNode animCurveUU -n "R_Arm_IK_CTRL_GRP_scaleConstraint1_offsetZ";
+	rename -uid "117C92EE-4C02-5E38-81EE-5FAB28C5F475";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0.6 1 1 2 1 3 1;
+createNode animCurveUU -n "R_Arm_IK_CTRL_GRP_scaleConstraint1_offsetX";
+	rename -uid "C4626A15-4DD7-73E5-C1BD-DDA4B3A92E2F";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0.6 1 1 2 1 3 1;
+createNode animCurveUU -n "R_Arm_IK_CTRL_GRP_scaleConstraint1_Cog_CtrlW1";
+	rename -uid "C7B13F73-43E5-FC96-835A-B4A686395249";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 1 2 0 3 0;
+createNode animCurveUU -n "R_Arm_IK_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0";
+	rename -uid "5AA40C4A-4CF8-54B7-7B59-58AE8ED80120";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 1 1 0 2 0 3 0;
+createNode animCurveUU -n "R_Arm_IK_CTRL_GRP_scaleConstraint1_Bear_ModelW2";
+	rename -uid "8F169BA5-476D-1788-E368-3FBB4836E8A4";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 1 3 0;
+createNode animCurveUU -n "R_Arm_IK_CTRL_GRP_scaleConstraint1_R_ArmClav_CtrlW3";
+	rename -uid "91F41C7D-46FB-4C04-15FC-B3B86668E143";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 0 3 1;
+createNode animCurveUU -n "R_Arm_IK_Base_CTRL_GRP_parentConstraint1_R_ArmClav_CtrlW3";
+	rename -uid "02DD5E5B-49F1-A6C1-6BAA-BFB18ED84881";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 0 3 1;
+createNode animCurveUU -n "R_Arm_IK_Base_CTRL_GRP_parentConstraint1_Bear_ModelW2";
+	rename -uid "D8857CC5-4C06-282F-F12F-0EA820DA282A";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 1 3 0;
+createNode animCurveUU -n "R_Arm_IK_Base_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0";
+	rename -uid "64598723-4F16-2FAA-4C47-6B85578A9B04";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 1 1 0 2 0 3 0;
+createNode animCurveUU -n "R_Arm_IK_Base_CTRL_GRP_parentConstraint1_Cog_CtrlW1";
+	rename -uid "3F3647EF-4E83-B9BF-344C-95948EF97393";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 1 2 0 3 0;
+createNode animCurveUU -n "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1_offsetY";
+	rename -uid "53DA47A6-4E80-B52C-0047-ED8459D54B29";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0.6 1 0.6 2 1 3 1;
+createNode animCurveUU -n "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0";
+	rename -uid "C5619633-4107-4417-D77C-BCA0BBC0F996";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 1 1 0 2 0 3 0;
+createNode animCurveUU -n "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1_offsetX";
+	rename -uid "5FBA5FA1-4980-7FB5-FF87-19A6DC45F2AB";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0.6 1 0.6 2 1 3 1;
+createNode animCurveUU -n "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1_offsetZ";
+	rename -uid "97C9140A-4F2F-3FFC-05B9-E59A60EE5831";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0.6 1 0.6 2 1 3 1;
+createNode animCurveUU -n "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1_R_ArmClav_CtrlW3";
+	rename -uid "33B97904-418D-694E-3AEF-FDB64EDE081F";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 0 3 1;
+createNode animCurveUU -n "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1_Cog_CtrlW1";
+	rename -uid "5053646D-403A-5ED1-4303-F0A280C5F455";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 1 2 0 3 0;
+createNode animCurveUU -n "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1_Bear_ModelW2";
+	rename -uid "42CA8559-4081-17C7-1729-A3BE7AE1D581";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 1 3 0;
+createNode animCurveUU -n "L_Leg_IK_Base_CTRL_GRP_parentConstraint1_Cog_CtrlW1";
+	rename -uid "BA02075B-4C79-0809-9623-ADBBB6D9601B";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 1 2 0 3 0;
+createNode animCurveUU -n "L_Leg_IK_Base_CTRL_GRP_parentConstraint1_L_Leg_Clav_CtrlW3";
+	rename -uid "65723C43-4500-97BC-A791-B3AB00A2189B";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 0 3 1;
+createNode animCurveUU -n "L_Leg_IK_Base_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0";
+	rename -uid "B18BB0D8-4CE4-AEB6-D971-CDA96D8ABA0A";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 1 1 0 2 0 3 0;
+createNode animCurveUU -n "L_Leg_IK_Base_CTRL_GRP_parentConstraint1_Bear_ModelW2";
+	rename -uid "44D24A9B-4F6B-A50C-AB90-7D887B6AE086";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 1 3 0;
+createNode animCurveUU -n "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1_Cog_CtrlW1";
+	rename -uid "A2254C0F-4DD6-359C-CCE9-7992B5E1CEB5";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 1 2 0 3 0;
+createNode animCurveUU -n "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1_offsetY";
+	rename -uid "5A6974AD-4CA9-ED20-5B20-E29606CBBB2A";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0.60569123853286178 1 1 2 1 3 1;
+createNode animCurveUU -n "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1_Bear_ModelW2";
+	rename -uid "061294E3-4A32-23BC-B00C-9C9489FD735B";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 1 3 0;
+createNode animCurveUU -n "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1_offsetX";
+	rename -uid "40B6D659-49B5-FEBC-C714-05A97458D6C7";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0.60569123853286166 1 1 2 1 3 1;
+createNode animCurveUU -n "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0";
+	rename -uid "6CA903CE-4B7C-B83B-415A-2AB646586C10";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 1 1 0 2 0 3 0;
+createNode animCurveUU -n "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1_L_Leg_Clav_CtrlW3";
+	rename -uid "40A99D5A-49A8-40A3-52DC-90A431BD0E52";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 0 3 1;
+createNode animCurveUU -n "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1_offsetZ";
+	rename -uid "5104374F-443F-43F3-8424-AB842A503337";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0.60569123853286178 1 1 2 1 3 1;
+createNode animCurveUA -n "Foot_IK_Toe_Ctrl_Offset_GRP_rotateZ";
+	rename -uid "5614C0BA-4BAE-28F7-BA71-F3871DA65138";
+	setAttr ".tan" 18;
+	setAttr ".wgt" no;
+	setAttr ".ktv[0]"  0 0;
+createNode unitConversion -n "unitConversion5";
+	rename -uid "8291ED6D-4CA3-A230-13A5-DA9C1A67E167";
+	setAttr ".cf" 57.295779513082323;
+createNode animCurveUA -n "animCurveUA3";
+	rename -uid "7404BF2F-49D6-7BC7-F7F3-E7998293F72E";
+	setAttr ".tan" 18;
+	setAttr ".wgt" no;
+	setAttr ".ktv[0]"  1 0;
+createNode unitConversion -n "unitConversion9";
+	rename -uid "2124A794-429A-8439-8B64-B69F52F3CE88";
+	setAttr ".cf" 57.295779513082323;
+createNode animCurveUA -n "Foot_IK_Toe_Ctrl_Offset_GRP_rotateZ1";
+	rename -uid "4174C538-4CFC-5C31-17B1-C4888DFAA60E";
+	setAttr ".tan" 18;
+	setAttr ".wgt" no;
+	setAttr ".ktv[0]"  0 0;
+createNode unitConversion -n "unitConversion8";
+	rename -uid "07CB97C0-4682-1287-D6FD-7EA73D4EE3C1";
+	setAttr ".cf" 57.295779513082323;
+createNode animCurveUA -n "animCurveUA2";
+	rename -uid "DF3E57C6-4E5B-D06B-6559-E3AF67F4E486";
+	setAttr ".tan" 18;
+	setAttr ".wgt" no;
+	setAttr ".ktv[0]"  1 0;
+createNode unitConversion -n "unitConversion6";
+	rename -uid "7A5EE647-47DB-35C7-5668-E6A73AD1DECA";
+	setAttr ".cf" 57.295779513082323;
+createNode animCurveUA -n "animCurveUA1";
+	rename -uid "FEC8BCD3-4A96-C791-2E17-42958C52008D";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr ".ktv[0]"  0 0;
+	setAttr ".pre" 1;
+createNode unitConversion -n "unitConversion3";
+	rename -uid "A86D94A5-400D-86AC-FEFC-2A8587DD57CC";
+	setAttr ".cf" 57.295779513082323;
+createNode animCurveUA -n "Foot_IK_Heel_Ctrl_Offset_GRP_rotateZ";
+	rename -uid "E5C59BCA-47FB-6A70-D8E1-AE9B14D82691";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 -1 0 0 1 1;
+	setAttr -s 3 ".kit[1:2]"  2 9;
+	setAttr -s 3 ".kot[1:2]"  2 9;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode unitConversion -n "unitConversion2";
+	rename -uid "309E3B11-4C92-448E-58AF-489323B1A945";
+	setAttr ".cf" 57.295779513082323;
+createNode animCurveUA -n "Foot_IK_Out_CTRL_Offset_GRP_rotateZ";
+	rename -uid "2E73F99F-49ED-2FB1-AADD-1CAEAFCA4FAB";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -10 0 0 0 10 -29.999999999999996;
+	setAttr ".pre" 1;
+createNode animCurveUA -n "Foot_IK_In_CTRL_Offset_GRP_rotateZ";
+	rename -uid "8B2B4DCF-445D-42F6-3527-6C957E748488";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -10 29.999999999999996 0 0 10 0;
+	setAttr ".pre" 1;
+createNode animCurveUA -n "Foot_IK_Heel_Ctrl_Offset_GRP_rotateZ1";
+	rename -uid "C62AE72D-41AF-C39A-F8FB-B186D0E5BFAE";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 -1 0 0 1 1;
+	setAttr -s 3 ".kit[1:2]"  18 9;
+	setAttr -s 3 ".kot[1:2]"  18 9;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "Foot_IK_Heel_Ctrl_Offset_GRP_rotateX";
+	rename -uid "2F87EA5F-45E4-77F4-AB99-C99855254DD6";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 1.0204545454545448 0 0 1 -1;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "Foot_IK_Heel_Ctrl_Offset_GRP_rotateY";
+	rename -uid "3CD1845E-4208-A6AC-33F7-3EB50220848E";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 -1 0 0 1 1;
+	setAttr -s 3 ".kit[1:2]"  18 9;
+	setAttr -s 3 ".kot[1:2]"  18 9;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "Foot_IK_Heel_Ctrl_Offset_02_GRP_rotateX";
+	rename -uid "91668AA6-4497-A6F9-51A6-96BFA670DE76";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 2 ".ktv[0:1]"  -10 -25 0 0;
+	setAttr -s 2 ".kit[1]"  18;
+	setAttr -s 2 ".kot[1]"  18;
+	setAttr ".pre" 1;
+createNode animCurveUA -n "Foot_IK_Toe_Ctrl_Offset_GRP_rotateY";
+	rename -uid "3E5B6148-48C4-EEC8-AB78-08BCA20DCFE9";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 1 0 0 1 -1;
+	setAttr -s 3 ".kit[1:2]"  18 9;
+	setAttr -s 3 ".kot[1:2]"  18 9;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "Foot_IK_Toe_Ctrl_Offset_GRP_rotateZ2";
+	rename -uid "90924A7F-47A6-E693-C169-85BC2805E45A";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 1 0 0 1 -1;
+	setAttr -s 3 ".kit[1:2]"  18 9;
+	setAttr -s 3 ".kot[1:2]"  18 9;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "Foot_IK_Toe_Ctrl_Offset_GRP_rotateX";
+	rename -uid "17839D80-40BD-F5B6-27B5-728D3186A9A9";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 -1 0 0 1 1;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "Foot_IK_Toe_Ctrl_Offset_02_GRP_rotateX";
+	rename -uid "A0AFDC35-436F-2291-0D6A-2B8334335356";
+	setAttr ".tan" 10;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 5 0 6 2.087999999999997 10 29.000000000000004;
+	setAttr -s 4 ".kit[3]"  9;
+	setAttr -s 4 ".kot[3]"  9;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "Foot_IK_Ball_Ctr_Offsetl_GRP_rotateX";
+	rename -uid "C62C28AA-4139-5D36-3323-2EB1E3C81941";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 -1 0 0 1 1;
+	setAttr -s 3 ".kit[1:2]"  18 9;
+	setAttr -s 3 ".kot[1:2]"  18 9;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "Foot_IK_Ball_Ctr_Offsetl_GRP_rotateZ";
+	rename -uid "FC56C1D4-4302-1FC9-9B73-7EBC7C482758";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 1 0 0 1 -1;
+	setAttr -s 3 ".kit[1:2]"  18 9;
+	setAttr -s 3 ".kot[1:2]"  18 9;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "Foot_IK_Ball_Ctr_Offsetl_GRP_rotateY";
+	rename -uid "DB32E92D-419E-DDCD-4965-159CDB66524F";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 1 0 0 1 -1;
+	setAttr -s 3 ".kit[1:2]"  18 9;
+	setAttr -s 3 ".kot[1:2]"  18 9;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "Foot_IK_Ball_Ctr_Offsetl_02_GRP_rotateX";
+	rename -uid "A1B33CBB-42F9-4EB2-9E9F-10B94FF9BF43";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 5 14.999999999999998 6 13.919999999999998 
+		10 0;
+	setAttr -s 4 ".kit[3]"  2;
+	setAttr -s 4 ".kot[3]"  2;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "Foot_IK_Claw_Ctrl_01_Offset_GRP_rotateX";
+	rename -uid "02E99FED-49A7-B6A1-2BA3-6096C7FA1037";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 1 0 0 1 -1;
+	setAttr -s 3 ".kit[1:2]"  18 9;
+	setAttr -s 3 ".kot[1:2]"  18 9;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "Foot_IK_Claw_Ctrl_01_Offset_GRP_rotateZ";
+	rename -uid "468FE418-4715-1B0F-3281-CE84A0DDAEE9";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 1 0 0 1 -1;
+	setAttr -s 3 ".kit[1:2]"  18 9;
+	setAttr -s 3 ".kot[1:2]"  18 9;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "Foot_IK_Claw_Ctrl_01_Offset_GRP_rotateY";
+	rename -uid "41D7F66D-4077-8F71-895E-E2985559DC7D";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 -1 0 0 1 1;
+	setAttr -s 3 ".kit[1:2]"  18 9;
+	setAttr -s 3 ".kot[1:2]"  18 9;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "Foot_IK_Claw_Ctrl_02_Offset_GRP_rotateX";
+	rename -uid "AF6BF991-49E6-6344-DAC9-0096652457B4";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 1 0 0 1 -1;
+	setAttr -s 3 ".kit[1:2]"  18 9;
+	setAttr -s 3 ".kot[1:2]"  18 9;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "Foot_IK_Claw_Ctrl_02_Offset_GRP_rotateY";
+	rename -uid "D8858D0B-4798-8D94-69A7-FABD35AF916C";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 -1 0 0 1 1;
+	setAttr -s 3 ".kit[1:2]"  18 9;
+	setAttr -s 3 ".kot[1:2]"  18 9;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "Foot_IK_Claw_Ctrl_02_Offset_GRP_rotateZ";
+	rename -uid "05E34F74-4E76-2D30-6AE7-C3AF504F94B7";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 1 0 0 1 -1;
+	setAttr -s 3 ".kit[1:2]"  18 9;
+	setAttr -s 3 ".kot[1:2]"  18 9;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "Foot_IK_Claw_Ctrl_03_Offset_GRP_rotateX";
+	rename -uid "244ADC2D-4741-107A-C665-859AA1A36E2A";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 1 0 0 1 -1;
+	setAttr -s 3 ".kit[1:2]"  18 9;
+	setAttr -s 3 ".kot[1:2]"  18 9;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "Foot_IK_Claw_Ctrl_03_Offset_GRP_rotateY";
+	rename -uid "F6455F7C-4197-4DA4-8D6F-CABDFD02FD00";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 -1 0 0 1 1;
+	setAttr -s 3 ".kit[1:2]"  18 9;
+	setAttr -s 3 ".kot[1:2]"  18 9;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "Foot_IK_Claw_Ctrl_03_Offset_GRP_rotateZ";
+	rename -uid "9478C8F2-49DE-B25E-82A1-76A5E7E790C3";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 1 0 0 1 -1;
+	setAttr -s 3 ".kit[1:2]"  18 9;
+	setAttr -s 3 ".kot[1:2]"  18 9;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUU -n "L_Leg_IK_CTRL_GRP_parentConstraint1_Bear_ModelW2";
+	rename -uid "1271C14B-4020-6073-D832-DE977F10F45D";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 1 3 0;
+createNode animCurveUU -n "L_Leg_IK_CTRL_GRP_parentConstraint1_L_Leg_Clav_CtrlW3";
+	rename -uid "12652983-45DC-0073-2324-F0A813F4FED9";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 0 3 1;
+createNode animCurveUU -n "L_Leg_IK_CTRL_GRP_parentConstraint1_Cog_CtrlW1";
+	rename -uid "86FC1147-4A70-FEDB-8DF0-D79F0BA99575";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 1 2 0 3 0;
+createNode animCurveUU -n "L_Leg_IK_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0";
+	rename -uid "F504F982-4E91-616A-0674-F1AC51032980";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 1 1 0 2 0 3 0;
+createNode animCurveUU -n "L_Leg_IK_CTRL_GRP_scaleConstraint1_Bear_ModelW2";
+	rename -uid "CAFFA13A-4F31-33A9-EC7F-56A5F287FD57";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 1 3 0;
+createNode animCurveUU -n "L_Leg_IK_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0";
+	rename -uid "97EB80DF-4842-E4CD-03C4-2F8DD4A4BFF1";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 1 1 0 2 0 3 0;
+createNode animCurveUU -n "L_Leg_IK_CTRL_GRP_scaleConstraint1_L_Leg_Clav_CtrlW3";
+	rename -uid "328E0EF2-4CB6-786C-3A4E-5C9A88DBD5A4";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 0 3 1;
+createNode animCurveUU -n "L_Leg_IK_CTRL_GRP_scaleConstraint1_offsetZ";
+	rename -uid "A2E45BD4-4E88-0CE3-30A5-7F96E9FE7A93";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0.60569123853286178 1 1 2 1 3 1;
+createNode animCurveUU -n "L_Leg_IK_CTRL_GRP_scaleConstraint1_offsetX";
+	rename -uid "62E4D43F-4AD1-5717-ACA1-BFAA74B7FBBC";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0.60569123853286166 1 1 2 1 3 1;
+createNode animCurveUU -n "L_Leg_IK_CTRL_GRP_scaleConstraint1_Cog_CtrlW1";
+	rename -uid "7064F102-42A6-DBE2-2151-B09A3190A955";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 1 2 0 3 0;
+createNode animCurveUU -n "L_Leg_IK_CTRL_GRP_scaleConstraint1_offsetY";
+	rename -uid "067E7F29-4960-D58E-4C6A-469272898D0B";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0.60569123853286178 1 1 2 1 3 1;
+createNode animCurveUU -n "L_Leg_PV_CTRL_GRP_parentConstraint1_Cog_CtrlW1";
+	rename -uid "D9E10861-40AD-D937-DFB3-4DB80092476B";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0 1 1 2 0 3 0 4 0;
+createNode animCurveUU -n "L_Leg_PV_CTRL_GRP_parentConstraint1_L_Leg_IK_CTRLW4";
+	rename -uid "097E4D15-4470-DFD6-4A79-FA84069C3B5A";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0 1 0 2 0 3 0 4 1;
+createNode animCurveUU -n "L_Leg_PV_CTRL_GRP_parentConstraint1_L_Leg_Clav_CtrlW3";
+	rename -uid "D61BF78F-4E2F-DB14-85EF-6C87DA5ECEBA";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0 1 0 2 0 3 1 4 0;
+createNode animCurveUU -n "L_Leg_PV_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0";
+	rename -uid "6EC82C08-4719-2302-BEE2-88AE6BA9EC79";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 1 1 0 2 0 3 0 4 0;
+createNode animCurveUU -n "L_Leg_PV_CTRL_GRP_parentConstraint1_Bear_ModelW2";
+	rename -uid "644E31D6-4191-6582-1C82-F6AD89FF5E8E";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0 1 0 2 1 3 0 4 0;
+createNode animCurveUU -n "L_Leg_PV_CTRL_GRP_scaleConstraint1_Bear_ModelW2";
+	rename -uid "194C16B1-479E-0F78-A091-D18E49568E89";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0 1 0 2 1 3 0 4 0;
+createNode animCurveUU -n "L_Leg_PV_CTRL_GRP_scaleConstraint1_L_Leg_IK_CTRLW4";
+	rename -uid "0A417C1D-4120-693C-C3FD-F1A7FC248E9B";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0 1 0 2 0 3 0 4 1;
+createNode animCurveUU -n "L_Leg_PV_CTRL_GRP_scaleConstraint1_offsetZ";
+	rename -uid "560DD243-43D5-38AE-5A14-398FD565D5E9";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0.66957778016475356 1 1 2 1 3 1 4 1;
+createNode animCurveUU -n "L_Leg_PV_CTRL_GRP_scaleConstraint1_L_Leg_Clav_CtrlW3";
+	rename -uid "4F1890FD-42E7-274C-2024-B79AA074207F";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0 1 0 2 0 3 1 4 0;
+createNode animCurveUU -n "L_Leg_PV_CTRL_GRP_scaleConstraint1_Cog_CtrlW1";
+	rename -uid "B3E81B6D-4F38-4194-F9CE-ADBF950A198F";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0 1 1 2 0 3 0 4 0;
+createNode animCurveUU -n "L_Leg_PV_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0";
+	rename -uid "DD3154FA-4ADA-59C8-4D34-9C9B621FBD0C";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 1 1 0 2 0 3 0 4 0;
+createNode animCurveUU -n "L_Leg_PV_CTRL_GRP_scaleConstraint1_offsetX";
+	rename -uid "CC51375D-44ED-4399-504D-3289F6806FCF";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0.66957778016475278 1 1 2 1 3 1 4 1;
+createNode animCurveUU -n "L_Leg_PV_CTRL_GRP_scaleConstraint1_offsetY";
+	rename -uid "4681C012-413F-E6F1-75C0-C1888E4F481E";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0.66957778016475267 1 1 2 1 3 1 4 1;
+createNode animCurveUU -n "R_Leg_IK_Base_CTRL_GRP_parentConstraint1_Bear_ModelW2";
+	rename -uid "67132EB4-496C-40C8-8AD2-068EA0A3BC4B";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 1 3 0;
+createNode animCurveUU -n "R_Leg_IK_Base_CTRL_GRP_parentConstraint1_R_Leg_Clav_CtrlW3";
+	rename -uid "182AFBA3-40CD-D72C-033B-6C990C7573B3";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 0 3 1;
+createNode animCurveUU -n "R_Leg_IK_Base_CTRL_GRP_parentConstraint1_Cog_CtrlW1";
+	rename -uid "16139C2D-4C21-F399-ABD6-578276E2E048";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 1 2 0 3 0;
+createNode animCurveUU -n "R_Leg_IK_Base_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0";
+	rename -uid "EC1B42D9-4903-DAF4-7442-AD91287B66E9";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 1 1 0 2 0 3 0;
+createNode animCurveUU -n "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1_R_Leg_Clav_CtrlW3";
+	rename -uid "5342DF73-41DF-1F40-B301-FDA685775813";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 0 3 1;
+createNode animCurveUU -n "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1_offsetZ";
+	rename -uid "042791A6-40A4-E835-3F33-AA969076D8B6";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0.7 1 1.2 2 1.2 3 1.2;
+createNode animCurveUU -n "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0";
+	rename -uid "E05189BE-40CB-C77F-A0FE-74A9F4CA689D";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 1 1 0 2 0 3 0;
+createNode animCurveUU -n "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1_Cog_CtrlW1";
+	rename -uid "1F7E4358-40B5-D1B6-D9BF-40B2EF9CA5DE";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 1 2 0 3 0;
+createNode animCurveUU -n "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1_offsetY";
+	rename -uid "3DBD0042-4717-E330-A56A-8A8D6F6EE2B8";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0.7 1 1.2 2 1.2 3 1.2;
+createNode animCurveUU -n "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1_offsetX";
+	rename -uid "D6D01ADD-499B-705F-1902-EA865538767F";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0.7 1 1.2 2 1.2 3 1.2;
+createNode animCurveUU -n "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1_Bear_ModelW2";
+	rename -uid "EC1BEA29-4AF4-594F-1796-AAA8EDC57C66";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 1 3 0;
+createNode animCurveUA -n "R_Foot_IK_Out_CTRL_Offset_GRP_rotateZ";
+	rename -uid "37844413-4417-0A1D-2439-319B97B470C5";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -10 14.999999999999998 0 0 10 0;
+createNode animCurveUA -n "R_Foot_IK_In__OffsetCTRL_GRP_rotateZ";
+	rename -uid "495FA4A3-4F32-A8B1-8568-E7AB552C9573";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -10 0 0 0 10 29.999999999999996;
+createNode animCurveUA -n "R_Foot_IK_Heel_Ctrl_Offset_GRP_rotateX";
+	rename -uid "689EE42F-49D8-A7CF-732E-F2A90BBB989E";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 1 0 0 1 -1;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "R_Foot_IK_Heel_Ctrl_Offset_GRP_rotateZ";
+	rename -uid "2087A01A-4CB1-AA6E-C334-64A643E160AB";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 -1 0 0 1 1;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "R_Foot_IK_Heel_Ctrl_Offset_GRP_rotateY";
+	rename -uid "76A4E6D6-427F-C9E6-631B-159B30C4B949";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 1 0 0 1 -1;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "R_Foot_IK_Heel_Ctrl_Offset__2_GRP_rotateX";
+	rename -uid "10580996-4352-057A-AA61-EDA5039D65A5";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  -10 -14.999999999999998 0 0 5 0 10 0;
+	setAttr -s 4 ".kit[1:3]"  10 9 9;
+	setAttr -s 4 ".kot[1:3]"  10 9 9;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "R_Foot_IK_Toe_Ctrl_Offset_GRP_rotateY";
+	rename -uid "D7E9C4F1-4833-2964-8929-72A61FA7D390";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 -1 0 0 1 1;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "R_Foot_IK_Toe_Ctrl_Offset_GRP_rotateX";
+	rename -uid "9AC7F9C8-4DB6-660F-2526-A68C1AFA4246";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 -1 0 0 1 1;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "R_Foot_IK_Toe_Ctrl_Offset_GRP_rotateZ";
+	rename -uid "0182B662-406A-B14C-35D1-4C9010097E5E";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 -1 0 0 1 1;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "R_Foot_IK_Toe_Ctrl_Offset_2_GRP_rotateX";
+	rename -uid "61D516FE-40DA-7FEB-3760-CB8A98E99880";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  -10 0 0 0 5 0 10 29.000000000000004;
+	setAttr -s 4 ".kit[2:3]"  10 9;
+	setAttr -s 4 ".kot[2:3]"  10 9;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "R_Foot_IK_Ball__Offset_Ctrl_GRP_rotateY";
+	rename -uid "76E64406-4B07-A230-C030-F18304719E3C";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 -1 0 0 1 1;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "R_Foot_IK_Ball__Offset_Ctrl_GRP_rotateZ";
+	rename -uid "A2F0D48F-4A22-304D-4932-AE8A3317E523";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 -1 0 0 1 1;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "R_Foot_IK_Ball__Offset_Ctrl_GRP_rotateX";
+	rename -uid "CDDB1B3D-4074-2C7E-6BA7-D2B966B0AA10";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 -1 0 0 1 1;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "R_Foot_IK_Ball__Offset_2_Ctrl_GRP_rotateX";
+	rename -uid "E782FEFB-4C10-C6C0-9E50-EFB8C953E468";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  -10 0 0 0 5 14.999999999999998 10 0;
+	setAttr -s 4 ".kit[0:3]"  18 10 9 9;
+	setAttr -s 4 ".kot[0:3]"  18 10 9 9;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "R_Foot_IK_Claw_Ctrl__offset_01_GRP_rotateX";
+	rename -uid "717D9837-4E09-08A5-DCAC-7E83678D6B5F";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 1 0 0 1 -1;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "R_Foot_IK_Claw_Ctrl__offset_01_GRP_rotateY";
+	rename -uid "395333F3-4060-A2F9-BF65-27ABF969CB02";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 1 0 0 1 -1;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "R_Foot_IK_Claw_Ctrl__offset_01_GRP_rotateZ";
+	rename -uid "01DF1D14-437C-9389-56E2-CE842D6F373E";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 -1 0 0 1 1;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode unitConversion -n "unitConversion13";
+	rename -uid "DD069E63-4488-655A-2A0A-3498C58E5E80";
+	setAttr ".cf" 0.017453292519943295;
+createNode blendWeighted -n "blendWeighted2";
+	rename -uid "46C04463-4C6F-A50F-8419-6EA70E15FBE8";
+	setAttr -s 2 ".i";
+	setAttr -s 2 ".i";
+	setAttr ".c" -1;
+createNode unitConversion -n "unitConversion14";
+	rename -uid "EAC3C39A-4B1C-D25F-7B8D-F5BD91CB49C9";
+	setAttr ".cf" 57.295779513082323;
+createNode animCurveUA -n "R_Foot_IK_Claw_Ctrl_Offset_02_GRP_rotateY";
+	rename -uid "9E9063E7-47FF-1707-4585-1084901CFBB6";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 1 0 0 1 -1;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode unitConversion -n "unitConversion15";
+	rename -uid "5FA81888-4524-1F02-71AE-A19763E01890";
+	setAttr ".cf" 57.295779513082323;
+createNode animCurveUA -n "animCurveUA5";
+	rename -uid "0C2E362D-474C-93B2-4FA6-0D84371798EB";
+	setAttr ".tan" 18;
+	setAttr ".wgt" no;
+	setAttr ".ktv[0]"  0 0;
+createNode unitConversion -n "unitConversion10";
+	rename -uid "9C93A1A4-44CA-76C9-3D7F-15A5E7C31836";
+	setAttr ".cf" 0.017453292519943295;
+createNode blendWeighted -n "blendWeighted1";
+	rename -uid "2E860E94-4C4B-7AA5-E9A7-01B16ECC9FC4";
+	setAttr -s 2 ".i";
+	setAttr -s 2 ".i";
+	setAttr ".c" -1;
+createNode unitConversion -n "unitConversion11";
+	rename -uid "55D92030-46B1-6D2E-17A4-F78E104A5A3A";
+	setAttr ".cf" 57.295779513082323;
+createNode animCurveUA -n "R_Foot_IK_Claw_Ctrl_Offset_02_GRP_rotateX";
+	rename -uid "C77B9978-43E6-3A6B-BBAC-DCA794AF53AE";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 1 0 0 1 -1;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode unitConversion -n "unitConversion12";
+	rename -uid "1B544972-4A9D-D957-3D1F-58A9F1001DD2";
+	setAttr ".cf" 57.295779513082323;
+createNode animCurveUA -n "animCurveUA4";
+	rename -uid "A820625E-4D71-1F54-969E-C1BB8F73BCD1";
+	setAttr ".tan" 18;
+	setAttr ".wgt" no;
+	setAttr ".ktv[0]"  0 0;
+createNode unitConversion -n "unitConversion16";
+	rename -uid "92BC9B13-4686-C3AD-45EA-3D9BA9B5C498";
+	setAttr ".cf" 0.017453292519943295;
+createNode blendWeighted -n "blendWeighted3";
+	rename -uid "06D70519-4B6E-3706-7CCE-B8B1B111E2F6";
+	setAttr -s 2 ".i";
+	setAttr -s 2 ".i";
+	setAttr ".c" -1;
+createNode unitConversion -n "unitConversion17";
+	rename -uid "95808C86-40A2-B582-25B2-DD9D4B38163C";
+	setAttr ".cf" 57.295779513082323;
+createNode animCurveUA -n "R_Foot_IK_Claw_Ctrl_Offset_02_GRP_rotateZ";
+	rename -uid "85D9113D-4DC5-39A3-891B-63BC7B546E36";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 -1 0 0 1 1;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode unitConversion -n "unitConversion18";
+	rename -uid "6EAF3BBB-49DA-A747-6D7E-5EBB88C1F5D9";
+	setAttr ".cf" 57.295779513082323;
+createNode animCurveUA -n "animCurveUA6";
+	rename -uid "80CA110E-445A-0F26-66FB-2CBF3EE91D22";
+	setAttr ".tan" 18;
+	setAttr ".wgt" no;
+	setAttr ".ktv[0]"  0 0;
+createNode makeNurbCircle -n "makeNurbCircle2";
+	rename -uid "E6DE4F3B-4D7E-3D64-3C83-62BA529574C6";
+	setAttr ".nr" -type "double3" 0 1 0 ;
+	setAttr ".tol" 10;
+createNode animCurveUA -n "R_Foot_IK_Claw_Ctrl__Offset_03_GRP_rotateX";
+	rename -uid "9C807A9E-4CDD-C994-71F5-0A966D1BB57C";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 1 0 0 1 -1;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "R_Foot_IK_Claw_Ctrl__Offset_03_GRP_rotateY";
+	rename -uid "D6835959-418C-1B4F-057F-08AD0857F6CE";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 1 0 0 1 -1;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUA -n "R_Foot_IK_Claw_Ctrl__Offset_03_GRP_rotateZ";
+	rename -uid "3B3DC289-44A6-C747-64C5-1F969AE2ACA0";
+	setAttr ".tan" 9;
+	setAttr ".wgt" no;
+	setAttr -s 3 ".ktv[0:2]"  -1 -1 0 0 1 1;
+	setAttr ".pre" 1;
+	setAttr ".pst" 1;
+createNode animCurveUU -n "R_Leg_IK_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0";
+	rename -uid "306DDF58-400E-43B1-0DEB-308C89D9F3D8";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 1 1 0 2 0 3 0;
+createNode animCurveUU -n "R_Leg_IK_CTRL_GRP_parentConstraint1_R_Leg_Clav_CtrlW3";
+	rename -uid "C28D753A-4ACF-5F79-C834-44848EE058A5";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 0 3 1;
+createNode animCurveUU -n "R_Leg_IK_CTRL_GRP_parentConstraint1_Cog_CtrlW1";
+	rename -uid "37048238-45D4-8FEC-24F6-F7B983FCC3DD";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 1 2 0 3 0;
+createNode animCurveUU -n "R_Leg_IK_CTRL_GRP_parentConstraint1_Bear_ModelW2";
+	rename -uid "9FD46F0F-49DD-7215-C768-7E86AD300B76";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 1 3 0;
+createNode animCurveUU -n "R_Leg_IK_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0";
+	rename -uid "53047421-42F0-C9B2-A394-1F8235D2D3FD";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 1 1 0 2 0 3 0;
+createNode animCurveUU -n "R_Leg_IK_CTRL_GRP_scaleConstraint1_Bear_ModelW2";
+	rename -uid "D9E696A9-468A-F0D4-82F0-EA96E8E3DCBE";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 1 3 0;
+createNode animCurveUU -n "R_Leg_IK_CTRL_GRP_scaleConstraint1_Cog_CtrlW1";
+	rename -uid "B0B64A51-4551-C7C2-CE9D-2D92E18A56B3";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 1 2 0 3 0;
+createNode animCurveUU -n "R_Leg_IK_CTRL_GRP_scaleConstraint1_offsetX";
+	rename -uid "D875230F-42DC-96F0-41BF-B8A6DA51390C";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0.60569123853286133 1 1 2 1 3 1;
+createNode animCurveUU -n "R_Leg_IK_CTRL_GRP_scaleConstraint1_offsetY";
+	rename -uid "3DA32DBC-4464-8A0F-CC47-0CAF661A996B";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0.60569123853286155 1 1 2 1 3 1;
+createNode animCurveUU -n "R_Leg_IK_CTRL_GRP_scaleConstraint1_offsetZ";
+	rename -uid "CE4E0859-431B-82E9-E957-9E8044AFC3BA";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0.60569123853286155 1 1 2 1 3 1;
+createNode animCurveUU -n "R_Leg_IK_CTRL_GRP_scaleConstraint1_R_Leg_Clav_CtrlW3";
+	rename -uid "C27DDBF7-42E2-BD65-F05F-06B97E98F4E9";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 4 ".ktv[0:3]"  0 0 1 0 2 0 3 1;
+createNode animCurveUU -n "R_Leg_PV_CTRL_GRP_parentConstraint1_R_Leg_IK_CTRLW4";
+	rename -uid "2B89D069-43E0-169C-0785-2BA4BEB9E71A";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0 1 0 2 0 3 0 4 1;
+createNode animCurveUU -n "R_Leg_PV_CTRL_GRP_parentConstraint1_R_Leg_Clav_CtrlW3";
+	rename -uid "837A2CDF-405C-B357-78AF-96A14339606A";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0 1 0 2 0 3 1 4 0;
+createNode animCurveUU -n "R_Leg_PV_CTRL_GRP_parentConstraint1_Bear_ModelW2";
+	rename -uid "727A0B9C-4802-BF8C-9F6A-3CA43FFFB95C";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0 1 0 2 1 3 0 4 0;
+createNode animCurveUU -n "R_Leg_PV_CTRL_GRP_parentConstraint1_Cog_CtrlW1";
+	rename -uid "880D371D-4666-F450-D8F1-69BCC7D9FF38";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0 1 1 2 0 3 0 4 0;
+createNode animCurveUU -n "R_Leg_PV_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0";
+	rename -uid "81B7BA08-418D-4CF7-C03A-2DA313EFB7E0";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 1 1 0 2 0 3 0 4 0;
+createNode animCurveUU -n "R_Leg_PV_CTRL_GRP_scaleConstraint1_R_Leg_IK_CTRLW4";
+	rename -uid "42D646BC-4F86-358D-3F76-F88DCF3CA23B";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0 1 0 2 0 3 0 4 1;
+createNode animCurveUU -n "R_Leg_PV_CTRL_GRP_scaleConstraint1_Bear_ModelW2";
+	rename -uid "DA7446EA-4A7B-A2FB-DBC5-488DC3B0702F";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0 1 0 2 1 3 0 4 0;
+createNode animCurveUU -n "R_Leg_PV_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0";
+	rename -uid "5A441E8F-4A5F-1D12-4D2D-108FA2088491";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 1 1 0 2 0 3 0 4 0;
+createNode animCurveUU -n "R_Leg_PV_CTRL_GRP_scaleConstraint1_offsetY";
+	rename -uid "87C66B19-4002-3712-FE58-789BFDB08687";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0.66957778016475233 1 1 2 1 3 1 4 1;
+createNode animCurveUU -n "R_Leg_PV_CTRL_GRP_scaleConstraint1_offsetX";
+	rename -uid "48B6EE8C-4D78-9EAD-56CE-93A4C37A7DDF";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0.66957778016475256 1 1 2 1 3 1 4 1;
+createNode animCurveUU -n "R_Leg_PV_CTRL_GRP_scaleConstraint1_R_Leg_Clav_CtrlW3";
+	rename -uid "774FED19-4D47-B84E-3450-0680C90F747E";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0 1 0 2 0 3 1 4 0;
+createNode animCurveUU -n "R_Leg_PV_CTRL_GRP_scaleConstraint1_Cog_CtrlW1";
+	rename -uid "B2EEF2E2-4F52-0524-96A3-F291D08EC37F";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0 1 1 2 0 3 0 4 0;
+createNode animCurveUU -n "R_Leg_PV_CTRL_GRP_scaleConstraint1_offsetZ";
+	rename -uid "FD20E191-45B8-7846-6B24-1CBF277FD9C6";
+	setAttr ".tan" 2;
+	setAttr ".wgt" no;
+	setAttr -s 5 ".ktv[0:4]"  0 0.669577780164753 1 1 2 1 3 1 4 1;
+createNode reverse -n "l_Leg_Reverse_Foot";
+	rename -uid "38ECD00A-45EE-1D43-EB92-0FA5BAA3892C";
+createNode reverse -n "R_Foot_Reverse";
+	rename -uid "0FC273C7-4DF3-E3C2-A450-CCBB59CABB6C";
 createNode nodeGraphEditorInfo -n "MayaNodeEditorSavedTabsInfo";
-	rename -uid "A8D980AD-4121-9EE9-28B3-06BD127D9990";
+	rename -uid "81F6C25E-4F58-9A8E-291A-0F90C4B65A0E";
 	setAttr ".tgi[0].tn" -type "string" "Untitled_1";
-	setAttr ".tgi[0].vl" -type "double2" -4005.1268249775435 2122.0237252021625 ;
-	setAttr ".tgi[0].vh" -type "double2" 4519.4125188273802 2748.2141765100664 ;
-	setAttr -s 374 ".tgi[0].ni";
-	setAttr ".tgi[0].ni[0].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[0].y" 1108.5714111328125;
+	setAttr ".tgi[0].vl" -type "double2" -262.6955725761606 695.08777078942728 ;
+	setAttr ".tgi[0].vh" -type "double2" 4032.9539486670419 2051.6086722346495 ;
+	setAttr -s 19 ".tgi[0].ni";
+	setAttr ".tgi[0].ni[0].x" 3197.142822265625;
+	setAttr ".tgi[0].ni[0].y" 1792.857177734375;
 	setAttr ".tgi[0].ni[0].nvs" 18304;
-	setAttr ".tgi[0].ni[1].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[1].y" -98.571426391601562;
-	setAttr ".tgi[0].ni[1].nvs" 18304;
-	setAttr ".tgi[0].ni[2].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[2].y" 6257.14306640625;
-	setAttr ".tgi[0].ni[2].nvs" 18304;
-	setAttr ".tgi[0].ni[3].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[3].y" 3815.71435546875;
+	setAttr ".tgi[0].ni[1].x" 1122.296875;
+	setAttr ".tgi[0].ni[1].y" 1404.2525634765625;
+	setAttr ".tgi[0].ni[1].nvs" 18306;
+	setAttr ".tgi[0].ni[2].x" 1288.6634521484375;
+	setAttr ".tgi[0].ni[2].y" 481.76199340820312;
+	setAttr ".tgi[0].ni[2].nvs" 18306;
+	setAttr ".tgi[0].ni[3].x" 1798.5714111328125;
+	setAttr ".tgi[0].ni[3].y" 1984.2857666015625;
 	setAttr ".tgi[0].ni[3].nvs" 18304;
-	setAttr ".tgi[0].ni[4].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[4].y" -98.571426391601562;
+	setAttr ".tgi[0].ni[4].x" 320;
+	setAttr ".tgi[0].ni[4].y" 1217.142822265625;
 	setAttr ".tgi[0].ni[4].nvs" 18304;
-	setAttr ".tgi[0].ni[5].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[5].y" -98.571426391601562;
+	setAttr ".tgi[0].ni[5].x" 2315.71435546875;
+	setAttr ".tgi[0].ni[5].y" 1845.7142333984375;
 	setAttr ".tgi[0].ni[5].nvs" 18304;
-	setAttr ".tgi[0].ni[6].x" 1055.7142333984375;
-	setAttr ".tgi[0].ni[6].y" 2978.571533203125;
+	setAttr ".tgi[0].ni[6].x" 1701.4285888671875;
+	setAttr ".tgi[0].ni[6].y" 658.5714111328125;
 	setAttr ".tgi[0].ni[6].nvs" 18304;
-	setAttr ".tgi[0].ni[7].x" 1362.857177734375;
-	setAttr ".tgi[0].ni[7].y" 2165.71435546875;
+	setAttr ".tgi[0].ni[7].x" 1712.857177734375;
+	setAttr ".tgi[0].ni[7].y" 398.57144165039062;
 	setAttr ".tgi[0].ni[7].nvs" 18304;
-	setAttr ".tgi[0].ni[8].x" 1670;
-	setAttr ".tgi[0].ni[8].y" 2165.71435546875;
+	setAttr ".tgi[0].ni[8].x" 1662.857177734375;
+	setAttr ".tgi[0].ni[8].y" 1308.5714111328125;
 	setAttr ".tgi[0].ni[8].nvs" 18304;
-	setAttr ".tgi[0].ni[9].x" 774.28570556640625;
-	setAttr ".tgi[0].ni[9].y" 574.28570556640625;
+	setAttr ".tgi[0].ni[9].x" 1672.857177734375;
+	setAttr ".tgi[0].ni[9].y" 918.5714111328125;
 	setAttr ".tgi[0].ni[9].nvs" 18304;
-	setAttr ".tgi[0].ni[10].x" 1081.4285888671875;
-	setAttr ".tgi[0].ni[10].y" -258.57144165039062;
+	setAttr ".tgi[0].ni[10].x" 1672.857177734375;
+	setAttr ".tgi[0].ni[10].y" 1048.5714111328125;
 	setAttr ".tgi[0].ni[10].nvs" 18304;
-	setAttr ".tgi[0].ni[11].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[11].y" 3092.857177734375;
+	setAttr ".tgi[0].ni[11].x" 1701.4285888671875;
+	setAttr ".tgi[0].ni[11].y" 788.5714111328125;
 	setAttr ".tgi[0].ni[11].nvs" 18304;
-	setAttr ".tgi[0].ni[12].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[12].y" 2005.7142333984375;
+	setAttr ".tgi[0].ni[12].x" 1712.857177734375;
+	setAttr ".tgi[0].ni[12].y" 528.5714111328125;
 	setAttr ".tgi[0].ni[12].nvs" 18304;
-	setAttr ".tgi[0].ni[13].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[13].y" 31.428571701049805;
+	setAttr ".tgi[0].ni[13].x" 1662.857177734375;
+	setAttr ".tgi[0].ni[13].y" 1438.5714111328125;
 	setAttr ".tgi[0].ni[13].nvs" 18304;
-	setAttr ".tgi[0].ni[14].x" 1000;
-	setAttr ".tgi[0].ni[14].y" 4970;
+	setAttr ".tgi[0].ni[14].x" 1672.857177734375;
+	setAttr ".tgi[0].ni[14].y" 1178.5714111328125;
 	setAttr ".tgi[0].ni[14].nvs" 18304;
-	setAttr ".tgi[0].ni[15].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[15].y" 7972.85693359375;
+	setAttr ".tgi[0].ni[15].x" 1662.857177734375;
+	setAttr ".tgi[0].ni[15].y" 1568.5714111328125;
 	setAttr ".tgi[0].ni[15].nvs" 18304;
-	setAttr ".tgi[0].ni[16].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[16].y" -1220;
+	setAttr ".tgi[0].ni[16].x" 2885.71435546875;
+	setAttr ".tgi[0].ni[16].y" 1334.2857666015625;
 	setAttr ".tgi[0].ni[16].nvs" 18304;
-	setAttr ".tgi[0].ni[17].x" 1000;
-	setAttr ".tgi[0].ni[17].y" 1227.142822265625;
+	setAttr ".tgi[0].ni[17].x" 2875.71435546875;
+	setAttr ".tgi[0].ni[17].y" 1464.2857666015625;
 	setAttr ".tgi[0].ni[17].nvs" 18304;
-	setAttr ".tgi[0].ni[18].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[18].y" -98.571426391601562;
+	setAttr ".tgi[0].ni[18].x" 2884.28564453125;
+	setAttr ".tgi[0].ni[18].y" 1002.8571166992188;
 	setAttr ".tgi[0].ni[18].nvs" 18304;
-	setAttr ".tgi[0].ni[19].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[19].y" 30;
-	setAttr ".tgi[0].ni[19].nvs" 18304;
-	setAttr ".tgi[0].ni[20].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[20].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[20].nvs" 18304;
-	setAttr ".tgi[0].ni[21].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[21].y" 8987.142578125;
-	setAttr ".tgi[0].ni[21].nvs" 18304;
-	setAttr ".tgi[0].ni[22].x" 194.28572082519531;
-	setAttr ".tgi[0].ni[22].y" 4010;
-	setAttr ".tgi[0].ni[22].nvs" 18304;
-	setAttr ".tgi[0].ni[23].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[23].y" 2208.571533203125;
-	setAttr ".tgi[0].ni[23].nvs" 18304;
-	setAttr ".tgi[0].ni[24].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[24].y" 2310;
-	setAttr ".tgi[0].ni[24].nvs" 18304;
-	setAttr ".tgi[0].ni[25].x" 501.42855834960938;
-	setAttr ".tgi[0].ni[25].y" 2657.142822265625;
-	setAttr ".tgi[0].ni[25].nvs" 18304;
-	setAttr ".tgi[0].ni[26].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[26].y" -1758.5714111328125;
-	setAttr ".tgi[0].ni[26].nvs" 18304;
-	setAttr ".tgi[0].ni[27].x" 501.42855834960938;
-	setAttr ".tgi[0].ni[27].y" 2860;
-	setAttr ".tgi[0].ni[27].nvs" 18304;
-	setAttr ".tgi[0].ni[28].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[28].y" -1657.142822265625;
-	setAttr ".tgi[0].ni[28].nvs" 18304;
-	setAttr ".tgi[0].ni[29].x" 501.42855834960938;
-	setAttr ".tgi[0].ni[29].y" 2555.71435546875;
-	setAttr ".tgi[0].ni[29].nvs" 18304;
-	setAttr ".tgi[0].ni[30].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[30].y" -1860;
-	setAttr ".tgi[0].ni[30].nvs" 18304;
-	setAttr ".tgi[0].ni[31].x" 501.42855834960938;
-	setAttr ".tgi[0].ni[31].y" 2758.571533203125;
-	setAttr ".tgi[0].ni[31].nvs" 18304;
-	setAttr ".tgi[0].ni[32].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[32].y" -1961.4285888671875;
-	setAttr ".tgi[0].ni[32].nvs" 18304;
-	setAttr ".tgi[0].ni[33].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[33].y" -147.14285278320312;
-	setAttr ".tgi[0].ni[33].nvs" 18304;
-	setAttr ".tgi[0].ni[34].x" 774.28570556640625;
-	setAttr ".tgi[0].ni[34].y" 524.28570556640625;
-	setAttr ".tgi[0].ni[34].nvs" 18304;
-	setAttr ".tgi[0].ni[35].x" 1081.4285888671875;
-	setAttr ".tgi[0].ni[35].y" -258.57144165039062;
-	setAttr ".tgi[0].ni[35].nvs" 18304;
-	setAttr ".tgi[0].ni[36].x" 1388.5714111328125;
-	setAttr ".tgi[0].ni[36].y" -258.57144165039062;
-	setAttr ".tgi[0].ni[36].nvs" 18304;
-	setAttr ".tgi[0].ni[37].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[37].y" 2535.71435546875;
-	setAttr ".tgi[0].ni[37].nvs" 18304;
-	setAttr ".tgi[0].ni[38].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[38].y" 2434.28564453125;
-	setAttr ".tgi[0].ni[38].nvs" 18304;
-	setAttr ".tgi[0].ni[39].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[39].y" 3527.142822265625;
-	setAttr ".tgi[0].ni[39].nvs" 18304;
-	setAttr ".tgi[0].ni[40].x" 1000;
-	setAttr ".tgi[0].ni[40].y" 1328.5714111328125;
-	setAttr ".tgi[0].ni[40].nvs" 18304;
-	setAttr ".tgi[0].ni[41].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[41].y" 3664.28564453125;
-	setAttr ".tgi[0].ni[41].nvs" 18304;
-	setAttr ".tgi[0].ni[42].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[42].y" -408.57144165039062;
-	setAttr ".tgi[0].ni[42].nvs" 18304;
-	setAttr ".tgi[0].ni[43].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[43].y" 5957.14306640625;
-	setAttr ".tgi[0].ni[43].nvs" 18304;
-	setAttr ".tgi[0].ni[44].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[44].y" 30;
-	setAttr ".tgi[0].ni[44].nvs" 18304;
-	setAttr ".tgi[0].ni[45].x" 194.28572082519531;
-	setAttr ".tgi[0].ni[45].y" 6547.14306640625;
-	setAttr ".tgi[0].ni[45].nvs" 18304;
-	setAttr ".tgi[0].ni[46].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[46].y" 8885.7138671875;
-	setAttr ".tgi[0].ni[46].nvs" 18304;
-	setAttr ".tgi[0].ni[47].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[47].y" 161.42857360839844;
-	setAttr ".tgi[0].ni[47].nvs" 18304;
-	setAttr ".tgi[0].ni[48].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[48].y" -32.857143402099609;
-	setAttr ".tgi[0].ni[48].nvs" 18304;
-	setAttr ".tgi[0].ni[49].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[49].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[49].nvs" 18304;
-	setAttr ".tgi[0].ni[50].x" 501.42855834960938;
-	setAttr ".tgi[0].ni[50].y" 3462.857177734375;
-	setAttr ".tgi[0].ni[50].nvs" 18304;
-	setAttr ".tgi[0].ni[51].x" -222.85714721679688;
-	setAttr ".tgi[0].ni[51].y" 97.142860412597656;
-	setAttr ".tgi[0].ni[51].nvs" 18304;
-	setAttr ".tgi[0].ni[52].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[52].y" 5438.5712890625;
-	setAttr ".tgi[0].ni[52].nvs" 18304;
-	setAttr ".tgi[0].ni[53].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[53].y" 3397.142822265625;
-	setAttr ".tgi[0].ni[53].nvs" 18304;
-	setAttr ".tgi[0].ni[54].x" 194.28572082519531;
-	setAttr ".tgi[0].ni[54].y" 5840;
-	setAttr ".tgi[0].ni[54].nvs" 18304;
-	setAttr ".tgi[0].ni[55].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[55].y" 161.42857360839844;
-	setAttr ".tgi[0].ni[55].nvs" 18304;
-	setAttr ".tgi[0].ni[56].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[56].y" -2614.28564453125;
-	setAttr ".tgi[0].ni[56].nvs" 18304;
-	setAttr ".tgi[0].ni[57].x" -222.85714721679688;
-	setAttr ".tgi[0].ni[57].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[57].nvs" 18304;
-	setAttr ".tgi[0].ni[58].x" 1000;
-	setAttr ".tgi[0].ni[58].y" 5648.5712890625;
-	setAttr ".tgi[0].ni[58].nvs" 18304;
-	setAttr ".tgi[0].ni[59].x" 1000;
-	setAttr ".tgi[0].ni[59].y" 6022.85693359375;
-	setAttr ".tgi[0].ni[59].nvs" 18304;
-	setAttr ".tgi[0].ni[60].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[60].y" -98.571426391601562;
-	setAttr ".tgi[0].ni[60].nvs" 18304;
-	setAttr ".tgi[0].ni[61].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[61].y" 161.42857360839844;
-	setAttr ".tgi[0].ni[61].nvs" 18304;
-	setAttr ".tgi[0].ni[62].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[62].y" 97.142860412597656;
-	setAttr ".tgi[0].ni[62].nvs" 18304;
-	setAttr ".tgi[0].ni[63].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[63].y" -2062.857177734375;
-	setAttr ".tgi[0].ni[63].nvs" 18304;
-	setAttr ".tgi[0].ni[64].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[64].y" 2107.142822265625;
-	setAttr ".tgi[0].ni[64].nvs" 18304;
-	setAttr ".tgi[0].ni[65].x" 774.28570556640625;
-	setAttr ".tgi[0].ni[65].y" 587.14288330078125;
-	setAttr ".tgi[0].ni[65].nvs" 18304;
-	setAttr ".tgi[0].ni[66].x" 1388.5714111328125;
-	setAttr ".tgi[0].ni[66].y" -258.57144165039062;
-	setAttr ".tgi[0].ni[66].nvs" 18304;
-	setAttr ".tgi[0].ni[67].x" 1081.4285888671875;
-	setAttr ".tgi[0].ni[67].y" -258.57144165039062;
-	setAttr ".tgi[0].ni[67].nvs" 18304;
-	setAttr ".tgi[0].ni[68].x" 50;
-	setAttr ".tgi[0].ni[68].y" 97.142860412597656;
-	setAttr ".tgi[0].ni[68].nvs" 18304;
-	setAttr ".tgi[0].ni[69].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[69].y" 2484.28564453125;
-	setAttr ".tgi[0].ni[69].nvs" 18304;
-	setAttr ".tgi[0].ni[70].x" -222.85714721679688;
-	setAttr ".tgi[0].ni[70].y" -98.571426391601562;
-	setAttr ".tgi[0].ni[70].nvs" 18304;
-	setAttr ".tgi[0].ni[71].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[71].y" 161.42857360839844;
-	setAttr ".tgi[0].ni[71].nvs" 18304;
-	setAttr ".tgi[0].ni[72].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[72].y" 8192.857421875;
-	setAttr ".tgi[0].ni[72].nvs" 18304;
-	setAttr ".tgi[0].ni[73].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[73].y" 1295.7142333984375;
-	setAttr ".tgi[0].ni[73].nvs" 18304;
-	setAttr ".tgi[0].ni[74].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[74].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[74].nvs" 18304;
-	setAttr ".tgi[0].ni[75].x" -112.85713958740234;
-	setAttr ".tgi[0].ni[75].y" 6424.28564453125;
-	setAttr ".tgi[0].ni[75].nvs" 18304;
-	setAttr ".tgi[0].ni[76].x" 48.571430206298828;
-	setAttr ".tgi[0].ni[76].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[76].nvs" 18304;
-	setAttr ".tgi[0].ni[77].x" -112.85713958740234;
-	setAttr ".tgi[0].ni[77].y" 6101.4287109375;
-	setAttr ".tgi[0].ni[77].nvs" 18304;
-	setAttr ".tgi[0].ni[78].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[78].y" -98.571426391601562;
-	setAttr ".tgi[0].ni[78].nvs" 18304;
-	setAttr ".tgi[0].ni[79].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[79].y" 2382.857177734375;
-	setAttr ".tgi[0].ni[79].nvs" 18304;
-	setAttr ".tgi[0].ni[80].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[80].y" 4322.85693359375;
-	setAttr ".tgi[0].ni[80].nvs" 18304;
-	setAttr ".tgi[0].ni[81].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[81].y" 97.142860412597656;
-	setAttr ".tgi[0].ni[81].nvs" 18304;
-	setAttr ".tgi[0].ni[82].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[82].y" 6764.28564453125;
-	setAttr ".tgi[0].ni[82].nvs" 18304;
-	setAttr ".tgi[0].ni[83].x" -222.85714721679688;
-	setAttr ".tgi[0].ni[83].y" -98.571426391601562;
-	setAttr ".tgi[0].ni[83].nvs" 18304;
-	setAttr ".tgi[0].ni[84].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[84].y" -2437.142822265625;
-	setAttr ".tgi[0].ni[84].nvs" 18304;
-	setAttr ".tgi[0].ni[85].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[85].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[85].nvs" 18304;
-	setAttr ".tgi[0].ni[86].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[86].y" 5471.4287109375;
-	setAttr ".tgi[0].ni[86].nvs" 18304;
-	setAttr ".tgi[0].ni[87].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[87].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[87].nvs" 18304;
-	setAttr ".tgi[0].ni[88].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[88].y" 97.142860412597656;
-	setAttr ".tgi[0].ni[88].nvs" 18304;
-	setAttr ".tgi[0].ni[89].x" -222.85714721679688;
-	setAttr ".tgi[0].ni[89].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[89].nvs" 18304;
-	setAttr ".tgi[0].ni[90].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[90].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[90].nvs" 18304;
-	setAttr ".tgi[0].ni[91].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[91].y" 7372.85693359375;
-	setAttr ".tgi[0].ni[91].nvs" 18304;
-	setAttr ".tgi[0].ni[92].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[92].y" 4525.71435546875;
-	setAttr ".tgi[0].ni[92].nvs" 18304;
-	setAttr ".tgi[0].ni[93].x" 1000;
-	setAttr ".tgi[0].ni[93].y" 5128.5712890625;
-	setAttr ".tgi[0].ni[93].nvs" 18304;
-	setAttr ".tgi[0].ni[94].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[94].y" -2132.857177734375;
-	setAttr ".tgi[0].ni[94].nvs" 18304;
-	setAttr ".tgi[0].ni[95].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[95].y" -1828.5714111328125;
-	setAttr ".tgi[0].ni[95].nvs" 18304;
-	setAttr ".tgi[0].ni[96].x" 1000;
-	setAttr ".tgi[0].ni[96].y" 5750;
-	setAttr ".tgi[0].ni[96].nvs" 18304;
-	setAttr ".tgi[0].ni[97].x" -222.85714721679688;
-	setAttr ".tgi[0].ni[97].y" 161.42857360839844;
-	setAttr ".tgi[0].ni[97].nvs" 18304;
-	setAttr ".tgi[0].ni[98].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[98].y" 2890;
-	setAttr ".tgi[0].ni[98].nvs" 18304;
-	setAttr ".tgi[0].ni[99].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[99].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[99].nvs" 18304;
-	setAttr ".tgi[0].ni[100].x" 194.28572082519531;
-	setAttr ".tgi[0].ni[100].y" 3807.142822265625;
-	setAttr ".tgi[0].ni[100].nvs" 18304;
-	setAttr ".tgi[0].ni[101].x" 3735.71435546875;
-	setAttr ".tgi[0].ni[101].y" -1134.2857666015625;
-	setAttr ".tgi[0].ni[101].nvs" 18304;
-	setAttr ".tgi[0].ni[102].x" 501.42855834960938;
-	setAttr ".tgi[0].ni[102].y" 4858.5712890625;
-	setAttr ".tgi[0].ni[102].nvs" 18304;
-	setAttr ".tgi[0].ni[103].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[103].y" 161.42857360839844;
-	setAttr ".tgi[0].ni[103].nvs" 18304;
-	setAttr ".tgi[0].ni[104].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[104].y" 487.14285278320312;
-	setAttr ".tgi[0].ni[104].nvs" 18304;
-	setAttr ".tgi[0].ni[105].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[105].y" 385.71429443359375;
-	setAttr ".tgi[0].ni[105].nvs" 18304;
-	setAttr ".tgi[0].ni[106].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[106].y" 8682.857421875;
-	setAttr ".tgi[0].ni[106].nvs" 18304;
-	setAttr ".tgi[0].ni[107].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[107].y" 7932.85693359375;
-	setAttr ".tgi[0].ni[107].nvs" 18304;
-	setAttr ".tgi[0].ni[108].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[108].y" 6531.4287109375;
-	setAttr ".tgi[0].ni[108].nvs" 18304;
-	setAttr ".tgi[0].ni[109].x" -420;
-	setAttr ".tgi[0].ni[109].y" 6388.5712890625;
-	setAttr ".tgi[0].ni[109].nvs" 18304;
-	setAttr ".tgi[0].ni[110].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[110].y" 1210;
-	setAttr ".tgi[0].ni[110].nvs" 18304;
-	setAttr ".tgi[0].ni[111].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[111].y" 8175.71435546875;
-	setAttr ".tgi[0].ni[111].nvs" 18304;
-	setAttr ".tgi[0].ni[112].x" 194.28572082519531;
-	setAttr ".tgi[0].ni[112].y" 5010;
-	setAttr ".tgi[0].ni[112].nvs" 18304;
-	setAttr ".tgi[0].ni[113].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[113].y" 6460;
-	setAttr ".tgi[0].ni[113].nvs" 18304;
-	setAttr ".tgi[0].ni[114].x" -222.85714721679688;
-	setAttr ".tgi[0].ni[114].y" 161.42857360839844;
-	setAttr ".tgi[0].ni[114].nvs" 18304;
-	setAttr ".tgi[0].ni[115].x" -534.28570556640625;
-	setAttr ".tgi[0].ni[115].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[115].nvs" 18304;
-	setAttr ".tgi[0].ni[116].x" -222.85714721679688;
-	setAttr ".tgi[0].ni[116].y" 161.42857360839844;
-	setAttr ".tgi[0].ni[116].nvs" 18304;
-	setAttr ".tgi[0].ni[117].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[117].y" -98.571426391601562;
-	setAttr ".tgi[0].ni[117].nvs" 18304;
-	setAttr ".tgi[0].ni[118].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[118].y" 1397.142822265625;
-	setAttr ".tgi[0].ni[118].nvs" 18304;
-	setAttr ".tgi[0].ni[119].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[119].y" -3020;
-	setAttr ".tgi[0].ni[119].nvs" 18304;
-	setAttr ".tgi[0].ni[120].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[120].y" -2335.71435546875;
-	setAttr ".tgi[0].ni[120].nvs" 18304;
-	setAttr ".tgi[0].ni[121].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[121].y" -2551.428466796875;
-	setAttr ".tgi[0].ni[121].nvs" 18304;
-	setAttr ".tgi[0].ni[122].x" 194.28572082519531;
-	setAttr ".tgi[0].ni[122].y" 4667.14306640625;
-	setAttr ".tgi[0].ni[122].nvs" 18304;
-	setAttr ".tgi[0].ni[123].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[123].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[123].nvs" 18304;
-	setAttr ".tgi[0].ni[124].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[124].y" 161.42857360839844;
-	setAttr ".tgi[0].ni[124].nvs" 18304;
-	setAttr ".tgi[0].ni[125].x" -1341.4285888671875;
-	setAttr ".tgi[0].ni[125].y" 5898.5712890625;
-	setAttr ".tgi[0].ni[125].nvs" 18304;
-	setAttr ".tgi[0].ni[126].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[126].y" -814.28570556640625;
-	setAttr ".tgi[0].ni[126].nvs" 18304;
-	setAttr ".tgi[0].ni[127].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[127].y" -510;
-	setAttr ".tgi[0].ni[127].nvs" 18304;
-	setAttr ".tgi[0].ni[128].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[128].y" -1321.4285888671875;
-	setAttr ".tgi[0].ni[128].nvs" 18304;
-	setAttr ".tgi[0].ni[129].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[129].y" 4728.5712890625;
-	setAttr ".tgi[0].ni[129].nvs" 18304;
-	setAttr ".tgi[0].ni[130].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[130].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[130].nvs" 18304;
-	setAttr ".tgi[0].ni[131].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[131].y" -3628.571533203125;
-	setAttr ".tgi[0].ni[131].nvs" 18304;
-	setAttr ".tgi[0].ni[132].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[132].y" 6865.71435546875;
-	setAttr ".tgi[0].ni[132].nvs" 18304;
-	setAttr ".tgi[0].ni[133].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[133].y" 4424.28564453125;
-	setAttr ".tgi[0].ni[133].nvs" 18304;
-	setAttr ".tgi[0].ni[134].x" -727.14288330078125;
-	setAttr ".tgi[0].ni[134].y" 5632.85693359375;
-	setAttr ".tgi[0].ni[134].nvs" 18304;
-	setAttr ".tgi[0].ni[135].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[135].y" 6662.85693359375;
-	setAttr ".tgi[0].ni[135].nvs" 18304;
-	setAttr ".tgi[0].ni[136].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[136].y" -98.571426391601562;
-	setAttr ".tgi[0].ni[136].nvs" 18304;
-	setAttr ".tgi[0].ni[137].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[137].y" 8378.5712890625;
-	setAttr ".tgi[0].ni[137].nvs" 18304;
-	setAttr ".tgi[0].ni[138].x" -222.85714721679688;
-	setAttr ".tgi[0].ni[138].y" -98.571426391601562;
-	setAttr ".tgi[0].ni[138].nvs" 18304;
-	setAttr ".tgi[0].ni[139].x" -112.85713958740234;
-	setAttr ".tgi[0].ni[139].y" 6322.85693359375;
-	setAttr ".tgi[0].ni[139].nvs" 18304;
-	setAttr ".tgi[0].ni[140].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[140].y" 5337.14306640625;
-	setAttr ".tgi[0].ni[140].nvs" 18304;
-	setAttr ".tgi[0].ni[141].x" 194.28572082519531;
-	setAttr ".tgi[0].ni[141].y" 5681.4287109375;
-	setAttr ".tgi[0].ni[141].nvs" 18304;
-	setAttr ".tgi[0].ni[142].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[142].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[142].nvs" 18304;
-	setAttr ".tgi[0].ni[143].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[143].y" 11.428571701049805;
-	setAttr ".tgi[0].ni[143].nvs" 18304;
-	setAttr ".tgi[0].ni[144].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[144].y" 2788.571533203125;
-	setAttr ".tgi[0].ni[144].nvs" 18304;
-	setAttr ".tgi[0].ni[145].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[145].y" -3222.857177734375;
-	setAttr ".tgi[0].ni[145].nvs" 18304;
-	setAttr ".tgi[0].ni[146].x" -222.85714721679688;
-	setAttr ".tgi[0].ni[146].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[146].nvs" 18304;
-	setAttr ".tgi[0].ni[147].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[147].y" 161.42857360839844;
-	setAttr ".tgi[0].ni[147].nvs" 18304;
-	setAttr ".tgi[0].ni[148].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[148].y" 4645.71435546875;
-	setAttr ".tgi[0].ni[148].nvs" 18304;
-	setAttr ".tgi[0].ni[149].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[149].y" 7068.5712890625;
-	setAttr ".tgi[0].ni[149].nvs" 18304;
-	setAttr ".tgi[0].ni[150].x" -420;
-	setAttr ".tgi[0].ni[150].y" 6128.5712890625;
-	setAttr ".tgi[0].ni[150].nvs" 18304;
-	setAttr ".tgi[0].ni[151].x" 194.28572082519531;
-	setAttr ".tgi[0].ni[151].y" 5998.5712890625;
-	setAttr ".tgi[0].ni[151].nvs" 18304;
-	setAttr ".tgi[0].ni[152].x" 194.28572082519531;
-	setAttr ".tgi[0].ni[152].y" 3908.571533203125;
-	setAttr ".tgi[0].ni[152].nvs" 18304;
-	setAttr ".tgi[0].ni[153].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[153].y" -98.571426391601562;
-	setAttr ".tgi[0].ni[153].nvs" 18304;
-	setAttr ".tgi[0].ni[154].x" -222.85714721679688;
-	setAttr ".tgi[0].ni[154].y" 161.42857360839844;
-	setAttr ".tgi[0].ni[154].nvs" 18304;
-	setAttr ".tgi[0].ni[155].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[155].y" -3490;
-	setAttr ".tgi[0].ni[155].nvs" 18304;
-	setAttr ".tgi[0].ni[156].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[156].y" -228.57142639160156;
-	setAttr ".tgi[0].ni[156].nvs" 18304;
-	setAttr ".tgi[0].ni[157].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[157].y" -3648.571533203125;
-	setAttr ".tgi[0].ni[157].nvs" 18304;
-	setAttr ".tgi[0].ni[158].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[158].y" 161.42857360839844;
-	setAttr ".tgi[0].ni[158].nvs" 18304;
-	setAttr ".tgi[0].ni[159].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[159].y" 4442.85693359375;
-	setAttr ".tgi[0].ni[159].nvs" 18304;
-	setAttr ".tgi[0].ni[160].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[160].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[160].nvs" 18304;
-	setAttr ".tgi[0].ni[161].x" 501.42855834960938;
-	setAttr ".tgi[0].ni[161].y" 4757.14306640625;
-	setAttr ".tgi[0].ni[161].nvs" 18304;
-	setAttr ".tgi[0].ni[162].x" 194.28572082519531;
-	setAttr ".tgi[0].ni[162].y" 5288.5712890625;
-	setAttr ".tgi[0].ni[162].nvs" 18304;
-	setAttr ".tgi[0].ni[163].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[163].y" 7474.28564453125;
-	setAttr ".tgi[0].ni[163].nvs" 18304;
-	setAttr ".tgi[0].ni[164].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[164].y" 6358.5712890625;
-	setAttr ".tgi[0].ni[164].nvs" 18304;
-	setAttr ".tgi[0].ni[165].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[165].y" 8581.4287109375;
-	setAttr ".tgi[0].ni[165].nvs" 18304;
-	setAttr ".tgi[0].ni[166].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[166].y" 170;
-	setAttr ".tgi[0].ni[166].nvs" 18304;
-	setAttr ".tgi[0].ni[167].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[167].y" -98.571426391601562;
-	setAttr ".tgi[0].ni[167].nvs" 18304;
-	setAttr ".tgi[0].ni[168].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[168].y" -1625.7142333984375;
-	setAttr ".tgi[0].ni[168].nvs" 18304;
-	setAttr ".tgi[0].ni[169].x" 501.42855834960938;
-	setAttr ".tgi[0].ni[169].y" 2961.428466796875;
-	setAttr ".tgi[0].ni[169].nvs" 18304;
-	setAttr ".tgi[0].ni[170].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[170].y" 8091.4287109375;
-	setAttr ".tgi[0].ni[170].nvs" 18304;
-	setAttr ".tgi[0].ni[171].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[171].y" -940;
-	setAttr ".tgi[0].ni[171].nvs" 18304;
-	setAttr ".tgi[0].ni[172].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[172].y" 2585.71435546875;
-	setAttr ".tgi[0].ni[172].nvs" 18304;
-	setAttr ".tgi[0].ni[173].x" 194.28572082519531;
-	setAttr ".tgi[0].ni[173].y" 3405.71435546875;
-	setAttr ".tgi[0].ni[173].nvs" 18304;
-	setAttr ".tgi[0].ni[174].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[174].y" -2817.142822265625;
-	setAttr ".tgi[0].ni[174].nvs" 18304;
-	setAttr ".tgi[0].ni[175].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[175].y" 3295.71435546875;
-	setAttr ".tgi[0].ni[175].nvs" 18304;
-	setAttr ".tgi[0].ni[176].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[176].y" -3324.28564453125;
-	setAttr ".tgi[0].ni[176].nvs" 18304;
-	setAttr ".tgi[0].ni[177].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[177].y" -3071.428466796875;
-	setAttr ".tgi[0].ni[177].nvs" 18304;
-	setAttr ".tgi[0].ni[178].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[178].y" 3498.571533203125;
-	setAttr ".tgi[0].ni[178].nvs" 18304;
-	setAttr ".tgi[0].ni[179].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[179].y" -98.571426391601562;
-	setAttr ".tgi[0].ni[179].nvs" 18304;
-	setAttr ".tgi[0].ni[180].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[180].y" 950;
-	setAttr ".tgi[0].ni[180].nvs" 18304;
-	setAttr ".tgi[0].ni[181].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[181].y" 161.42857360839844;
-	setAttr ".tgi[0].ni[181].nvs" 18304;
-	setAttr ".tgi[0].ni[182].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[182].y" 2078.571533203125;
-	setAttr ".tgi[0].ni[182].nvs" 18304;
-	setAttr ".tgi[0].ni[183].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[183].y" 8480;
-	setAttr ".tgi[0].ni[183].nvs" 18304;
-	setAttr ".tgi[0].ni[184].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[184].y" 1672.857177734375;
-	setAttr ".tgi[0].ni[184].nvs" 18304;
-	setAttr ".tgi[0].ni[185].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[185].y" 5141.4287109375;
-	setAttr ".tgi[0].ni[185].nvs" 18304;
-	setAttr ".tgi[0].ni[186].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[186].y" -98.571426391601562;
-	setAttr ".tgi[0].ni[186].nvs" 18304;
-	setAttr ".tgi[0].ni[187].x" -727.14288330078125;
-	setAttr ".tgi[0].ni[187].y" 6148.5712890625;
-	setAttr ".tgi[0].ni[187].nvs" 18304;
-	setAttr ".tgi[0].ni[188].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[188].y" -3274.28564453125;
-	setAttr ".tgi[0].ni[188].nvs" 18304;
-	setAttr ".tgi[0].ni[189].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[189].y" 5235.71435546875;
-	setAttr ".tgi[0].ni[189].nvs" 18304;
-	setAttr ".tgi[0].ni[190].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[190].y" -4080;
-	setAttr ".tgi[0].ni[190].nvs" 18304;
-	setAttr ".tgi[0].ni[191].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[191].y" -98.571426391601562;
-	setAttr ".tgi[0].ni[191].nvs" 18304;
-	setAttr ".tgi[0].ni[192].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[192].y" -1017.1428833007812;
-	setAttr ".tgi[0].ni[192].nvs" 18304;
-	setAttr ".tgi[0].ni[193].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[193].y" 4804.28564453125;
-	setAttr ".tgi[0].ni[193].nvs" 18304;
-	setAttr ".tgi[0].ni[194].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[194].y" 1774.2857666015625;
-	setAttr ".tgi[0].ni[194].nvs" 18304;
-	setAttr ".tgi[0].ni[195].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[195].y" 4627.14306640625;
-	setAttr ".tgi[0].ni[195].nvs" 18304;
-	setAttr ".tgi[0].ni[196].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[196].y" 7871.4287109375;
-	setAttr ".tgi[0].ni[196].nvs" 18304;
-	setAttr ".tgi[0].ni[197].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[197].y" 97.142860412597656;
-	setAttr ".tgi[0].ni[197].nvs" 18304;
-	setAttr ".tgi[0].ni[198].x" -1648.5714111328125;
-	setAttr ".tgi[0].ni[198].y" 6074.28564453125;
-	setAttr ".tgi[0].ni[198].nvs" 18304;
-	setAttr ".tgi[0].ni[199].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[199].y" 161.42857360839844;
-	setAttr ".tgi[0].ni[199].nvs" 18304;
-	setAttr ".tgi[0].ni[200].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[200].y" 7575.71435546875;
-	setAttr ".tgi[0].ni[200].nvs" 18304;
-	setAttr ".tgi[0].ni[201].x" -222.85714721679688;
-	setAttr ".tgi[0].ni[201].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[201].nvs" 18304;
-	setAttr ".tgi[0].ni[202].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[202].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[202].nvs" 18304;
-	setAttr ".tgi[0].ni[203].x" -222.85714721679688;
-	setAttr ".tgi[0].ni[203].y" -98.571426391601562;
-	setAttr ".tgi[0].ni[203].nvs" 18304;
-	setAttr ".tgi[0].ni[204].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[204].y" 1701.4285888671875;
-	setAttr ".tgi[0].ni[204].nvs" 18304;
-	setAttr ".tgi[0].ni[205].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[205].y" -2652.857177734375;
-	setAttr ".tgi[0].ni[205].nvs" 18304;
-	setAttr ".tgi[0].ni[206].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[206].y" 5032.85693359375;
-	setAttr ".tgi[0].ni[206].nvs" 18304;
-	setAttr ".tgi[0].ni[207].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[207].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[207].nvs" 18304;
-	setAttr ".tgi[0].ni[208].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[208].y" -3121.428466796875;
-	setAttr ".tgi[0].ni[208].nvs" 18304;
-	setAttr ".tgi[0].ni[209].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[209].y" 791.4285888671875;
-	setAttr ".tgi[0].ni[209].nvs" 18304;
-	setAttr ".tgi[0].ni[210].x" -427.14285278320312;
-	setAttr ".tgi[0].ni[210].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[210].nvs" 18304;
-	setAttr ".tgi[0].ni[211].x" -222.85714721679688;
-	setAttr ".tgi[0].ni[211].y" -98.571426391601562;
-	setAttr ".tgi[0].ni[211].nvs" 18304;
-	setAttr ".tgi[0].ni[212].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[212].y" 161.42857360839844;
-	setAttr ".tgi[0].ni[212].nvs" 18304;
-	setAttr ".tgi[0].ni[213].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[213].y" 1977.142822265625;
-	setAttr ".tgi[0].ni[213].nvs" 18304;
-	setAttr ".tgi[0].ni[214].x" -420;
-	setAttr ".tgi[0].ni[214].y" 5912.85693359375;
-	setAttr ".tgi[0].ni[214].nvs" 18304;
-	setAttr ".tgi[0].ni[215].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[215].y" -1930;
-	setAttr ".tgi[0].ni[215].nvs" 18304;
-	setAttr ".tgi[0].ni[216].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[216].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[216].nvs" 18304;
-	setAttr ".tgi[0].ni[217].x" -727.14288330078125;
-	setAttr ".tgi[0].ni[217].y" 5820;
-	setAttr ".tgi[0].ni[217].nvs" 18304;
-	setAttr ".tgi[0].ni[218].x" -222.85714721679688;
-	setAttr ".tgi[0].ni[218].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[218].nvs" 18304;
-	setAttr ".tgi[0].ni[219].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[219].y" 161.42857360839844;
-	setAttr ".tgi[0].ni[219].nvs" 18304;
-	setAttr ".tgi[0].ni[220].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[220].y" 161.42857360839844;
-	setAttr ".tgi[0].ni[220].nvs" 18304;
-	setAttr ".tgi[0].ni[221].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[221].y" 3917.142822265625;
-	setAttr ".tgi[0].ni[221].nvs" 18304;
-	setAttr ".tgi[0].ni[222].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[222].y" -915.71429443359375;
-	setAttr ".tgi[0].ni[222].nvs" 18304;
-	setAttr ".tgi[0].ni[223].x" 194.28572082519531;
-	setAttr ".tgi[0].ni[223].y" 5187.14306640625;
-	setAttr ".tgi[0].ni[223].nvs" 18304;
-	setAttr ".tgi[0].ni[224].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[224].y" 4221.4287109375;
-	setAttr ".tgi[0].ni[224].nvs" 18304;
-	setAttr ".tgi[0].ni[225].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[225].y" 1571.4285888671875;
-	setAttr ".tgi[0].ni[225].nvs" 18304;
-	setAttr ".tgi[0].ni[226].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[226].y" 2281.428466796875;
-	setAttr ".tgi[0].ni[226].nvs" 18304;
-	setAttr ".tgi[0].ni[227].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[227].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[227].nvs" 18304;
-	setAttr ".tgi[0].ni[228].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[228].y" 6892.85693359375;
-	setAttr ".tgi[0].ni[228].nvs" 18304;
-	setAttr ".tgi[0].ni[229].x" 1424.2857666015625;
-	setAttr ".tgi[0].ni[229].y" -477.14285278320312;
-	setAttr ".tgi[0].ni[229].nvs" 18304;
-	setAttr ".tgi[0].ni[230].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[230].y" 1875.7142333984375;
-	setAttr ".tgi[0].ni[230].nvs" 18304;
-	setAttr ".tgi[0].ni[231].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[231].y" 161.42857360839844;
-	setAttr ".tgi[0].ni[231].nvs" 18304;
-	setAttr ".tgi[0].ni[232].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[232].y" -1422.857177734375;
-	setAttr ".tgi[0].ni[232].nvs" 18304;
-	setAttr ".tgi[0].ni[233].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[233].y" 161.42857360839844;
-	setAttr ".tgi[0].ni[233].nvs" 18304;
-	setAttr ".tgi[0].ni[234].x" -1034.2857666015625;
-	setAttr ".tgi[0].ni[234].y" 6064.28564453125;
-	setAttr ".tgi[0].ni[234].nvs" 18304;
-	setAttr ".tgi[0].ni[235].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[235].y" 161.42857360839844;
-	setAttr ".tgi[0].ni[235].nvs" 18304;
-	setAttr ".tgi[0].ni[236].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[236].y" 8277.142578125;
-	setAttr ".tgi[0].ni[236].nvs" 18304;
-	setAttr ".tgi[0].ni[237].x" -222.85714721679688;
-	setAttr ".tgi[0].ni[237].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[237].nvs" 18304;
-	setAttr ".tgi[0].ni[238].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[238].y" 8784.2861328125;
-	setAttr ".tgi[0].ni[238].nvs" 18304;
-	setAttr ".tgi[0].ni[239].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[239].y" -712.85711669921875;
-	setAttr ".tgi[0].ni[239].nvs" 18304;
-	setAttr ".tgi[0].ni[240].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[240].y" 1802.857177734375;
-	setAttr ".tgi[0].ni[240].nvs" 18304;
-	setAttr ".tgi[0].ni[241].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[241].y" -1524.2857666015625;
-	setAttr ".tgi[0].ni[241].nvs" 18304;
-	setAttr ".tgi[0].ni[242].x" -644.28570556640625;
-	setAttr ".tgi[0].ni[242].y" 30;
-	setAttr ".tgi[0].ni[242].nvs" 18304;
-	setAttr ".tgi[0].ni[243].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[243].y" 3714.28564453125;
-	setAttr ".tgi[0].ni[243].nvs" 18304;
-	setAttr ".tgi[0].ni[244].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[244].y" 690;
-	setAttr ".tgi[0].ni[244].nvs" 18304;
-	setAttr ".tgi[0].ni[245].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[245].y" -4181.4287109375;
-	setAttr ".tgi[0].ni[245].nvs" 18304;
-	setAttr ".tgi[0].ni[246].x" -112.85713958740234;
-	setAttr ".tgi[0].ni[246].y" 5644.28564453125;
-	setAttr ".tgi[0].ni[246].nvs" 18304;
-	setAttr ".tgi[0].ni[247].x" -222.85714721679688;
-	setAttr ".tgi[0].ni[247].y" 161.42857360839844;
-	setAttr ".tgi[0].ni[247].nvs" 18304;
-	setAttr ".tgi[0].ni[248].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[248].y" -98.571426391601562;
-	setAttr ".tgi[0].ni[248].nvs" 18304;
-	setAttr ".tgi[0].ni[249].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[249].y" 161.42857360839844;
-	setAttr ".tgi[0].ni[249].nvs" 18304;
-	setAttr ".tgi[0].ni[250].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[250].y" -98.571426391601562;
-	setAttr ".tgi[0].ni[250].nvs" 18304;
-	setAttr ".tgi[0].ni[251].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[251].y" -228.57142639160156;
-	setAttr ".tgi[0].ni[251].nvs" 18304;
-	setAttr ".tgi[0].ni[252].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[252].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[252].nvs" 18304;
-	setAttr ".tgi[0].ni[253].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[253].y" 97.142860412597656;
-	setAttr ".tgi[0].ni[253].nvs" 18304;
-	setAttr ".tgi[0].ni[254].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[254].y" -98.571426391601562;
-	setAttr ".tgi[0].ni[254].nvs" 18304;
-	setAttr ".tgi[0].ni[255].x" 501.42855834960938;
-	setAttr ".tgi[0].ni[255].y" 5778.5712890625;
-	setAttr ".tgi[0].ni[255].nvs" 18304;
-	setAttr ".tgi[0].ni[256].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[256].y" -3425.71435546875;
-	setAttr ".tgi[0].ni[256].nvs" 18304;
-	setAttr ".tgi[0].ni[257].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[257].y" -2031.4285888671875;
-	setAttr ".tgi[0].ni[257].nvs" 18304;
-	setAttr ".tgi[0].ni[258].x" -222.85714721679688;
-	setAttr ".tgi[0].ni[258].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[258].nvs" 18304;
-	setAttr ".tgi[0].ni[259].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[259].y" 1194.2857666015625;
-	setAttr ".tgi[0].ni[259].nvs" 18304;
-	setAttr ".tgi[0].ni[260].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[260].y" 6994.28564453125;
-	setAttr ".tgi[0].ni[260].nvs" 18304;
-	setAttr ".tgi[0].ni[261].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[261].y" 3194.28564453125;
-	setAttr ".tgi[0].ni[261].nvs" 18304;
-	setAttr ".tgi[0].ni[262].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[262].y" 97.142860412597656;
-	setAttr ".tgi[0].ni[262].nvs" 18304;
-	setAttr ".tgi[0].ni[263].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[263].y" 161.42857360839844;
-	setAttr ".tgi[0].ni[263].nvs" 18304;
-	setAttr ".tgi[0].ni[264].x" 1000;
-	setAttr ".tgi[0].ni[264].y" 5388.5712890625;
-	setAttr ".tgi[0].ni[264].nvs" 18304;
-	setAttr ".tgi[0].ni[265].x" -112.85713958740234;
-	setAttr ".tgi[0].ni[265].y" 5990;
-	setAttr ".tgi[0].ni[265].nvs" 18304;
-	setAttr ".tgi[0].ni[266].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[266].y" -98.571426391601562;
-	setAttr ".tgi[0].ni[266].nvs" 18304;
-	setAttr ".tgi[0].ni[267].x" 194.28572082519531;
-	setAttr ".tgi[0].ni[267].y" 4768.5712890625;
-	setAttr ".tgi[0].ni[267].nvs" 18304;
-	setAttr ".tgi[0].ni[268].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[268].y" 7095.71435546875;
-	setAttr ".tgi[0].ni[268].nvs" 18304;
-	setAttr ".tgi[0].ni[269].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[269].y" 2991.428466796875;
-	setAttr ".tgi[0].ni[269].nvs" 18304;
-	setAttr ".tgi[0].ni[270].x" -222.85714721679688;
-	setAttr ".tgi[0].ni[270].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[270].nvs" 18304;
-	setAttr ".tgi[0].ni[271].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[271].y" 30;
-	setAttr ".tgi[0].ni[271].nvs" 18304;
-	setAttr ".tgi[0].ni[272].x" 501.42855834960938;
-	setAttr ".tgi[0].ni[272].y" 6237.14306640625;
-	setAttr ".tgi[0].ni[272].nvs" 18304;
-	setAttr ".tgi[0].ni[273].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[273].y" 1470;
-	setAttr ".tgi[0].ni[273].nvs" 18304;
-	setAttr ".tgi[0].ni[274].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[274].y" -98.571426391601562;
-	setAttr ".tgi[0].ni[274].nvs" 18304;
-	setAttr ".tgi[0].ni[275].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[275].y" -3527.142822265625;
-	setAttr ".tgi[0].ni[275].nvs" 18304;
-	setAttr ".tgi[0].ni[276].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[276].y" -2164.28564453125;
-	setAttr ".tgi[0].ni[276].nvs" 18304;
-	setAttr ".tgi[0].ni[277].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[277].y" -98.571426391601562;
-	setAttr ".tgi[0].ni[277].nvs" 18304;
-	setAttr ".tgi[0].ni[278].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[278].y" 4120;
-	setAttr ".tgi[0].ni[278].nvs" 18304;
-	setAttr ".tgi[0].ni[279].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[279].y" -98.571426391601562;
-	setAttr ".tgi[0].ni[279].nvs" 18304;
-	setAttr ".tgi[0].ni[280].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[280].y" 5540;
-	setAttr ".tgi[0].ni[280].nvs" 18304;
-	setAttr ".tgi[0].ni[281].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[281].y" 1904.2857666015625;
-	setAttr ".tgi[0].ni[281].nvs" 18304;
-	setAttr ".tgi[0].ni[282].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[282].y" 1498.5714111328125;
-	setAttr ".tgi[0].ni[282].nvs" 18304;
-	setAttr ".tgi[0].ni[283].x" 501.42855834960938;
-	setAttr ".tgi[0].ni[283].y" 5404.28564453125;
-	setAttr ".tgi[0].ni[283].nvs" 18304;
-	setAttr ".tgi[0].ni[284].x" -222.85714721679688;
-	setAttr ".tgi[0].ni[284].y" 161.42857360839844;
-	setAttr ".tgi[0].ni[284].nvs" 18304;
-	setAttr ".tgi[0].ni[285].x" -420;
-	setAttr ".tgi[0].ni[285].y" 6287.14306640625;
-	setAttr ".tgi[0].ni[285].nvs" 18304;
-	setAttr ".tgi[0].ni[286].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[286].y" -3921.428466796875;
-	setAttr ".tgi[0].ni[286].nvs" 18304;
-	setAttr ".tgi[0].ni[287].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[287].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[287].nvs" 18304;
-	setAttr ".tgi[0].ni[288].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[288].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[288].nvs" 18304;
-	setAttr ".tgi[0].ni[289].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[289].y" -74.285713195800781;
-	setAttr ".tgi[0].ni[289].nvs" 18304;
-	setAttr ".tgi[0].ni[290].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[290].y" 1368.5714111328125;
-	setAttr ".tgi[0].ni[290].nvs" 18304;
-	setAttr ".tgi[0].ni[291].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[291].y" 588.5714111328125;
-	setAttr ".tgi[0].ni[291].nvs" 18304;
-	setAttr ".tgi[0].ni[292].x" 50;
-	setAttr ".tgi[0].ni[292].y" 97.142860412597656;
-	setAttr ".tgi[0].ni[292].nvs" 18304;
-	setAttr ".tgi[0].ni[293].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[293].y" 6967.14306640625;
-	setAttr ".tgi[0].ni[293].nvs" 18304;
-	setAttr ".tgi[0].ni[294].x" -257.14285278320312;
-	setAttr ".tgi[0].ni[294].y" 97.142860412597656;
-	setAttr ".tgi[0].ni[294].nvs" 18304;
-	setAttr ".tgi[0].ni[295].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[295].y" 4544.28564453125;
-	setAttr ".tgi[0].ni[295].nvs" 18304;
-	setAttr ".tgi[0].ni[296].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[296].y" 4018.571533203125;
-	setAttr ".tgi[0].ni[296].nvs" 18304;
-	setAttr ".tgi[0].ni[297].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[297].y" 8074.28564453125;
-	setAttr ".tgi[0].ni[297].nvs" 18304;
-	setAttr ".tgi[0].ni[298].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[298].y" 6690;
-	setAttr ".tgi[0].ni[298].nvs" 18304;
-	setAttr ".tgi[0].ni[299].x" 1000;
-	setAttr ".tgi[0].ni[299].y" 2385.71435546875;
-	setAttr ".tgi[0].ni[299].nvs" 18304;
-	setAttr ".tgi[0].ni[300].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[300].y" 7355.71435546875;
-	setAttr ".tgi[0].ni[300].nvs" 18304;
-	setAttr ".tgi[0].ni[301].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[301].y" 6791.4287109375;
-	setAttr ".tgi[0].ni[301].nvs" 18304;
-	setAttr ".tgi[0].ni[302].x" 1000;
-	setAttr ".tgi[0].ni[302].y" 5287.14306640625;
-	setAttr ".tgi[0].ni[302].nvs" 18304;
-	setAttr ".tgi[0].ni[303].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[303].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[303].nvs" 18304;
-	setAttr ".tgi[0].ni[304].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[304].y" -2754.28564453125;
-	setAttr ".tgi[0].ni[304].nvs" 18304;
-	setAttr ".tgi[0].ni[305].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[305].y" 6201.4287109375;
-	setAttr ".tgi[0].ni[305].nvs" 18304;
-	setAttr ".tgi[0].ni[306].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[306].y" -228.57142639160156;
-	setAttr ".tgi[0].ni[306].nvs" 18304;
-	setAttr ".tgi[0].ni[307].x" 501.42855834960938;
-	setAttr ".tgi[0].ni[307].y" 5562.85693359375;
-	setAttr ".tgi[0].ni[307].nvs" 18304;
-	setAttr ".tgi[0].ni[308].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[308].y" -2234.28564453125;
-	setAttr ".tgi[0].ni[308].nvs" 18304;
-	setAttr ".tgi[0].ni[309].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[309].y" 161.42857360839844;
-	setAttr ".tgi[0].ni[309].nvs" 18304;
-	setAttr ".tgi[0].ni[310].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[310].y" -98.571426391601562;
-	setAttr ".tgi[0].ni[310].nvs" 18304;
-	setAttr ".tgi[0].ni[311].x" 194.28572082519531;
-	setAttr ".tgi[0].ni[311].y" 6445.71435546875;
-	setAttr ".tgi[0].ni[311].nvs" 18304;
-	setAttr ".tgi[0].ni[312].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[312].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[312].nvs" 18304;
-	setAttr ".tgi[0].ni[313].x" -112.85713958740234;
-	setAttr ".tgi[0].ni[313].y" 5474.28564453125;
-	setAttr ".tgi[0].ni[313].nvs" 18304;
-	setAttr ".tgi[0].ni[314].x" -1034.2857666015625;
-	setAttr ".tgi[0].ni[314].y" 5962.85693359375;
-	setAttr ".tgi[0].ni[314].nvs" 18304;
-	setAttr ".tgi[0].ni[315].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[315].y" 7170;
-	setAttr ".tgi[0].ni[315].nvs" 18304;
-	setAttr ".tgi[0].ni[316].x" 50;
-	setAttr ".tgi[0].ni[316].y" 30;
-	setAttr ".tgi[0].ni[316].nvs" 18304;
-	setAttr ".tgi[0].ni[317].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[317].y" 2180;
-	setAttr ".tgi[0].ni[317].nvs" 18304;
-	setAttr ".tgi[0].ni[318].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[318].y" 9088.5712890625;
-	setAttr ".tgi[0].ni[318].nvs" 18304;
-	setAttr ".tgi[0].ni[319].x" 501.42855834960938;
-	setAttr ".tgi[0].ni[319].y" 5131.4287109375;
-	setAttr ".tgi[0].ni[319].nvs" 18304;
-	setAttr ".tgi[0].ni[320].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[320].y" 4931.4287109375;
-	setAttr ".tgi[0].ni[320].nvs" 18304;
-	setAttr ".tgi[0].ni[321].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[321].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[321].nvs" 18304;
-	setAttr ".tgi[0].ni[322].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[322].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[322].nvs" 18304;
-	setAttr ".tgi[0].ni[323].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[323].y" 4830;
-	setAttr ".tgi[0].ni[323].nvs" 18304;
-	setAttr ".tgi[0].ni[324].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[324].y" -2970;
-	setAttr ".tgi[0].ni[324].nvs" 18304;
-	setAttr ".tgi[0].ni[325].x" 1000;
-	setAttr ".tgi[0].ni[325].y" 5547.14306640625;
-	setAttr ".tgi[0].ni[325].nvs" 18304;
-	setAttr ".tgi[0].ni[326].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[326].y" 2687.142822265625;
-	setAttr ".tgi[0].ni[326].nvs" 18304;
-	setAttr ".tgi[0].ni[327].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[327].y" 161.42857360839844;
-	setAttr ".tgi[0].ni[327].nvs" 18304;
-	setAttr ".tgi[0].ni[328].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[328].y" -3172.857177734375;
-	setAttr ".tgi[0].ni[328].nvs" 18304;
-	setAttr ".tgi[0].ni[329].x" -222.85714721679688;
-	setAttr ".tgi[0].ni[329].y" 161.42857360839844;
-	setAttr ".tgi[0].ni[329].nvs" 18304;
-	setAttr ".tgi[0].ni[330].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[330].y" 161.42857360839844;
-	setAttr ".tgi[0].ni[330].nvs" 18304;
-	setAttr ".tgi[0].ni[331].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[331].y" 7271.4287109375;
-	setAttr ".tgi[0].ni[331].nvs" 18304;
-	setAttr ".tgi[0].ni[332].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[332].y" -98.571426391601562;
-	setAttr ".tgi[0].ni[332].nvs" 18304;
-	setAttr ".tgi[0].ni[333].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[333].y" -98.571426391601562;
-	setAttr ".tgi[0].ni[333].nvs" 18304;
-	setAttr ".tgi[0].ni[334].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[334].y" 6561.4287109375;
-	setAttr ".tgi[0].ni[334].nvs" 18304;
-	setAttr ".tgi[0].ni[335].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[335].y" -2715.71435546875;
-	setAttr ".tgi[0].ni[335].nvs" 18304;
-	setAttr ".tgi[0].ni[336].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[336].y" -98.571426391601562;
-	setAttr ".tgi[0].ni[336].nvs" 18304;
-	setAttr ".tgi[0].ni[337].x" 975.71429443359375;
-	setAttr ".tgi[0].ni[337].y" 265.71429443359375;
-	setAttr ".tgi[0].ni[337].nvs" 18304;
-	setAttr ".tgi[0].ni[338].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[338].y" 5134.28564453125;
-	setAttr ".tgi[0].ni[338].nvs" 18304;
-	setAttr ".tgi[0].ni[339].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[339].y" 8408.5712890625;
-	setAttr ".tgi[0].ni[339].nvs" 18304;
-	setAttr ".tgi[0].ni[340].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[340].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[340].nvs" 18304;
-	setAttr ".tgi[0].ni[341].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[341].y" -2918.571533203125;
-	setAttr ".tgi[0].ni[341].nvs" 18304;
-	setAttr ".tgi[0].ni[342].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[342].y" -611.4285888671875;
-	setAttr ".tgi[0].ni[342].nvs" 18304;
-	setAttr ".tgi[0].ni[343].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[343].y" -1727.142822265625;
-	setAttr ".tgi[0].ni[343].nvs" 18304;
-	setAttr ".tgi[0].ni[344].x" -112.85713958740234;
-	setAttr ".tgi[0].ni[344].y" 5888.5712890625;
-	setAttr ".tgi[0].ni[344].nvs" 18304;
-	setAttr ".tgi[0].ni[345].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[345].y" -98.571426391601562;
-	setAttr ".tgi[0].ni[345].nvs" 18304;
-	setAttr ".tgi[0].ni[346].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[346].y" -1327.142822265625;
-	setAttr ".tgi[0].ni[346].nvs" 18304;
-	setAttr ".tgi[0].ni[347].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[347].y" 161.42857360839844;
-	setAttr ".tgi[0].ni[347].nvs" 18304;
-	setAttr ".tgi[0].ni[348].x" -104.28571319580078;
-	setAttr ".tgi[0].ni[348].y" 161.42857360839844;
-	setAttr ".tgi[0].ni[348].nvs" 18304;
-	setAttr ".tgi[0].ni[349].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[349].y" -98.571426391601562;
-	setAttr ".tgi[0].ni[349].nvs" 18304;
-	setAttr ".tgi[0].ni[350].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[350].y" 31.428571701049805;
-	setAttr ".tgi[0].ni[350].nvs" 18304;
-	setAttr ".tgi[0].ni[351].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[351].y" -1118.5714111328125;
-	setAttr ".tgi[0].ni[351].nvs" 18304;
-	setAttr ".tgi[0].ni[352].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[352].y" 161.42857360839844;
-	setAttr ".tgi[0].ni[352].nvs" 18304;
-	setAttr ".tgi[0].ni[353].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[353].y" 1600;
-	setAttr ".tgi[0].ni[353].nvs" 18304;
-	setAttr ".tgi[0].ni[354].x" 501.42855834960938;
-	setAttr ".tgi[0].ni[354].y" 5938.5712890625;
-	setAttr ".tgi[0].ni[354].nvs" 18304;
-	setAttr ".tgi[0].ni[355].x" -102.85713958740234;
-	setAttr ".tgi[0].ni[355].y" 28.571428298950195;
-	setAttr ".tgi[0].ni[355].nvs" 18304;
-	setAttr ".tgi[0].ni[356].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[356].y" -205.71427917480469;
-	setAttr ".tgi[0].ni[356].nvs" 18304;
-	setAttr ".tgi[0].ni[357].x" 1000;
-	setAttr ".tgi[0].ni[357].y" 1715.7142333984375;
-	setAttr ".tgi[0].ni[357].nvs" 18304;
-	setAttr ".tgi[0].ni[358].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[358].y" -307.14285278320312;
-	setAttr ".tgi[0].ni[358].nvs" 18304;
-	setAttr ".tgi[0].ni[359].x" 1388.5714111328125;
-	setAttr ".tgi[0].ni[359].y" -258.57144165039062;
-	setAttr ".tgi[0].ni[359].nvs" 18304;
-	setAttr ".tgi[0].ni[360].x" 1911.4285888671875;
-	setAttr ".tgi[0].ni[360].y" 3815.71435546875;
-	setAttr ".tgi[0].ni[360].nvs" 18304;
-	setAttr ".tgi[0].ni[361].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[361].y" 7774.28564453125;
-	setAttr ".tgi[0].ni[361].nvs" 18304;
-	setAttr ".tgi[0].ni[362].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[362].y" 7615.71435546875;
-	setAttr ".tgi[0].ni[362].nvs" 18304;
-	setAttr ".tgi[0].ni[363].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[363].y" 7457.14306640625;
-	setAttr ".tgi[0].ni[363].nvs" 18304;
-	setAttr ".tgi[0].ni[364].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[364].y" 7197.14306640625;
-	setAttr ".tgi[0].ni[364].nvs" 18304;
-	setAttr ".tgi[0].ni[365].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[365].y" -534.28570556640625;
-	setAttr ".tgi[0].ni[365].nvs" 18304;
-	setAttr ".tgi[0].ni[366].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[366].y" -635.71429443359375;
-	setAttr ".tgi[0].ni[366].nvs" 18304;
-	setAttr ".tgi[0].ni[367].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[367].y" -737.14288330078125;
-	setAttr ".tgi[0].ni[367].nvs" 18304;
-	setAttr ".tgi[0].ni[368].x" 1412.857177734375;
-	setAttr ".tgi[0].ni[368].y" -838.5714111328125;
-	setAttr ".tgi[0].ni[368].nvs" 18304;
-	setAttr ".tgi[0].ni[369].x" 501.42855834960938;
-	setAttr ".tgi[0].ni[369].y" 4027.142822265625;
-	setAttr ".tgi[0].ni[369].nvs" 18304;
-	setAttr ".tgi[0].ni[370].x" 501.42855834960938;
-	setAttr ".tgi[0].ni[370].y" 3925.71435546875;
-	setAttr ".tgi[0].ni[370].nvs" 18304;
-	setAttr ".tgi[0].ni[371].x" 501.42855834960938;
-	setAttr ".tgi[0].ni[371].y" 3824.28564453125;
-	setAttr ".tgi[0].ni[371].nvs" 18304;
-	setAttr ".tgi[0].ni[372].x" 501.42855834960938;
-	setAttr ".tgi[0].ni[372].y" 3722.857177734375;
-	setAttr ".tgi[0].ni[372].nvs" 18304;
-	setAttr ".tgi[0].ni[373].x" 501.42855834960938;
-	setAttr ".tgi[0].ni[373].y" 3621.428466796875;
-	setAttr ".tgi[0].ni[373].nvs" 18304;
 select -ne :time1;
 	setAttr ".o" 0;
 select -ne :hardwareRenderingGlobals;
@@ -22091,6 +25106,8 @@ select -ne :defaultShaderList1;
 	setAttr -s 10 ".s";
 select -ne :postProcessList1;
 	setAttr -s 2 ".p";
+select -ne :defaultRenderUtilityList1;
+	setAttr -s 6 ".u";
 select -ne :defaultRenderingList1;
 select -ne :standardSurface1;
 	setAttr ".bc" -type "float3" 0.40000001 0.40000001 0.40000001 ;
@@ -22122,396 +25139,1746 @@ select -ne :hardwareRenderGlobals;
 	setAttr ".btrs" 512;
 select -ne :ikSystem;
 	setAttr -s 4 ".sol";
-connectAttr "groupId1.msg" "Bear_EnemieRN.phl[1]";
-connectAttr "Bear_ModelShapeDeformed.iog.og[1]" "Bear_EnemieRN.phl[2]";
-connectAttr "Bear_EnemieRN.phl[3]" "Bear_ModelShapeDeformed.iog.og[1].gco";
-connectAttr "groupId2.msg" "Bear_EnemieRN.phl[4]";
-connectAttr "Bear_ModelShapeDeformed.iog.og[2]" "Bear_EnemieRN.phl[5]";
-connectAttr "Bear_EnemieRN.phl[6]" "Bear_ModelShapeDeformed.iog.og[2].gco";
-connectAttr "groupId3.msg" "Bear_EnemieRN.phl[7]";
-connectAttr "Bear_ModelShapeDeformed.iog.og[3]" "Bear_EnemieRN.phl[8]";
-connectAttr "Bear_EnemieRN.phl[9]" "Bear_ModelShapeDeformed.iog.og[3].gco";
-connectAttr "groupId4.msg" "Bear_EnemieRN.phl[10]";
-connectAttr "Bear_ModelShapeDeformed.iog.og[4]" "Bear_EnemieRN.phl[11]";
-connectAttr "Bear_EnemieRN.phl[12]" "Bear_ModelShapeDeformed.iog.og[4].gco";
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.ctx" "L_Arm_Base_IK_Ctrl_GRP.tx"
-		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.cty" "L_Arm_Base_IK_Ctrl_GRP.ty"
-		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.ctz" "L_Arm_Base_IK_Ctrl_GRP.tz"
-		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.crx" "L_Arm_Base_IK_Ctrl_GRP.rx"
-		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.cry" "L_Arm_Base_IK_Ctrl_GRP.ry"
-		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.crz" "L_Arm_Base_IK_Ctrl_GRP.rz"
+connectAttr "Bear_EnemieRN.phl[1]" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[2].tt"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1.csx" "L_Arm_Base_IK_Ctrl_GRP.sx"
+connectAttr "Bear_EnemieRN.phl[2]" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[2].tt"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1.csy" "L_Arm_Base_IK_Ctrl_GRP.sy"
+connectAttr "Bear_EnemieRN.phl[3]" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[2].tt"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1.csz" "L_Arm_Base_IK_Ctrl_GRP.sz"
+connectAttr "Bear_EnemieRN.phl[4]" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[2].tt"
 		;
-connectAttr "makeNurbCircle1.oc" "L_Arm_Base_IK_CtrlShape.cr";
-connectAttr "L_Arm_IK_PV_GRP_parentConstraint1.ctx" "L_Arm_IK_PV_GRP.tx";
-connectAttr "L_Arm_IK_PV_GRP_parentConstraint1.cty" "L_Arm_IK_PV_GRP.ty";
-connectAttr "L_Arm_IK_PV_GRP_parentConstraint1.ctz" "L_Arm_IK_PV_GRP.tz";
-connectAttr "L_Arm_IK_PV_GRP_parentConstraint1.crx" "L_Arm_IK_PV_GRP.rx";
-connectAttr "L_Arm_IK_PV_GRP_parentConstraint1.cry" "L_Arm_IK_PV_GRP.ry";
-connectAttr "L_Arm_IK_PV_GRP_parentConstraint1.crz" "L_Arm_IK_PV_GRP.rz";
-connectAttr "L_Arm_IK_PV_GRP_scaleConstraint1.csx" "L_Arm_IK_PV_GRP.sx";
-connectAttr "L_Arm_IK_PV_GRP_scaleConstraint1.csy" "L_Arm_IK_PV_GRP.sy";
-connectAttr "L_Arm_IK_PV_GRP_scaleConstraint1.csz" "L_Arm_IK_PV_GRP.sz";
-connectAttr "L_Arm_IK_Ctrl_GRP_parentConstraint1.ctx" "L_Arm_IK_Ctrl_GRP.tx";
-connectAttr "L_Arm_IK_Ctrl_GRP_parentConstraint1.cty" "L_Arm_IK_Ctrl_GRP.ty";
-connectAttr "L_Arm_IK_Ctrl_GRP_parentConstraint1.ctz" "L_Arm_IK_Ctrl_GRP.tz";
-connectAttr "L_Arm_IK_Ctrl_GRP_parentConstraint1.crx" "L_Arm_IK_Ctrl_GRP.rx";
-connectAttr "L_Arm_IK_Ctrl_GRP_parentConstraint1.cry" "L_Arm_IK_Ctrl_GRP.ry";
-connectAttr "L_Arm_IK_Ctrl_GRP_parentConstraint1.crz" "L_Arm_IK_Ctrl_GRP.rz";
-connectAttr "L_Arm_IK_Ctrl_GRP_scaleConstraint1.csx" "L_Arm_IK_Ctrl_GRP.sx";
-connectAttr "L_Arm_IK_Ctrl_GRP_scaleConstraint1.csy" "L_Arm_IK_Ctrl_GRP.sy";
-connectAttr "L_Arm_IK_Ctrl_GRP_scaleConstraint1.csz" "L_Arm_IK_Ctrl_GRP.sz";
-connectAttr "L_IKArm_Jnt1.msg" "L_Arm_ikHandle2.hsj";
-connectAttr "effector2.hp" "L_Arm_ikHandle2.hee";
-connectAttr "ikRPsolver.msg" "L_Arm_ikHandle2.hsv";
-connectAttr "L_Arm_ikHandle2_poleVectorConstraint1.ctx" "L_Arm_ikHandle2.pvx";
-connectAttr "L_Arm_ikHandle2_poleVectorConstraint1.cty" "L_Arm_ikHandle2.pvy";
-connectAttr "L_Arm_ikHandle2_poleVectorConstraint1.ctz" "L_Arm_ikHandle2.pvz";
-connectAttr "L_Arm_ikHandle2.pim" "L_Arm_ikHandle2_poleVectorConstraint1.cpim";
-connectAttr "L_IKArm_Jnt1.pm" "L_Arm_ikHandle2_poleVectorConstraint1.ps";
-connectAttr "L_IKArm_Jnt1.t" "L_Arm_ikHandle2_poleVectorConstraint1.crp";
-connectAttr "L_Arm_IK_PV_Ctrl.t" "L_Arm_ikHandle2_poleVectorConstraint1.tg[0].tt"
+connectAttr "Bear_EnemieRN.phl[5]" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[2].tt"
 		;
-connectAttr "L_Arm_IK_PV_Ctrl.rp" "L_Arm_ikHandle2_poleVectorConstraint1.tg[0].trp"
+connectAttr "Bear_EnemieRN.phl[6]" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[2].tt"
 		;
-connectAttr "L_Arm_IK_PV_Ctrl.rpt" "L_Arm_ikHandle2_poleVectorConstraint1.tg[0].trt"
+connectAttr "Bear_EnemieRN.phl[7]" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[2].tt"
 		;
-connectAttr "L_Arm_IK_PV_Ctrl.pm" "L_Arm_ikHandle2_poleVectorConstraint1.tg[0].tpm"
+connectAttr "Bear_EnemieRN.phl[8]" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[2].tt"
 		;
-connectAttr "L_Arm_ikHandle2_poleVectorConstraint1.w0" "L_Arm_ikHandle2_poleVectorConstraint1.tg[0].tw"
+connectAttr "Bear_EnemieRN.phl[9]" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[2].tt"
 		;
-connectAttr "L_Arm_IK_Ctrl_GRP.ro" "L_Arm_IK_Ctrl_GRP_parentConstraint1.cro";
-connectAttr "L_Arm_IK_Ctrl_GRP.pim" "L_Arm_IK_Ctrl_GRP_parentConstraint1.cpim";
-connectAttr "L_Arm_IK_Ctrl_GRP.rp" "L_Arm_IK_Ctrl_GRP_parentConstraint1.crp";
-connectAttr "L_Arm_IK_Ctrl_GRP.rpt" "L_Arm_IK_Ctrl_GRP_parentConstraint1.crt";
-connectAttr "WorldTransform_Ctrl.t" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[0].tt"
+connectAttr "Bear_EnemieRN.phl[10]" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[2].tt"
 		;
-connectAttr "WorldTransform_Ctrl.rp" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[0].trp"
+connectAttr "Bear_EnemieRN.phl[11]" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[2].tt"
 		;
-connectAttr "WorldTransform_Ctrl.rpt" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[0].trt"
+connectAttr "Bear_EnemieRN.phl[12]" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[2].tt"
 		;
-connectAttr "WorldTransform_Ctrl.r" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[0].tr"
+connectAttr "Bear_EnemieRN.phl[13]" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[2].trp"
 		;
-connectAttr "WorldTransform_Ctrl.ro" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[0].tro"
+connectAttr "Bear_EnemieRN.phl[14]" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[2].trp"
 		;
-connectAttr "WorldTransform_Ctrl.s" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[0].ts"
+connectAttr "Bear_EnemieRN.phl[15]" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[2].trp"
 		;
-connectAttr "WorldTransform_Ctrl.pm" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[0].tpm"
+connectAttr "Bear_EnemieRN.phl[16]" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[2].trp"
 		;
-connectAttr "L_Arm_IK_Ctrl_GRP_parentConstraint1.w0" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[0].tw"
+connectAttr "Bear_EnemieRN.phl[17]" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[2].trp"
 		;
-connectAttr "Cog_Ctrl.t" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[1].tt";
-connectAttr "Cog_Ctrl.rp" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[1].trp";
-connectAttr "Cog_Ctrl.rpt" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[1].trt";
-connectAttr "Cog_Ctrl.r" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[1].tr";
-connectAttr "Cog_Ctrl.ro" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[1].tro";
-connectAttr "Cog_Ctrl.s" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[1].ts";
-connectAttr "Cog_Ctrl.pm" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[1].tpm";
-connectAttr "L_Arm_IK_Ctrl_GRP_parentConstraint1.w1" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[1].tw"
+connectAttr "Bear_EnemieRN.phl[18]" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[2].trp"
 		;
-connectAttr "Geo.t" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[2].tt";
-connectAttr "Geo.rp" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[2].trp";
-connectAttr "Geo.rpt" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[2].trt";
-connectAttr "Geo.r" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[2].tr";
-connectAttr "Geo.ro" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[2].tro";
-connectAttr "Geo.s" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[2].ts";
-connectAttr "Geo.pm" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[2].tpm";
-connectAttr "L_Arm_IK_Ctrl_GRP_parentConstraint1.w2" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[2].tw"
+connectAttr "Bear_EnemieRN.phl[19]" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[2].trp"
 		;
-connectAttr "L_Arm_Clav_Ctrl.t" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[3].tt";
-connectAttr "L_Arm_Clav_Ctrl.rp" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[3].trp"
+connectAttr "Bear_EnemieRN.phl[20]" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[2].trp"
 		;
-connectAttr "L_Arm_Clav_Ctrl.rpt" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[3].trt"
+connectAttr "Bear_EnemieRN.phl[21]" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[2].trp"
 		;
-connectAttr "L_Arm_Clav_Ctrl.r" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[3].tr";
-connectAttr "L_Arm_Clav_Ctrl.ro" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[3].tro"
+connectAttr "Bear_EnemieRN.phl[22]" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[2].trp"
 		;
-connectAttr "L_Arm_Clav_Ctrl.s" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[3].ts";
-connectAttr "L_Arm_Clav_Ctrl.pm" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[3].tpm"
+connectAttr "Bear_EnemieRN.phl[23]" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[2].trp"
 		;
-connectAttr "L_Arm_IK_Ctrl_GRP_parentConstraint1.w3" "L_Arm_IK_Ctrl_GRP_parentConstraint1.tg[3].tw"
+connectAttr "Bear_EnemieRN.phl[24]" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[2].trp"
 		;
-connectAttr "L_Arm_IK_Ctrl_GRP_parentConstraint1_WorldTransform_CtrlW0.o" "L_Arm_IK_Ctrl_GRP_parentConstraint1.w0"
+connectAttr "Bear_EnemieRN.phl[25]" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[2].trt"
 		;
-connectAttr "L_Arm_IK_Ctrl_GRP_parentConstraint1_Cog_CtrlW1.o" "L_Arm_IK_Ctrl_GRP_parentConstraint1.w1"
+connectAttr "Bear_EnemieRN.phl[26]" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[2].trt"
 		;
-connectAttr "L_Arm_IK_Ctrl_GRP_parentConstraint1_GeoW2.o" "L_Arm_IK_Ctrl_GRP_parentConstraint1.w2"
+connectAttr "Bear_EnemieRN.phl[27]" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[2].trt"
 		;
-connectAttr "L_Arm_IK_Ctrl_GRP_parentConstraint1_L_Arm_Clav_CtrlW3.o" "L_Arm_IK_Ctrl_GRP_parentConstraint1.w3"
+connectAttr "Bear_EnemieRN.phl[28]" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[2].trt"
 		;
-connectAttr "L_Arm_IK_Ctrl_GRP.pim" "L_Arm_IK_Ctrl_GRP_scaleConstraint1.cpim";
-connectAttr "WorldTransform_Ctrl.s" "L_Arm_IK_Ctrl_GRP_scaleConstraint1.tg[0].ts"
+connectAttr "Bear_EnemieRN.phl[29]" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[2].trt"
 		;
-connectAttr "WorldTransform_Ctrl.pm" "L_Arm_IK_Ctrl_GRP_scaleConstraint1.tg[0].tpm"
+connectAttr "Bear_EnemieRN.phl[30]" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[2].trt"
 		;
-connectAttr "L_Arm_IK_Ctrl_GRP_scaleConstraint1.w0" "L_Arm_IK_Ctrl_GRP_scaleConstraint1.tg[0].tw"
+connectAttr "Bear_EnemieRN.phl[31]" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[2].trt"
 		;
-connectAttr "Cog_Ctrl.s" "L_Arm_IK_Ctrl_GRP_scaleConstraint1.tg[1].ts";
-connectAttr "Cog_Ctrl.pm" "L_Arm_IK_Ctrl_GRP_scaleConstraint1.tg[1].tpm";
-connectAttr "L_Arm_IK_Ctrl_GRP_scaleConstraint1.w1" "L_Arm_IK_Ctrl_GRP_scaleConstraint1.tg[1].tw"
+connectAttr "Bear_EnemieRN.phl[32]" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[2].trt"
 		;
-connectAttr "Geo.s" "L_Arm_IK_Ctrl_GRP_scaleConstraint1.tg[2].ts";
-connectAttr "Geo.pm" "L_Arm_IK_Ctrl_GRP_scaleConstraint1.tg[2].tpm";
-connectAttr "L_Arm_IK_Ctrl_GRP_scaleConstraint1.w2" "L_Arm_IK_Ctrl_GRP_scaleConstraint1.tg[2].tw"
+connectAttr "Bear_EnemieRN.phl[33]" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[2].trt"
 		;
-connectAttr "L_Arm_Clav_Ctrl.s" "L_Arm_IK_Ctrl_GRP_scaleConstraint1.tg[3].ts";
-connectAttr "L_Arm_Clav_Ctrl.pm" "L_Arm_IK_Ctrl_GRP_scaleConstraint1.tg[3].tpm";
-connectAttr "L_Arm_IK_Ctrl_GRP_scaleConstraint1.w3" "L_Arm_IK_Ctrl_GRP_scaleConstraint1.tg[3].tw"
+connectAttr "Bear_EnemieRN.phl[34]" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[2].trt"
 		;
-connectAttr "L_Arm_IK_Ctrl_GRP_scaleConstraint1_WorldTransform_CtrlW0.o" "L_Arm_IK_Ctrl_GRP_scaleConstraint1.w0"
+connectAttr "Bear_EnemieRN.phl[35]" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[2].trt"
 		;
-connectAttr "L_Arm_IK_Ctrl_GRP_scaleConstraint1_Cog_CtrlW1.o" "L_Arm_IK_Ctrl_GRP_scaleConstraint1.w1"
+connectAttr "Bear_EnemieRN.phl[36]" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[2].trt"
 		;
-connectAttr "L_Arm_IK_Ctrl_GRP_scaleConstraint1_GeoW2.o" "L_Arm_IK_Ctrl_GRP_scaleConstraint1.w2"
+connectAttr "Bear_EnemieRN.phl[37]" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[2].tr"
 		;
-connectAttr "L_Arm_IK_Ctrl_GRP_scaleConstraint1_L_Arm_Clav_CtrlW3.o" "L_Arm_IK_Ctrl_GRP_scaleConstraint1.w3"
+connectAttr "Bear_EnemieRN.phl[38]" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[2].tr"
 		;
-connectAttr "L_Arm_IK_PV_GRP.ro" "L_Arm_IK_PV_GRP_parentConstraint1.cro";
-connectAttr "L_Arm_IK_PV_GRP.pim" "L_Arm_IK_PV_GRP_parentConstraint1.cpim";
-connectAttr "L_Arm_IK_PV_GRP.rp" "L_Arm_IK_PV_GRP_parentConstraint1.crp";
-connectAttr "L_Arm_IK_PV_GRP.rpt" "L_Arm_IK_PV_GRP_parentConstraint1.crt";
-connectAttr "WorldTransform_Ctrl.t" "L_Arm_IK_PV_GRP_parentConstraint1.tg[0].tt"
+connectAttr "Bear_EnemieRN.phl[39]" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[2].tr"
 		;
-connectAttr "WorldTransform_Ctrl.rp" "L_Arm_IK_PV_GRP_parentConstraint1.tg[0].trp"
+connectAttr "Bear_EnemieRN.phl[40]" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[2].tr"
 		;
-connectAttr "WorldTransform_Ctrl.rpt" "L_Arm_IK_PV_GRP_parentConstraint1.tg[0].trt"
+connectAttr "Bear_EnemieRN.phl[41]" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[2].tr"
 		;
-connectAttr "WorldTransform_Ctrl.r" "L_Arm_IK_PV_GRP_parentConstraint1.tg[0].tr"
+connectAttr "Bear_EnemieRN.phl[42]" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[2].tr"
 		;
-connectAttr "WorldTransform_Ctrl.ro" "L_Arm_IK_PV_GRP_parentConstraint1.tg[0].tro"
+connectAttr "Bear_EnemieRN.phl[43]" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[2].tr"
 		;
-connectAttr "WorldTransform_Ctrl.s" "L_Arm_IK_PV_GRP_parentConstraint1.tg[0].ts"
+connectAttr "Bear_EnemieRN.phl[44]" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[2].tr"
 		;
-connectAttr "WorldTransform_Ctrl.pm" "L_Arm_IK_PV_GRP_parentConstraint1.tg[0].tpm"
+connectAttr "Bear_EnemieRN.phl[45]" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[2].tr"
 		;
-connectAttr "L_Arm_IK_PV_GRP_parentConstraint1.w0" "L_Arm_IK_PV_GRP_parentConstraint1.tg[0].tw"
+connectAttr "Bear_EnemieRN.phl[46]" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[2].tr"
 		;
-connectAttr "Cog_Ctrl.t" "L_Arm_IK_PV_GRP_parentConstraint1.tg[1].tt";
-connectAttr "Cog_Ctrl.rp" "L_Arm_IK_PV_GRP_parentConstraint1.tg[1].trp";
-connectAttr "Cog_Ctrl.rpt" "L_Arm_IK_PV_GRP_parentConstraint1.tg[1].trt";
-connectAttr "Cog_Ctrl.r" "L_Arm_IK_PV_GRP_parentConstraint1.tg[1].tr";
-connectAttr "Cog_Ctrl.ro" "L_Arm_IK_PV_GRP_parentConstraint1.tg[1].tro";
-connectAttr "Cog_Ctrl.s" "L_Arm_IK_PV_GRP_parentConstraint1.tg[1].ts";
-connectAttr "Cog_Ctrl.pm" "L_Arm_IK_PV_GRP_parentConstraint1.tg[1].tpm";
-connectAttr "L_Arm_IK_PV_GRP_parentConstraint1.w1" "L_Arm_IK_PV_GRP_parentConstraint1.tg[1].tw"
+connectAttr "Bear_EnemieRN.phl[47]" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[2].tr"
 		;
-connectAttr "Geo.t" "L_Arm_IK_PV_GRP_parentConstraint1.tg[2].tt";
-connectAttr "Geo.rp" "L_Arm_IK_PV_GRP_parentConstraint1.tg[2].trp";
-connectAttr "Geo.rpt" "L_Arm_IK_PV_GRP_parentConstraint1.tg[2].trt";
-connectAttr "Geo.r" "L_Arm_IK_PV_GRP_parentConstraint1.tg[2].tr";
-connectAttr "Geo.ro" "L_Arm_IK_PV_GRP_parentConstraint1.tg[2].tro";
-connectAttr "Geo.s" "L_Arm_IK_PV_GRP_parentConstraint1.tg[2].ts";
-connectAttr "Geo.pm" "L_Arm_IK_PV_GRP_parentConstraint1.tg[2].tpm";
-connectAttr "L_Arm_IK_PV_GRP_parentConstraint1.w2" "L_Arm_IK_PV_GRP_parentConstraint1.tg[2].tw"
+connectAttr "Bear_EnemieRN.phl[48]" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[2].tr"
 		;
-connectAttr "L_Arm_Clav_Ctrl.t" "L_Arm_IK_PV_GRP_parentConstraint1.tg[3].tt";
-connectAttr "L_Arm_Clav_Ctrl.rp" "L_Arm_IK_PV_GRP_parentConstraint1.tg[3].trp";
-connectAttr "L_Arm_Clav_Ctrl.rpt" "L_Arm_IK_PV_GRP_parentConstraint1.tg[3].trt";
-connectAttr "L_Arm_Clav_Ctrl.r" "L_Arm_IK_PV_GRP_parentConstraint1.tg[3].tr";
-connectAttr "L_Arm_Clav_Ctrl.ro" "L_Arm_IK_PV_GRP_parentConstraint1.tg[3].tro";
-connectAttr "L_Arm_Clav_Ctrl.s" "L_Arm_IK_PV_GRP_parentConstraint1.tg[3].ts";
-connectAttr "L_Arm_Clav_Ctrl.pm" "L_Arm_IK_PV_GRP_parentConstraint1.tg[3].tpm";
-connectAttr "L_Arm_IK_PV_GRP_parentConstraint1.w3" "L_Arm_IK_PV_GRP_parentConstraint1.tg[3].tw"
+connectAttr "Bear_EnemieRN.phl[49]" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[2].tro"
 		;
-connectAttr "L_Arm_IK_Ctrl.t" "L_Arm_IK_PV_GRP_parentConstraint1.tg[4].tt";
-connectAttr "L_Arm_IK_Ctrl.rp" "L_Arm_IK_PV_GRP_parentConstraint1.tg[4].trp";
-connectAttr "L_Arm_IK_Ctrl.rpt" "L_Arm_IK_PV_GRP_parentConstraint1.tg[4].trt";
-connectAttr "L_Arm_IK_Ctrl.r" "L_Arm_IK_PV_GRP_parentConstraint1.tg[4].tr";
-connectAttr "L_Arm_IK_Ctrl.ro" "L_Arm_IK_PV_GRP_parentConstraint1.tg[4].tro";
-connectAttr "L_Arm_IK_Ctrl.s" "L_Arm_IK_PV_GRP_parentConstraint1.tg[4].ts";
-connectAttr "L_Arm_IK_Ctrl.pm" "L_Arm_IK_PV_GRP_parentConstraint1.tg[4].tpm";
-connectAttr "L_Arm_IK_PV_GRP_parentConstraint1.w4" "L_Arm_IK_PV_GRP_parentConstraint1.tg[4].tw"
+connectAttr "Bear_EnemieRN.phl[50]" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[2].tro"
 		;
-connectAttr "L_Arm_IK_PV_GRP_parentConstraint1_WorldTransform_CtrlW0.o" "L_Arm_IK_PV_GRP_parentConstraint1.w0"
+connectAttr "Bear_EnemieRN.phl[51]" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[2].tro"
 		;
-connectAttr "L_Arm_IK_PV_GRP_parentConstraint1_Cog_CtrlW1.o" "L_Arm_IK_PV_GRP_parentConstraint1.w1"
+connectAttr "Bear_EnemieRN.phl[52]" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[2].tro"
 		;
-connectAttr "L_Arm_IK_PV_GRP_parentConstraint1_GeoW2.o" "L_Arm_IK_PV_GRP_parentConstraint1.w2"
+connectAttr "Bear_EnemieRN.phl[53]" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[2].tro"
 		;
-connectAttr "L_Arm_IK_PV_GRP_parentConstraint1_L_Arm_Clav_CtrlW3.o" "L_Arm_IK_PV_GRP_parentConstraint1.w3"
+connectAttr "Bear_EnemieRN.phl[54]" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[2].tro"
 		;
-connectAttr "L_Arm_IK_PV_GRP_parentConstraint1_L_Arm_IK_CtrlW4.o" "L_Arm_IK_PV_GRP_parentConstraint1.w4"
+connectAttr "Bear_EnemieRN.phl[55]" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[2].tro"
 		;
-connectAttr "L_Arm_IK_PV_GRP.pim" "L_Arm_IK_PV_GRP_scaleConstraint1.cpim";
-connectAttr "WorldTransform_Ctrl.s" "L_Arm_IK_PV_GRP_scaleConstraint1.tg[0].ts";
-connectAttr "WorldTransform_Ctrl.pm" "L_Arm_IK_PV_GRP_scaleConstraint1.tg[0].tpm"
+connectAttr "Bear_EnemieRN.phl[56]" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[2].tro"
 		;
-connectAttr "L_Arm_IK_PV_GRP_scaleConstraint1.w0" "L_Arm_IK_PV_GRP_scaleConstraint1.tg[0].tw"
+connectAttr "Bear_EnemieRN.phl[57]" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[2].tro"
 		;
-connectAttr "Cog_Ctrl.s" "L_Arm_IK_PV_GRP_scaleConstraint1.tg[1].ts";
-connectAttr "Cog_Ctrl.pm" "L_Arm_IK_PV_GRP_scaleConstraint1.tg[1].tpm";
-connectAttr "L_Arm_IK_PV_GRP_scaleConstraint1.w1" "L_Arm_IK_PV_GRP_scaleConstraint1.tg[1].tw"
+connectAttr "Bear_EnemieRN.phl[58]" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[2].tro"
 		;
-connectAttr "Geo.s" "L_Arm_IK_PV_GRP_scaleConstraint1.tg[2].ts";
-connectAttr "Geo.pm" "L_Arm_IK_PV_GRP_scaleConstraint1.tg[2].tpm";
-connectAttr "L_Arm_IK_PV_GRP_scaleConstraint1.w2" "L_Arm_IK_PV_GRP_scaleConstraint1.tg[2].tw"
+connectAttr "Bear_EnemieRN.phl[59]" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[2].tro"
 		;
-connectAttr "L_Arm_Clav_Ctrl.s" "L_Arm_IK_PV_GRP_scaleConstraint1.tg[3].ts";
-connectAttr "L_Arm_Clav_Ctrl.pm" "L_Arm_IK_PV_GRP_scaleConstraint1.tg[3].tpm";
-connectAttr "L_Arm_IK_PV_GRP_scaleConstraint1.w3" "L_Arm_IK_PV_GRP_scaleConstraint1.tg[3].tw"
+connectAttr "Bear_EnemieRN.phl[60]" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[2].tro"
 		;
-connectAttr "L_Arm_IK_Ctrl.s" "L_Arm_IK_PV_GRP_scaleConstraint1.tg[4].ts";
-connectAttr "L_Arm_IK_Ctrl.pm" "L_Arm_IK_PV_GRP_scaleConstraint1.tg[4].tpm";
-connectAttr "L_Arm_IK_PV_GRP_scaleConstraint1.w4" "L_Arm_IK_PV_GRP_scaleConstraint1.tg[4].tw"
+connectAttr "Bear_EnemieRN.phl[61]" "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1.tg[2].ts"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP.ro" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.cro"
+connectAttr "Bear_EnemieRN.phl[62]" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[2].ts"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP.pim" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.cpim"
+connectAttr "Bear_EnemieRN.phl[63]" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[2].ts"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP.rp" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.crp"
+connectAttr "Bear_EnemieRN.phl[64]" "L_Arm_IK_CTRL_GRP_scaleConstraint1.tg[2].ts"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP.rpt" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.crt"
+connectAttr "Bear_EnemieRN.phl[65]" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[2].ts"
 		;
-connectAttr "WorldTransform_Ctrl.t" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[0].tt"
+connectAttr "Bear_EnemieRN.phl[66]" "L_Arm_PV_CTRL_GRP_scaleConstraint1.tg[2].ts"
 		;
-connectAttr "WorldTransform_Ctrl.rp" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[0].trp"
+connectAttr "Bear_EnemieRN.phl[67]" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[2].ts"
 		;
-connectAttr "WorldTransform_Ctrl.rpt" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[0].trt"
+connectAttr "Bear_EnemieRN.phl[68]" "R_Arm_PV_CTRL_GRP_scaleConstraint1.tg[2].ts"
 		;
-connectAttr "WorldTransform_Ctrl.r" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[0].tr"
+connectAttr "Bear_EnemieRN.phl[69]" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[2].ts"
 		;
-connectAttr "WorldTransform_Ctrl.ro" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[0].tro"
+connectAttr "Bear_EnemieRN.phl[70]" "R_Arm_IK_CTRL_GRP_scaleConstraint1.tg[2].ts"
 		;
-connectAttr "WorldTransform_Ctrl.s" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[0].ts"
+connectAttr "Bear_EnemieRN.phl[71]" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[2].ts"
 		;
-connectAttr "WorldTransform_Ctrl.pm" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[0].tpm"
+connectAttr "Bear_EnemieRN.phl[72]" "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1.tg[2].ts"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.w0" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[0].tw"
+connectAttr "Bear_EnemieRN.phl[73]" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[2].ts"
 		;
-connectAttr "Cog_Ctrl.t" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[1].tt";
-connectAttr "Cog_Ctrl.rp" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[1].trp";
-connectAttr "Cog_Ctrl.rpt" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[1].trt";
-connectAttr "Cog_Ctrl.r" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[1].tr";
-connectAttr "Cog_Ctrl.ro" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[1].tro";
-connectAttr "Cog_Ctrl.s" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[1].ts";
-connectAttr "Cog_Ctrl.pm" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[1].tpm";
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.w1" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[1].tw"
+connectAttr "Bear_EnemieRN.phl[74]" "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1.tg[2].ts"
 		;
-connectAttr "Geo.t" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[2].tt";
-connectAttr "Geo.rp" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[2].trp";
-connectAttr "Geo.rpt" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[2].trt";
-connectAttr "Geo.r" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[2].tr";
-connectAttr "Geo.ro" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[2].tro";
-connectAttr "Geo.s" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[2].ts";
-connectAttr "Geo.pm" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[2].tpm";
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.w2" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[2].tw"
+connectAttr "Bear_EnemieRN.phl[75]" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[2].ts"
 		;
-connectAttr "L_Arm_Clav_Ctrl.t" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[3].tt"
+connectAttr "Bear_EnemieRN.phl[76]" "L_Leg_IK_CTRL_GRP_scaleConstraint1.tg[2].ts"
 		;
-connectAttr "L_Arm_Clav_Ctrl.rp" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[3].trp"
+connectAttr "Bear_EnemieRN.phl[77]" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[2].ts"
 		;
-connectAttr "L_Arm_Clav_Ctrl.rpt" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[3].trt"
+connectAttr "Bear_EnemieRN.phl[78]" "L_Leg_PV_CTRL_GRP_scaleConstraint1.tg[2].ts"
 		;
-connectAttr "L_Arm_Clav_Ctrl.r" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[3].tr"
+connectAttr "Bear_EnemieRN.phl[79]" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[2].ts"
 		;
-connectAttr "L_Arm_Clav_Ctrl.ro" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[3].tro"
+connectAttr "Bear_EnemieRN.phl[80]" "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1.tg[2].ts"
 		;
-connectAttr "L_Arm_Clav_Ctrl.s" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[3].ts"
+connectAttr "Bear_EnemieRN.phl[81]" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[2].ts"
 		;
-connectAttr "L_Arm_Clav_Ctrl.pm" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[3].tpm"
+connectAttr "Bear_EnemieRN.phl[82]" "R_Leg_IK_CTRL_GRP_scaleConstraint1.tg[2].ts"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.w3" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.tg[3].tw"
+connectAttr "Bear_EnemieRN.phl[83]" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[2].ts"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1_WorldTransform_CtrlW0.o" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.w0"
+connectAttr "Bear_EnemieRN.phl[84]" "R_Leg_PV_CTRL_GRP_scaleConstraint1.tg[2].ts"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1_Cog_CtrlW1.o" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.w1"
+connectAttr "Bear_EnemieRN.phl[85]" "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1.tg[2].tpm"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1_GeoW2.o" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.w2"
+connectAttr "Bear_EnemieRN.phl[86]" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[2].tpm"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1_L_Arm_Clav_CtrlW3.o" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.w3"
+connectAttr "Bear_EnemieRN.phl[87]" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[2].tpm"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP.pim" "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1.cpim"
+connectAttr "Bear_EnemieRN.phl[88]" "L_Arm_IK_CTRL_GRP_scaleConstraint1.tg[2].tpm"
 		;
-connectAttr "WorldTransform_Ctrl.s" "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1.tg[0].ts"
+connectAttr "Bear_EnemieRN.phl[89]" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[2].tpm"
 		;
-connectAttr "WorldTransform_Ctrl.pm" "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1.tg[0].tpm"
+connectAttr "Bear_EnemieRN.phl[90]" "L_Arm_PV_CTRL_GRP_scaleConstraint1.tg[2].tpm"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1.w0" "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1.tg[0].tw"
+connectAttr "Bear_EnemieRN.phl[91]" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[2].tpm"
 		;
-connectAttr "Cog_Ctrl.s" "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1.tg[1].ts";
-connectAttr "Cog_Ctrl.pm" "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1.tg[1].tpm";
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1.w1" "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1.tg[1].tw"
+connectAttr "Bear_EnemieRN.phl[92]" "R_Arm_PV_CTRL_GRP_scaleConstraint1.tg[2].tpm"
 		;
-connectAttr "Geo.s" "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1.tg[2].ts";
-connectAttr "Geo.pm" "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1.tg[2].tpm";
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1.w2" "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1.tg[2].tw"
+connectAttr "Bear_EnemieRN.phl[93]" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[2].tpm"
 		;
-connectAttr "L_Arm_Clav_Ctrl.s" "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1.tg[3].ts"
+connectAttr "Bear_EnemieRN.phl[94]" "R_Arm_IK_CTRL_GRP_scaleConstraint1.tg[2].tpm"
 		;
-connectAttr "L_Arm_Clav_Ctrl.pm" "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1.tg[3].tpm"
+connectAttr "Bear_EnemieRN.phl[95]" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[2].tpm"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1.w3" "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1.tg[3].tw"
+connectAttr "Bear_EnemieRN.phl[96]" "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1.tg[2].tpm"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1_WorldTransform_CtrlW0.o" "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1.w0"
+connectAttr "Bear_EnemieRN.phl[97]" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[2].tpm"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1_Cog_CtrlW1.o" "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1.w1"
+connectAttr "Bear_EnemieRN.phl[98]" "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1.tg[2].tpm"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1_GeoW2.o" "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1.w2"
+connectAttr "Bear_EnemieRN.phl[99]" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[2].tpm"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1_L_Arm_Clav_CtrlW3.o" "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1.w3"
+connectAttr "Bear_EnemieRN.phl[100]" "L_Leg_IK_CTRL_GRP_scaleConstraint1.tg[2].tpm"
 		;
-connectAttr "R_IKArm_Jnt1.msg" "R_Arm_ikHandle1.hsj";
-connectAttr "effector1.hp" "R_Arm_ikHandle1.hee";
-connectAttr "ikRPsolver.msg" "R_Arm_ikHandle1.hsv";
-connectAttr "R_Arm_ikHandle1_poleVectorConstraint1.ctx" "R_Arm_ikHandle1.pvx";
-connectAttr "R_Arm_ikHandle1_poleVectorConstraint1.cty" "R_Arm_ikHandle1.pvy";
-connectAttr "R_Arm_ikHandle1_poleVectorConstraint1.ctz" "R_Arm_ikHandle1.pvz";
-connectAttr "R_Arm_ikHandle1.pim" "R_Arm_ikHandle1_poleVectorConstraint1.cpim";
-connectAttr "R_IKArm_Jnt1.pm" "R_Arm_ikHandle1_poleVectorConstraint1.ps";
-connectAttr "R_IKArm_Jnt1.t" "R_Arm_ikHandle1_poleVectorConstraint1.crp";
-connectAttr "R_Arm_IK_PV_Ctrl.t" "R_Arm_ikHandle1_poleVectorConstraint1.tg[0].tt"
+connectAttr "Bear_EnemieRN.phl[101]" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[2].tpm"
 		;
-connectAttr "R_Arm_IK_PV_Ctrl.rp" "R_Arm_ikHandle1_poleVectorConstraint1.tg[0].trp"
+connectAttr "Bear_EnemieRN.phl[102]" "L_Leg_PV_CTRL_GRP_scaleConstraint1.tg[2].tpm"
 		;
-connectAttr "R_Arm_IK_PV_Ctrl.rpt" "R_Arm_ikHandle1_poleVectorConstraint1.tg[0].trt"
+connectAttr "Bear_EnemieRN.phl[103]" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[2].tpm"
 		;
-connectAttr "R_Arm_IK_PV_Ctrl.pm" "R_Arm_ikHandle1_poleVectorConstraint1.tg[0].tpm"
+connectAttr "Bear_EnemieRN.phl[104]" "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1.tg[2].tpm"
 		;
-connectAttr "R_Arm_ikHandle1_poleVectorConstraint1.w0" "R_Arm_ikHandle1_poleVectorConstraint1.tg[0].tw"
+connectAttr "Bear_EnemieRN.phl[105]" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[2].tpm"
 		;
-connectAttr "L_IKLeg_Jnt1.msg" "L_Leg_ikHandle4.hsj";
-connectAttr "effector4.hp" "L_Leg_ikHandle4.hee";
-connectAttr "ikRPsolver.msg" "L_Leg_ikHandle4.hsv";
-connectAttr "L_Leg_ikHandle4_poleVectorConstraint1.ctx" "L_Leg_ikHandle4.pvx";
-connectAttr "L_Leg_ikHandle4_poleVectorConstraint1.cty" "L_Leg_ikHandle4.pvy";
-connectAttr "L_Leg_ikHandle4_poleVectorConstraint1.ctz" "L_Leg_ikHandle4.pvz";
-connectAttr "L_Leg_ikHandle4.pim" "L_Leg_ikHandle4_poleVectorConstraint1.cpim";
-connectAttr "L_IKLeg_Jnt1.pm" "L_Leg_ikHandle4_poleVectorConstraint1.ps";
-connectAttr "L_IKLeg_Jnt1.t" "L_Leg_ikHandle4_poleVectorConstraint1.crp";
-connectAttr "L_Leg__IKPV_Ctrl.t" "L_Leg_ikHandle4_poleVectorConstraint1.tg[0].tt"
+connectAttr "Bear_EnemieRN.phl[106]" "R_Leg_IK_CTRL_GRP_scaleConstraint1.tg[2].tpm"
 		;
-connectAttr "L_Leg__IKPV_Ctrl.rp" "L_Leg_ikHandle4_poleVectorConstraint1.tg[0].trp"
+connectAttr "Bear_EnemieRN.phl[107]" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[2].tpm"
 		;
-connectAttr "L_Leg__IKPV_Ctrl.rpt" "L_Leg_ikHandle4_poleVectorConstraint1.tg[0].trt"
+connectAttr "Bear_EnemieRN.phl[108]" "R_Leg_PV_CTRL_GRP_scaleConstraint1.tg[2].tpm"
 		;
-connectAttr "L_Leg__IKPV_Ctrl.pm" "L_Leg_ikHandle4_poleVectorConstraint1.tg[0].tpm"
+connectAttr "groupId1.msg" "Bear_EnemieRN.phl[109]";
+connectAttr "Bear_ModelShapeDeformed.iog.og[1]" "Bear_EnemieRN.phl[110]";
+connectAttr "Bear_EnemieRN.phl[111]" "Bear_ModelShapeDeformed.iog.og[1].gco";
+connectAttr "groupId2.msg" "Bear_EnemieRN.phl[112]";
+connectAttr "Bear_ModelShapeDeformed.iog.og[2]" "Bear_EnemieRN.phl[113]";
+connectAttr "Bear_EnemieRN.phl[114]" "Bear_ModelShapeDeformed.iog.og[2].gco";
+connectAttr "groupId3.msg" "Bear_EnemieRN.phl[115]";
+connectAttr "Bear_ModelShapeDeformed.iog.og[3]" "Bear_EnemieRN.phl[116]";
+connectAttr "Bear_EnemieRN.phl[117]" "Bear_ModelShapeDeformed.iog.og[3].gco";
+connectAttr "groupId4.msg" "Bear_EnemieRN.phl[118]";
+connectAttr "Bear_ModelShapeDeformed.iog.og[4]" "Bear_EnemieRN.phl[119]";
+connectAttr "Bear_EnemieRN.phl[120]" "Bear_ModelShapeDeformed.iog.og[4].gco";
+connectAttr "Spine_Ctrl_GRP_1_parentConstraint1.ctx" "Spine_Ctrl_GRP_1.tx";
+connectAttr "Spine_Ctrl_GRP_1_parentConstraint1.cty" "Spine_Ctrl_GRP_1.ty";
+connectAttr "Spine_Ctrl_GRP_1_parentConstraint1.ctz" "Spine_Ctrl_GRP_1.tz";
+connectAttr "Spine_Ctrl_GRP_1_parentConstraint2.crx" "Spine_Ctrl_GRP_1.rx";
+connectAttr "Spine_Ctrl_GRP_1_parentConstraint2.cry" "Spine_Ctrl_GRP_1.ry";
+connectAttr "Spine_Ctrl_GRP_1_parentConstraint2.crz" "Spine_Ctrl_GRP_1.rz";
+connectAttr "Spine_Ctrl_GRP_1_scaleConstraint1.csx" "Spine_Ctrl_GRP_1.sx";
+connectAttr "Spine_Ctrl_GRP_1_scaleConstraint1.csy" "Spine_Ctrl_GRP_1.sy";
+connectAttr "Spine_Ctrl_GRP_1_scaleConstraint1.csz" "Spine_Ctrl_GRP_1.sz";
+connectAttr "WorldTransform_Ctrl.L_Arm_IKFK" "L_Arm_Ctrl_GRP_1_FK.v";
+connectAttr "L_Arm_KFK_Reverse.ox" "L_Arm_IK_Ctrl_GRP.v";
+connectAttr "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.ctx" "L_Arm_IK_Base_CTRL_GRP.tx"
 		;
-connectAttr "L_Leg_ikHandle4_poleVectorConstraint1.w0" "L_Leg_ikHandle4_poleVectorConstraint1.tg[0].tw"
+connectAttr "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.cty" "L_Arm_IK_Base_CTRL_GRP.ty"
 		;
-connectAttr "R_IKLeg_Jnt1.msg" "R_Leg_ikHandle3.hsj";
-connectAttr "effector3.hp" "R_Leg_ikHandle3.hee";
-connectAttr "ikRPsolver.msg" "R_Leg_ikHandle3.hsv";
-connectAttr "ikHandle3_poleVectorConstraint1.ctx" "R_Leg_ikHandle3.pvx";
-connectAttr "ikHandle3_poleVectorConstraint1.cty" "R_Leg_ikHandle3.pvy";
-connectAttr "ikHandle3_poleVectorConstraint1.ctz" "R_Leg_ikHandle3.pvz";
-connectAttr "R_Leg_ikHandle3.pim" "ikHandle3_poleVectorConstraint1.cpim";
-connectAttr "R_IKLeg_Jnt1.pm" "ikHandle3_poleVectorConstraint1.ps";
-connectAttr "R_IKLeg_Jnt1.t" "ikHandle3_poleVectorConstraint1.crp";
-connectAttr "R_Leg_IK_PV_Ctrl.t" "ikHandle3_poleVectorConstraint1.tg[0].tt";
-connectAttr "R_Leg_IK_PV_Ctrl.rp" "ikHandle3_poleVectorConstraint1.tg[0].trp";
-connectAttr "R_Leg_IK_PV_Ctrl.rpt" "ikHandle3_poleVectorConstraint1.tg[0].trt";
-connectAttr "R_Leg_IK_PV_Ctrl.pm" "ikHandle3_poleVectorConstraint1.tg[0].tpm";
-connectAttr "ikHandle3_poleVectorConstraint1.w0" "ikHandle3_poleVectorConstraint1.tg[0].tw"
+connectAttr "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.ctz" "L_Arm_IK_Base_CTRL_GRP.tz"
+		;
+connectAttr "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.crx" "L_Arm_IK_Base_CTRL_GRP.rx"
+		;
+connectAttr "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.cry" "L_Arm_IK_Base_CTRL_GRP.ry"
+		;
+connectAttr "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.crz" "L_Arm_IK_Base_CTRL_GRP.rz"
+		;
+connectAttr "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1.csx" "L_Arm_IK_Base_CTRL_GRP.sx"
+		;
+connectAttr "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1.csy" "L_Arm_IK_Base_CTRL_GRP.sy"
+		;
+connectAttr "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1.csz" "L_Arm_IK_Base_CTRL_GRP.sz"
+		;
+connectAttr "makeNurbCircle1.oc" "L_Arm_IK_Base_CTRLShape.cr";
+connectAttr "WorldTransform_Ctrl.t" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[0].tt"
+		;
+connectAttr "WorldTransform_Ctrl.rp" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[0].trp"
+		;
+connectAttr "WorldTransform_Ctrl.rpt" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[0].trt"
+		;
+connectAttr "WorldTransform_Ctrl.r" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[0].tr"
+		;
+connectAttr "WorldTransform_Ctrl.ro" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[0].tro"
+		;
+connectAttr "WorldTransform_Ctrl.s" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[0].ts"
+		;
+connectAttr "WorldTransform_Ctrl.pm" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[0].tpm"
+		;
+connectAttr "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.w0" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[0].tw"
+		;
+connectAttr "Cog_Ctrl.t" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[1].tt";
+connectAttr "Cog_Ctrl.rp" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[1].trp";
+connectAttr "Cog_Ctrl.rpt" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[1].trt";
+connectAttr "Cog_Ctrl.r" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[1].tr";
+connectAttr "Cog_Ctrl.ro" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[1].tro";
+connectAttr "Cog_Ctrl.s" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[1].ts";
+connectAttr "Cog_Ctrl.pm" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[1].tpm";
+connectAttr "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.w1" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[1].tw"
+		;
+connectAttr "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.w2" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[2].tw"
+		;
+connectAttr "L_Arm_Clav_Ctrl.t" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[3].tt"
+		;
+connectAttr "L_Arm_Clav_Ctrl.rp" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[3].trp"
+		;
+connectAttr "L_Arm_Clav_Ctrl.rpt" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[3].trt"
+		;
+connectAttr "L_Arm_Clav_Ctrl.r" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[3].tr"
+		;
+connectAttr "L_Arm_Clav_Ctrl.ro" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[3].tro"
+		;
+connectAttr "L_Arm_Clav_Ctrl.s" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[3].ts"
+		;
+connectAttr "L_Arm_Clav_Ctrl.pm" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[3].tpm"
+		;
+connectAttr "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.w3" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[3].tw"
+		;
+connectAttr "L_Arm_IK_Base_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0.o" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.w0"
+		;
+connectAttr "L_Arm_IK_Base_CTRL_GRP_parentConstraint1_Cog_CtrlW1.o" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.w1"
+		;
+connectAttr "L_Arm_IK_Base_CTRL_GRP_parentConstraint1_Bear_ModelW2.o" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.w2"
+		;
+connectAttr "L_Arm_IK_Base_CTRL_GRP_parentConstraint1_L_Arm_Clav_CtrlW3.o" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.w3"
+		;
+connectAttr "L_Arm_IK_Base_CTRL_GRP.ro" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.cro"
+		;
+connectAttr "L_Arm_IK_Base_CTRL_GRP.pim" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.cpim"
+		;
+connectAttr "L_Arm_IK_Base_CTRL_GRP.rp" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.crp"
+		;
+connectAttr "L_Arm_IK_Base_CTRL_GRP.rpt" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1.crt"
+		;
+connectAttr "WorldTransform_Ctrl.s" "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1.tg[0].ts"
+		;
+connectAttr "WorldTransform_Ctrl.pm" "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1.tg[0].tpm"
+		;
+connectAttr "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1.w0" "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "Cog_Ctrl.s" "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1.tg[1].ts";
+connectAttr "Cog_Ctrl.pm" "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1.tg[1].tpm";
+connectAttr "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1.w1" "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1.tg[1].tw"
+		;
+connectAttr "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1.w2" "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1.tg[2].tw"
+		;
+connectAttr "L_Arm_Clav_Ctrl.s" "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1.tg[3].ts"
+		;
+connectAttr "L_Arm_Clav_Ctrl.pm" "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1.tg[3].tpm"
+		;
+connectAttr "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1.w3" "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1.tg[3].tw"
+		;
+connectAttr "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0.o" "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1.w0"
+		;
+connectAttr "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1_Cog_CtrlW1.o" "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1.w1"
+		;
+connectAttr "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1_Bear_ModelW2.o" "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1.w2"
+		;
+connectAttr "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1_L_Arm_Clav_CtrlW3.o" "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1.w3"
+		;
+connectAttr "L_Arm_IK_Base_CTRL_GRP.pim" "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1.cpim"
+		;
+connectAttr "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1_offsetX.o" "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1.ox"
+		;
+connectAttr "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1_offsetY.o" "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1.oy"
+		;
+connectAttr "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1_offsetZ.o" "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1.oz"
+		;
+connectAttr "L_Arm_IK_CTRL_GRP_parentConstraint1.ctx" "L_Arm_IK_CTRL_GRP.tx";
+connectAttr "L_Arm_IK_CTRL_GRP_parentConstraint1.cty" "L_Arm_IK_CTRL_GRP.ty";
+connectAttr "L_Arm_IK_CTRL_GRP_parentConstraint1.ctz" "L_Arm_IK_CTRL_GRP.tz";
+connectAttr "L_Arm_IK_CTRL_GRP_parentConstraint1.crx" "L_Arm_IK_CTRL_GRP.rx";
+connectAttr "L_Arm_IK_CTRL_GRP_parentConstraint1.cry" "L_Arm_IK_CTRL_GRP.ry";
+connectAttr "L_Arm_IK_CTRL_GRP_parentConstraint1.crz" "L_Arm_IK_CTRL_GRP.rz";
+connectAttr "L_Arm_IK_CTRL_GRP_scaleConstraint1.csx" "L_Arm_IK_CTRL_GRP.sx";
+connectAttr "L_Arm_IK_CTRL_GRP_scaleConstraint1.csy" "L_Arm_IK_CTRL_GRP.sy";
+connectAttr "L_Arm_IK_CTRL_GRP_scaleConstraint1.csz" "L_Arm_IK_CTRL_GRP.sz";
+connectAttr "L_IKArm_Jnt1.msg" "ikHandle1.hsj";
+connectAttr "effector1.hp" "ikHandle1.hee";
+connectAttr "ikRPsolver.msg" "ikHandle1.hsv";
+connectAttr "ikHandle1_poleVectorConstraint1.ctx" "ikHandle1.pvx";
+connectAttr "ikHandle1_poleVectorConstraint1.cty" "ikHandle1.pvy";
+connectAttr "ikHandle1_poleVectorConstraint1.ctz" "ikHandle1.pvz";
+connectAttr "ikHandle1.pim" "ikHandle1_poleVectorConstraint1.cpim";
+connectAttr "L_IKArm_Jnt1.pm" "ikHandle1_poleVectorConstraint1.ps";
+connectAttr "L_IKArm_Jnt1.t" "ikHandle1_poleVectorConstraint1.crp";
+connectAttr "L_Arm_PV_CTRL.t" "ikHandle1_poleVectorConstraint1.tg[0].tt";
+connectAttr "L_Arm_PV_CTRL.rp" "ikHandle1_poleVectorConstraint1.tg[0].trp";
+connectAttr "L_Arm_PV_CTRL.rpt" "ikHandle1_poleVectorConstraint1.tg[0].trt";
+connectAttr "L_Arm_PV_CTRL.pm" "ikHandle1_poleVectorConstraint1.tg[0].tpm";
+connectAttr "ikHandle1_poleVectorConstraint1.w0" "ikHandle1_poleVectorConstraint1.tg[0].tw"
+		;
+connectAttr "WorldTransform_Ctrl.t" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[0].tt"
+		;
+connectAttr "WorldTransform_Ctrl.rp" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[0].trp"
+		;
+connectAttr "WorldTransform_Ctrl.rpt" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[0].trt"
+		;
+connectAttr "WorldTransform_Ctrl.r" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[0].tr"
+		;
+connectAttr "WorldTransform_Ctrl.ro" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[0].tro"
+		;
+connectAttr "WorldTransform_Ctrl.s" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[0].ts"
+		;
+connectAttr "WorldTransform_Ctrl.pm" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[0].tpm"
+		;
+connectAttr "L_Arm_IK_CTRL_GRP_parentConstraint1.w0" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[0].tw"
+		;
+connectAttr "Cog_Ctrl.t" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[1].tt";
+connectAttr "Cog_Ctrl.rp" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[1].trp";
+connectAttr "Cog_Ctrl.rpt" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[1].trt";
+connectAttr "Cog_Ctrl.r" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[1].tr";
+connectAttr "Cog_Ctrl.ro" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[1].tro";
+connectAttr "Cog_Ctrl.s" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[1].ts";
+connectAttr "Cog_Ctrl.pm" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[1].tpm";
+connectAttr "L_Arm_IK_CTRL_GRP_parentConstraint1.w1" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[1].tw"
+		;
+connectAttr "L_Arm_IK_CTRL_GRP_parentConstraint1.w2" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[2].tw"
+		;
+connectAttr "L_Arm_Clav_Ctrl.t" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[3].tt";
+connectAttr "L_Arm_Clav_Ctrl.rp" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[3].trp"
+		;
+connectAttr "L_Arm_Clav_Ctrl.rpt" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[3].trt"
+		;
+connectAttr "L_Arm_Clav_Ctrl.r" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[3].tr";
+connectAttr "L_Arm_Clav_Ctrl.ro" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[3].tro"
+		;
+connectAttr "L_Arm_Clav_Ctrl.s" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[3].ts";
+connectAttr "L_Arm_Clav_Ctrl.pm" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[3].tpm"
+		;
+connectAttr "L_Arm_IK_CTRL_GRP_parentConstraint1.w3" "L_Arm_IK_CTRL_GRP_parentConstraint1.tg[3].tw"
+		;
+connectAttr "L_Arm_IK_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0.o" "L_Arm_IK_CTRL_GRP_parentConstraint1.w0"
+		;
+connectAttr "L_Arm_IK_CTRL_GRP_parentConstraint1_Cog_CtrlW1.o" "L_Arm_IK_CTRL_GRP_parentConstraint1.w1"
+		;
+connectAttr "L_Arm_IK_CTRL_GRP_parentConstraint1_Bear_ModelW2.o" "L_Arm_IK_CTRL_GRP_parentConstraint1.w2"
+		;
+connectAttr "L_Arm_IK_CTRL_GRP_parentConstraint1_L_Arm_Clav_CtrlW3.o" "L_Arm_IK_CTRL_GRP_parentConstraint1.w3"
+		;
+connectAttr "L_Arm_IK_CTRL_GRP.ro" "L_Arm_IK_CTRL_GRP_parentConstraint1.cro";
+connectAttr "L_Arm_IK_CTRL_GRP.pim" "L_Arm_IK_CTRL_GRP_parentConstraint1.cpim";
+connectAttr "L_Arm_IK_CTRL_GRP.rp" "L_Arm_IK_CTRL_GRP_parentConstraint1.crp";
+connectAttr "L_Arm_IK_CTRL_GRP.rpt" "L_Arm_IK_CTRL_GRP_parentConstraint1.crt";
+connectAttr "WorldTransform_Ctrl.s" "L_Arm_IK_CTRL_GRP_scaleConstraint1.tg[0].ts"
+		;
+connectAttr "WorldTransform_Ctrl.pm" "L_Arm_IK_CTRL_GRP_scaleConstraint1.tg[0].tpm"
+		;
+connectAttr "L_Arm_IK_CTRL_GRP_scaleConstraint1.w0" "L_Arm_IK_CTRL_GRP_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "Cog_Ctrl.s" "L_Arm_IK_CTRL_GRP_scaleConstraint1.tg[1].ts";
+connectAttr "Cog_Ctrl.pm" "L_Arm_IK_CTRL_GRP_scaleConstraint1.tg[1].tpm";
+connectAttr "L_Arm_IK_CTRL_GRP_scaleConstraint1.w1" "L_Arm_IK_CTRL_GRP_scaleConstraint1.tg[1].tw"
+		;
+connectAttr "L_Arm_IK_CTRL_GRP_scaleConstraint1.w2" "L_Arm_IK_CTRL_GRP_scaleConstraint1.tg[2].tw"
+		;
+connectAttr "L_Arm_Clav_Ctrl.s" "L_Arm_IK_CTRL_GRP_scaleConstraint1.tg[3].ts";
+connectAttr "L_Arm_Clav_Ctrl.pm" "L_Arm_IK_CTRL_GRP_scaleConstraint1.tg[3].tpm";
+connectAttr "L_Arm_IK_CTRL_GRP_scaleConstraint1.w3" "L_Arm_IK_CTRL_GRP_scaleConstraint1.tg[3].tw"
+		;
+connectAttr "L_Arm_IK_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0.o" "L_Arm_IK_CTRL_GRP_scaleConstraint1.w0"
+		;
+connectAttr "L_Arm_IK_CTRL_GRP_scaleConstraint1_Cog_CtrlW1.o" "L_Arm_IK_CTRL_GRP_scaleConstraint1.w1"
+		;
+connectAttr "L_Arm_IK_CTRL_GRP_scaleConstraint1_Bear_ModelW2.o" "L_Arm_IK_CTRL_GRP_scaleConstraint1.w2"
+		;
+connectAttr "L_Arm_IK_CTRL_GRP_scaleConstraint1_L_Arm_Clav_CtrlW3.o" "L_Arm_IK_CTRL_GRP_scaleConstraint1.w3"
+		;
+connectAttr "L_Arm_IK_CTRL_GRP.pim" "L_Arm_IK_CTRL_GRP_scaleConstraint1.cpim";
+connectAttr "L_Arm_IK_CTRL_GRP_scaleConstraint1_offsetX.o" "L_Arm_IK_CTRL_GRP_scaleConstraint1.ox"
+		;
+connectAttr "L_Arm_IK_CTRL_GRP_scaleConstraint1_offsetY.o" "L_Arm_IK_CTRL_GRP_scaleConstraint1.oy"
+		;
+connectAttr "L_Arm_IK_CTRL_GRP_scaleConstraint1_offsetZ.o" "L_Arm_IK_CTRL_GRP_scaleConstraint1.oz"
+		;
+connectAttr "L_Arm_PV_CTRL_GRP_parentConstraint1.ctx" "L_Arm_PV_CTRL_GRP.tx";
+connectAttr "L_Arm_PV_CTRL_GRP_parentConstraint1.cty" "L_Arm_PV_CTRL_GRP.ty";
+connectAttr "L_Arm_PV_CTRL_GRP_parentConstraint1.ctz" "L_Arm_PV_CTRL_GRP.tz";
+connectAttr "L_Arm_PV_CTRL_GRP_parentConstraint1.crx" "L_Arm_PV_CTRL_GRP.rx";
+connectAttr "L_Arm_PV_CTRL_GRP_parentConstraint1.cry" "L_Arm_PV_CTRL_GRP.ry";
+connectAttr "L_Arm_PV_CTRL_GRP_parentConstraint1.crz" "L_Arm_PV_CTRL_GRP.rz";
+connectAttr "L_Arm_PV_CTRL_GRP_scaleConstraint1.csx" "L_Arm_PV_CTRL_GRP.sx";
+connectAttr "L_Arm_PV_CTRL_GRP_scaleConstraint1.csy" "L_Arm_PV_CTRL_GRP.sy";
+connectAttr "L_Arm_PV_CTRL_GRP_scaleConstraint1.csz" "L_Arm_PV_CTRL_GRP.sz";
+connectAttr "WorldTransform_Ctrl.t" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[0].tt"
+		;
+connectAttr "WorldTransform_Ctrl.rp" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[0].trp"
+		;
+connectAttr "WorldTransform_Ctrl.rpt" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[0].trt"
+		;
+connectAttr "WorldTransform_Ctrl.r" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[0].tr"
+		;
+connectAttr "WorldTransform_Ctrl.ro" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[0].tro"
+		;
+connectAttr "WorldTransform_Ctrl.s" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[0].ts"
+		;
+connectAttr "WorldTransform_Ctrl.pm" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[0].tpm"
+		;
+connectAttr "L_Arm_PV_CTRL_GRP_parentConstraint1.w0" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[0].tw"
+		;
+connectAttr "Cog_Ctrl.t" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[1].tt";
+connectAttr "Cog_Ctrl.rp" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[1].trp";
+connectAttr "Cog_Ctrl.rpt" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[1].trt";
+connectAttr "Cog_Ctrl.r" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[1].tr";
+connectAttr "Cog_Ctrl.ro" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[1].tro";
+connectAttr "Cog_Ctrl.s" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[1].ts";
+connectAttr "Cog_Ctrl.pm" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[1].tpm";
+connectAttr "L_Arm_PV_CTRL_GRP_parentConstraint1.w1" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[1].tw"
+		;
+connectAttr "L_Arm_PV_CTRL_GRP_parentConstraint1.w2" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[2].tw"
+		;
+connectAttr "L_Arm_Clav_Ctrl.t" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[3].tt";
+connectAttr "L_Arm_Clav_Ctrl.rp" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[3].trp"
+		;
+connectAttr "L_Arm_Clav_Ctrl.rpt" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[3].trt"
+		;
+connectAttr "L_Arm_Clav_Ctrl.r" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[3].tr";
+connectAttr "L_Arm_Clav_Ctrl.ro" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[3].tro"
+		;
+connectAttr "L_Arm_Clav_Ctrl.s" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[3].ts";
+connectAttr "L_Arm_Clav_Ctrl.pm" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[3].tpm"
+		;
+connectAttr "L_Arm_PV_CTRL_GRP_parentConstraint1.w3" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[3].tw"
+		;
+connectAttr "L_Arm_IK_CTRL.t" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[4].tt";
+connectAttr "L_Arm_IK_CTRL.rp" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[4].trp";
+connectAttr "L_Arm_IK_CTRL.rpt" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[4].trt";
+connectAttr "L_Arm_IK_CTRL.r" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[4].tr";
+connectAttr "L_Arm_IK_CTRL.ro" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[4].tro";
+connectAttr "L_Arm_IK_CTRL.s" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[4].ts";
+connectAttr "L_Arm_IK_CTRL.pm" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[4].tpm";
+connectAttr "L_Arm_PV_CTRL_GRP_parentConstraint1.w4" "L_Arm_PV_CTRL_GRP_parentConstraint1.tg[4].tw"
+		;
+connectAttr "L_Arm_PV_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0.o" "L_Arm_PV_CTRL_GRP_parentConstraint1.w0"
+		;
+connectAttr "L_Arm_PV_CTRL_GRP_parentConstraint1_Cog_CtrlW1.o" "L_Arm_PV_CTRL_GRP_parentConstraint1.w1"
+		;
+connectAttr "L_Arm_PV_CTRL_GRP_parentConstraint1_Bear_ModelW2.o" "L_Arm_PV_CTRL_GRP_parentConstraint1.w2"
+		;
+connectAttr "L_Arm_PV_CTRL_GRP_parentConstraint1_L_Arm_Clav_CtrlW3.o" "L_Arm_PV_CTRL_GRP_parentConstraint1.w3"
+		;
+connectAttr "L_Arm_PV_CTRL_GRP_parentConstraint1_L_Arm_IK_CTRLW4.o" "L_Arm_PV_CTRL_GRP_parentConstraint1.w4"
+		;
+connectAttr "L_Arm_PV_CTRL_GRP.ro" "L_Arm_PV_CTRL_GRP_parentConstraint1.cro";
+connectAttr "L_Arm_PV_CTRL_GRP.pim" "L_Arm_PV_CTRL_GRP_parentConstraint1.cpim";
+connectAttr "L_Arm_PV_CTRL_GRP.rp" "L_Arm_PV_CTRL_GRP_parentConstraint1.crp";
+connectAttr "L_Arm_PV_CTRL_GRP.rpt" "L_Arm_PV_CTRL_GRP_parentConstraint1.crt";
+connectAttr "WorldTransform_Ctrl.s" "L_Arm_PV_CTRL_GRP_scaleConstraint1.tg[0].ts"
+		;
+connectAttr "WorldTransform_Ctrl.pm" "L_Arm_PV_CTRL_GRP_scaleConstraint1.tg[0].tpm"
+		;
+connectAttr "L_Arm_PV_CTRL_GRP_scaleConstraint1.w0" "L_Arm_PV_CTRL_GRP_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "Cog_Ctrl.s" "L_Arm_PV_CTRL_GRP_scaleConstraint1.tg[1].ts";
+connectAttr "Cog_Ctrl.pm" "L_Arm_PV_CTRL_GRP_scaleConstraint1.tg[1].tpm";
+connectAttr "L_Arm_PV_CTRL_GRP_scaleConstraint1.w1" "L_Arm_PV_CTRL_GRP_scaleConstraint1.tg[1].tw"
+		;
+connectAttr "L_Arm_PV_CTRL_GRP_scaleConstraint1.w2" "L_Arm_PV_CTRL_GRP_scaleConstraint1.tg[2].tw"
+		;
+connectAttr "L_Arm_Clav_Ctrl.s" "L_Arm_PV_CTRL_GRP_scaleConstraint1.tg[3].ts";
+connectAttr "L_Arm_Clav_Ctrl.pm" "L_Arm_PV_CTRL_GRP_scaleConstraint1.tg[3].tpm";
+connectAttr "L_Arm_PV_CTRL_GRP_scaleConstraint1.w3" "L_Arm_PV_CTRL_GRP_scaleConstraint1.tg[3].tw"
+		;
+connectAttr "L_Arm_IK_CTRL.s" "L_Arm_PV_CTRL_GRP_scaleConstraint1.tg[4].ts";
+connectAttr "L_Arm_IK_CTRL.pm" "L_Arm_PV_CTRL_GRP_scaleConstraint1.tg[4].tpm";
+connectAttr "L_Arm_PV_CTRL_GRP_scaleConstraint1.w4" "L_Arm_PV_CTRL_GRP_scaleConstraint1.tg[4].tw"
+		;
+connectAttr "L_Arm_PV_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0.o" "L_Arm_PV_CTRL_GRP_scaleConstraint1.w0"
+		;
+connectAttr "L_Arm_PV_CTRL_GRP_scaleConstraint1_Cog_CtrlW1.o" "L_Arm_PV_CTRL_GRP_scaleConstraint1.w1"
+		;
+connectAttr "L_Arm_PV_CTRL_GRP_scaleConstraint1_Bear_ModelW2.o" "L_Arm_PV_CTRL_GRP_scaleConstraint1.w2"
+		;
+connectAttr "L_Arm_PV_CTRL_GRP_scaleConstraint1_L_Arm_Clav_CtrlW3.o" "L_Arm_PV_CTRL_GRP_scaleConstraint1.w3"
+		;
+connectAttr "L_Arm_PV_CTRL_GRP_scaleConstraint1_L_Arm_IK_CTRLW4.o" "L_Arm_PV_CTRL_GRP_scaleConstraint1.w4"
+		;
+connectAttr "L_Arm_PV_CTRL_GRP.pim" "L_Arm_PV_CTRL_GRP_scaleConstraint1.cpim";
+connectAttr "L_Arm_PV_CTRL_GRP_scaleConstraint1_offsetX.o" "L_Arm_PV_CTRL_GRP_scaleConstraint1.ox"
+		;
+connectAttr "L_Arm_PV_CTRL_GRP_scaleConstraint1_offsetY.o" "L_Arm_PV_CTRL_GRP_scaleConstraint1.oy"
+		;
+connectAttr "L_Arm_PV_CTRL_GRP_scaleConstraint1_offsetZ.o" "L_Arm_PV_CTRL_GRP_scaleConstraint1.oz"
+		;
+connectAttr "WorldTransform_Ctrl.RArmIKFK" "R_Arm_1_Ctrl_GRP_FK.v";
+connectAttr "reverse1.ox" "R_Arm_IK_Ctrl_GRP.v";
+connectAttr "R_Arm_PV_CTRL_GRP_parentConstraint1.ctx" "R_Arm_PV_CTRL_GRP.tx";
+connectAttr "R_Arm_PV_CTRL_GRP_parentConstraint1.cty" "R_Arm_PV_CTRL_GRP.ty";
+connectAttr "R_Arm_PV_CTRL_GRP_parentConstraint1.ctz" "R_Arm_PV_CTRL_GRP.tz";
+connectAttr "R_Arm_PV_CTRL_GRP_parentConstraint1.crx" "R_Arm_PV_CTRL_GRP.rx";
+connectAttr "R_Arm_PV_CTRL_GRP_parentConstraint1.cry" "R_Arm_PV_CTRL_GRP.ry";
+connectAttr "R_Arm_PV_CTRL_GRP_parentConstraint1.crz" "R_Arm_PV_CTRL_GRP.rz";
+connectAttr "R_Arm_PV_CTRL_GRP_scaleConstraint1.csx" "R_Arm_PV_CTRL_GRP.sx";
+connectAttr "R_Arm_PV_CTRL_GRP_scaleConstraint1.csy" "R_Arm_PV_CTRL_GRP.sy";
+connectAttr "R_Arm_PV_CTRL_GRP_scaleConstraint1.csz" "R_Arm_PV_CTRL_GRP.sz";
+connectAttr "WorldTransform_Ctrl.t" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[0].tt"
+		;
+connectAttr "WorldTransform_Ctrl.rp" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[0].trp"
+		;
+connectAttr "WorldTransform_Ctrl.rpt" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[0].trt"
+		;
+connectAttr "WorldTransform_Ctrl.r" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[0].tr"
+		;
+connectAttr "WorldTransform_Ctrl.ro" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[0].tro"
+		;
+connectAttr "WorldTransform_Ctrl.s" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[0].ts"
+		;
+connectAttr "WorldTransform_Ctrl.pm" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[0].tpm"
+		;
+connectAttr "R_Arm_PV_CTRL_GRP_parentConstraint1.w0" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[0].tw"
+		;
+connectAttr "Cog_Ctrl.t" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[1].tt";
+connectAttr "Cog_Ctrl.rp" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[1].trp";
+connectAttr "Cog_Ctrl.rpt" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[1].trt";
+connectAttr "Cog_Ctrl.r" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[1].tr";
+connectAttr "Cog_Ctrl.ro" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[1].tro";
+connectAttr "Cog_Ctrl.s" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[1].ts";
+connectAttr "Cog_Ctrl.pm" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[1].tpm";
+connectAttr "R_Arm_PV_CTRL_GRP_parentConstraint1.w1" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[1].tw"
+		;
+connectAttr "R_Arm_PV_CTRL_GRP_parentConstraint1.w2" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[2].tw"
+		;
+connectAttr "R_ArmClav_Ctrl.t" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[3].tt";
+connectAttr "R_ArmClav_Ctrl.rp" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[3].trp";
+connectAttr "R_ArmClav_Ctrl.rpt" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[3].trt"
+		;
+connectAttr "R_ArmClav_Ctrl.r" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[3].tr";
+connectAttr "R_ArmClav_Ctrl.ro" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[3].tro";
+connectAttr "R_ArmClav_Ctrl.s" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[3].ts";
+connectAttr "R_ArmClav_Ctrl.pm" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[3].tpm";
+connectAttr "R_Arm_PV_CTRL_GRP_parentConstraint1.w3" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[3].tw"
+		;
+connectAttr "R_Arm_IK_CTRL.t" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[4].tt";
+connectAttr "R_Arm_IK_CTRL.rp" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[4].trp";
+connectAttr "R_Arm_IK_CTRL.rpt" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[4].trt";
+connectAttr "R_Arm_IK_CTRL.r" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[4].tr";
+connectAttr "R_Arm_IK_CTRL.ro" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[4].tro";
+connectAttr "R_Arm_IK_CTRL.s" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[4].ts";
+connectAttr "R_Arm_IK_CTRL.pm" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[4].tpm";
+connectAttr "R_Arm_PV_CTRL_GRP_parentConstraint1.w4" "R_Arm_PV_CTRL_GRP_parentConstraint1.tg[4].tw"
+		;
+connectAttr "R_Arm_PV_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0.o" "R_Arm_PV_CTRL_GRP_parentConstraint1.w0"
+		;
+connectAttr "R_Arm_PV_CTRL_GRP_parentConstraint1_Cog_CtrlW1.o" "R_Arm_PV_CTRL_GRP_parentConstraint1.w1"
+		;
+connectAttr "R_Arm_PV_CTRL_GRP_parentConstraint1_Bear_ModelW2.o" "R_Arm_PV_CTRL_GRP_parentConstraint1.w2"
+		;
+connectAttr "R_Arm_PV_CTRL_GRP_parentConstraint1_R_ArmClav_CtrlW3.o" "R_Arm_PV_CTRL_GRP_parentConstraint1.w3"
+		;
+connectAttr "R_Arm_PV_CTRL_GRP_parentConstraint1_R_Arm_IK_CTRLW4.o" "R_Arm_PV_CTRL_GRP_parentConstraint1.w4"
+		;
+connectAttr "R_Arm_PV_CTRL_GRP.ro" "R_Arm_PV_CTRL_GRP_parentConstraint1.cro";
+connectAttr "R_Arm_PV_CTRL_GRP.pim" "R_Arm_PV_CTRL_GRP_parentConstraint1.cpim";
+connectAttr "R_Arm_PV_CTRL_GRP.rp" "R_Arm_PV_CTRL_GRP_parentConstraint1.crp";
+connectAttr "R_Arm_PV_CTRL_GRP.rpt" "R_Arm_PV_CTRL_GRP_parentConstraint1.crt";
+connectAttr "WorldTransform_Ctrl.s" "R_Arm_PV_CTRL_GRP_scaleConstraint1.tg[0].ts"
+		;
+connectAttr "WorldTransform_Ctrl.pm" "R_Arm_PV_CTRL_GRP_scaleConstraint1.tg[0].tpm"
+		;
+connectAttr "R_Arm_PV_CTRL_GRP_scaleConstraint1.w0" "R_Arm_PV_CTRL_GRP_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "Cog_Ctrl.s" "R_Arm_PV_CTRL_GRP_scaleConstraint1.tg[1].ts";
+connectAttr "Cog_Ctrl.pm" "R_Arm_PV_CTRL_GRP_scaleConstraint1.tg[1].tpm";
+connectAttr "R_Arm_PV_CTRL_GRP_scaleConstraint1.w1" "R_Arm_PV_CTRL_GRP_scaleConstraint1.tg[1].tw"
+		;
+connectAttr "R_Arm_PV_CTRL_GRP_scaleConstraint1.w2" "R_Arm_PV_CTRL_GRP_scaleConstraint1.tg[2].tw"
+		;
+connectAttr "R_ArmClav_Ctrl.s" "R_Arm_PV_CTRL_GRP_scaleConstraint1.tg[3].ts";
+connectAttr "R_ArmClav_Ctrl.pm" "R_Arm_PV_CTRL_GRP_scaleConstraint1.tg[3].tpm";
+connectAttr "R_Arm_PV_CTRL_GRP_scaleConstraint1.w3" "R_Arm_PV_CTRL_GRP_scaleConstraint1.tg[3].tw"
+		;
+connectAttr "R_Arm_IK_CTRL.s" "R_Arm_PV_CTRL_GRP_scaleConstraint1.tg[4].ts";
+connectAttr "R_Arm_IK_CTRL.pm" "R_Arm_PV_CTRL_GRP_scaleConstraint1.tg[4].tpm";
+connectAttr "R_Arm_PV_CTRL_GRP_scaleConstraint1.w4" "R_Arm_PV_CTRL_GRP_scaleConstraint1.tg[4].tw"
+		;
+connectAttr "R_Arm_PV_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0.o" "R_Arm_PV_CTRL_GRP_scaleConstraint1.w0"
+		;
+connectAttr "R_Arm_PV_CTRL_GRP_scaleConstraint1_Cog_CtrlW1.o" "R_Arm_PV_CTRL_GRP_scaleConstraint1.w1"
+		;
+connectAttr "R_Arm_PV_CTRL_GRP_scaleConstraint1_Bear_ModelW2.o" "R_Arm_PV_CTRL_GRP_scaleConstraint1.w2"
+		;
+connectAttr "R_Arm_PV_CTRL_GRP_scaleConstraint1_R_ArmClav_CtrlW3.o" "R_Arm_PV_CTRL_GRP_scaleConstraint1.w3"
+		;
+connectAttr "R_Arm_PV_CTRL_GRP_scaleConstraint1_R_Arm_IK_CTRLW4.o" "R_Arm_PV_CTRL_GRP_scaleConstraint1.w4"
+		;
+connectAttr "R_Arm_PV_CTRL_GRP.pim" "R_Arm_PV_CTRL_GRP_scaleConstraint1.cpim";
+connectAttr "R_Arm_PV_CTRL_GRP_scaleConstraint1_offsetX.o" "R_Arm_PV_CTRL_GRP_scaleConstraint1.ox"
+		;
+connectAttr "R_Arm_PV_CTRL_GRP_scaleConstraint1_offsetY.o" "R_Arm_PV_CTRL_GRP_scaleConstraint1.oy"
+		;
+connectAttr "R_Arm_PV_CTRL_GRP_scaleConstraint1_offsetZ.o" "R_Arm_PV_CTRL_GRP_scaleConstraint1.oz"
+		;
+connectAttr "R_Arm_IK_CTRL_GRP_parentConstraint1.ctx" "R_Arm_IK_CTRL_GRP.tx";
+connectAttr "R_Arm_IK_CTRL_GRP_parentConstraint1.cty" "R_Arm_IK_CTRL_GRP.ty";
+connectAttr "R_Arm_IK_CTRL_GRP_parentConstraint1.ctz" "R_Arm_IK_CTRL_GRP.tz";
+connectAttr "R_Arm_IK_CTRL_GRP_parentConstraint1.crx" "R_Arm_IK_CTRL_GRP.rx";
+connectAttr "R_Arm_IK_CTRL_GRP_parentConstraint1.cry" "R_Arm_IK_CTRL_GRP.ry";
+connectAttr "R_Arm_IK_CTRL_GRP_parentConstraint1.crz" "R_Arm_IK_CTRL_GRP.rz";
+connectAttr "R_Arm_IK_CTRL_GRP_scaleConstraint1.csx" "R_Arm_IK_CTRL_GRP.sx";
+connectAttr "R_Arm_IK_CTRL_GRP_scaleConstraint1.csy" "R_Arm_IK_CTRL_GRP.sy";
+connectAttr "R_Arm_IK_CTRL_GRP_scaleConstraint1.csz" "R_Arm_IK_CTRL_GRP.sz";
+connectAttr "R_IKArm_Jnt1.msg" "ikHandle2.hsj";
+connectAttr "effector2.hp" "ikHandle2.hee";
+connectAttr "ikRPsolver.msg" "ikHandle2.hsv";
+connectAttr "ikHandle2_poleVectorConstraint1.ctx" "ikHandle2.pvx";
+connectAttr "ikHandle2_poleVectorConstraint1.cty" "ikHandle2.pvy";
+connectAttr "ikHandle2_poleVectorConstraint1.ctz" "ikHandle2.pvz";
+connectAttr "ikHandle2.pim" "ikHandle2_poleVectorConstraint1.cpim";
+connectAttr "R_IKArm_Jnt1.pm" "ikHandle2_poleVectorConstraint1.ps";
+connectAttr "R_IKArm_Jnt1.t" "ikHandle2_poleVectorConstraint1.crp";
+connectAttr "R_Arm_PV_CTRL.t" "ikHandle2_poleVectorConstraint1.tg[0].tt";
+connectAttr "R_Arm_PV_CTRL.rp" "ikHandle2_poleVectorConstraint1.tg[0].trp";
+connectAttr "R_Arm_PV_CTRL.rpt" "ikHandle2_poleVectorConstraint1.tg[0].trt";
+connectAttr "R_Arm_PV_CTRL.pm" "ikHandle2_poleVectorConstraint1.tg[0].tpm";
+connectAttr "ikHandle2_poleVectorConstraint1.w0" "ikHandle2_poleVectorConstraint1.tg[0].tw"
+		;
+connectAttr "WorldTransform_Ctrl.t" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[0].tt"
+		;
+connectAttr "WorldTransform_Ctrl.rp" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[0].trp"
+		;
+connectAttr "WorldTransform_Ctrl.rpt" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[0].trt"
+		;
+connectAttr "WorldTransform_Ctrl.r" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[0].tr"
+		;
+connectAttr "WorldTransform_Ctrl.ro" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[0].tro"
+		;
+connectAttr "WorldTransform_Ctrl.s" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[0].ts"
+		;
+connectAttr "WorldTransform_Ctrl.pm" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[0].tpm"
+		;
+connectAttr "R_Arm_IK_CTRL_GRP_parentConstraint1.w0" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[0].tw"
+		;
+connectAttr "Cog_Ctrl.t" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[1].tt";
+connectAttr "Cog_Ctrl.rp" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[1].trp";
+connectAttr "Cog_Ctrl.rpt" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[1].trt";
+connectAttr "Cog_Ctrl.r" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[1].tr";
+connectAttr "Cog_Ctrl.ro" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[1].tro";
+connectAttr "Cog_Ctrl.s" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[1].ts";
+connectAttr "Cog_Ctrl.pm" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[1].tpm";
+connectAttr "R_Arm_IK_CTRL_GRP_parentConstraint1.w1" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[1].tw"
+		;
+connectAttr "R_Arm_IK_CTRL_GRP_parentConstraint1.w2" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[2].tw"
+		;
+connectAttr "R_ArmClav_Ctrl.t" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[3].tt";
+connectAttr "R_ArmClav_Ctrl.rp" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[3].trp";
+connectAttr "R_ArmClav_Ctrl.rpt" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[3].trt"
+		;
+connectAttr "R_ArmClav_Ctrl.r" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[3].tr";
+connectAttr "R_ArmClav_Ctrl.ro" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[3].tro";
+connectAttr "R_ArmClav_Ctrl.s" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[3].ts";
+connectAttr "R_ArmClav_Ctrl.pm" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[3].tpm";
+connectAttr "R_Arm_IK_CTRL_GRP_parentConstraint1.w3" "R_Arm_IK_CTRL_GRP_parentConstraint1.tg[3].tw"
+		;
+connectAttr "R_Arm_IK_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0.o" "R_Arm_IK_CTRL_GRP_parentConstraint1.w0"
+		;
+connectAttr "R_Arm_IK_CTRL_GRP_parentConstraint1_Cog_CtrlW1.o" "R_Arm_IK_CTRL_GRP_parentConstraint1.w1"
+		;
+connectAttr "R_Arm_IK_CTRL_GRP_parentConstraint1_Bear_ModelW2.o" "R_Arm_IK_CTRL_GRP_parentConstraint1.w2"
+		;
+connectAttr "R_Arm_IK_CTRL_GRP_parentConstraint1_R_ArmClav_CtrlW3.o" "R_Arm_IK_CTRL_GRP_parentConstraint1.w3"
+		;
+connectAttr "R_Arm_IK_CTRL_GRP.ro" "R_Arm_IK_CTRL_GRP_parentConstraint1.cro";
+connectAttr "R_Arm_IK_CTRL_GRP.pim" "R_Arm_IK_CTRL_GRP_parentConstraint1.cpim";
+connectAttr "R_Arm_IK_CTRL_GRP.rp" "R_Arm_IK_CTRL_GRP_parentConstraint1.crp";
+connectAttr "R_Arm_IK_CTRL_GRP.rpt" "R_Arm_IK_CTRL_GRP_parentConstraint1.crt";
+connectAttr "WorldTransform_Ctrl.s" "R_Arm_IK_CTRL_GRP_scaleConstraint1.tg[0].ts"
+		;
+connectAttr "WorldTransform_Ctrl.pm" "R_Arm_IK_CTRL_GRP_scaleConstraint1.tg[0].tpm"
+		;
+connectAttr "R_Arm_IK_CTRL_GRP_scaleConstraint1.w0" "R_Arm_IK_CTRL_GRP_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "Cog_Ctrl.s" "R_Arm_IK_CTRL_GRP_scaleConstraint1.tg[1].ts";
+connectAttr "Cog_Ctrl.pm" "R_Arm_IK_CTRL_GRP_scaleConstraint1.tg[1].tpm";
+connectAttr "R_Arm_IK_CTRL_GRP_scaleConstraint1.w1" "R_Arm_IK_CTRL_GRP_scaleConstraint1.tg[1].tw"
+		;
+connectAttr "R_Arm_IK_CTRL_GRP_scaleConstraint1.w2" "R_Arm_IK_CTRL_GRP_scaleConstraint1.tg[2].tw"
+		;
+connectAttr "R_ArmClav_Ctrl.s" "R_Arm_IK_CTRL_GRP_scaleConstraint1.tg[3].ts";
+connectAttr "R_ArmClav_Ctrl.pm" "R_Arm_IK_CTRL_GRP_scaleConstraint1.tg[3].tpm";
+connectAttr "R_Arm_IK_CTRL_GRP_scaleConstraint1.w3" "R_Arm_IK_CTRL_GRP_scaleConstraint1.tg[3].tw"
+		;
+connectAttr "R_Arm_IK_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0.o" "R_Arm_IK_CTRL_GRP_scaleConstraint1.w0"
+		;
+connectAttr "R_Arm_IK_CTRL_GRP_scaleConstraint1_Cog_CtrlW1.o" "R_Arm_IK_CTRL_GRP_scaleConstraint1.w1"
+		;
+connectAttr "R_Arm_IK_CTRL_GRP_scaleConstraint1_Bear_ModelW2.o" "R_Arm_IK_CTRL_GRP_scaleConstraint1.w2"
+		;
+connectAttr "R_Arm_IK_CTRL_GRP_scaleConstraint1_R_ArmClav_CtrlW3.o" "R_Arm_IK_CTRL_GRP_scaleConstraint1.w3"
+		;
+connectAttr "R_Arm_IK_CTRL_GRP.pim" "R_Arm_IK_CTRL_GRP_scaleConstraint1.cpim";
+connectAttr "R_Arm_IK_CTRL_GRP_scaleConstraint1_offsetX.o" "R_Arm_IK_CTRL_GRP_scaleConstraint1.ox"
+		;
+connectAttr "R_Arm_IK_CTRL_GRP_scaleConstraint1_offsetY.o" "R_Arm_IK_CTRL_GRP_scaleConstraint1.oy"
+		;
+connectAttr "R_Arm_IK_CTRL_GRP_scaleConstraint1_offsetZ.o" "R_Arm_IK_CTRL_GRP_scaleConstraint1.oz"
+		;
+connectAttr "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.ctx" "R_Arm_IK_Base_CTRL_GRP.tx"
+		;
+connectAttr "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.cty" "R_Arm_IK_Base_CTRL_GRP.ty"
+		;
+connectAttr "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.ctz" "R_Arm_IK_Base_CTRL_GRP.tz"
+		;
+connectAttr "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.crx" "R_Arm_IK_Base_CTRL_GRP.rx"
+		;
+connectAttr "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.cry" "R_Arm_IK_Base_CTRL_GRP.ry"
+		;
+connectAttr "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.crz" "R_Arm_IK_Base_CTRL_GRP.rz"
+		;
+connectAttr "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1.csx" "R_Arm_IK_Base_CTRL_GRP.sx"
+		;
+connectAttr "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1.csy" "R_Arm_IK_Base_CTRL_GRP.sy"
+		;
+connectAttr "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1.csz" "R_Arm_IK_Base_CTRL_GRP.sz"
+		;
+connectAttr "WorldTransform_Ctrl.t" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[0].tt"
+		;
+connectAttr "WorldTransform_Ctrl.rp" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[0].trp"
+		;
+connectAttr "WorldTransform_Ctrl.rpt" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[0].trt"
+		;
+connectAttr "WorldTransform_Ctrl.r" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[0].tr"
+		;
+connectAttr "WorldTransform_Ctrl.ro" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[0].tro"
+		;
+connectAttr "WorldTransform_Ctrl.s" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[0].ts"
+		;
+connectAttr "WorldTransform_Ctrl.pm" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[0].tpm"
+		;
+connectAttr "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.w0" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[0].tw"
+		;
+connectAttr "Cog_Ctrl.t" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[1].tt";
+connectAttr "Cog_Ctrl.rp" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[1].trp";
+connectAttr "Cog_Ctrl.rpt" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[1].trt";
+connectAttr "Cog_Ctrl.r" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[1].tr";
+connectAttr "Cog_Ctrl.ro" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[1].tro";
+connectAttr "Cog_Ctrl.s" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[1].ts";
+connectAttr "Cog_Ctrl.pm" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[1].tpm";
+connectAttr "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.w1" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[1].tw"
+		;
+connectAttr "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.w2" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[2].tw"
+		;
+connectAttr "R_ArmClav_Ctrl.t" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[3].tt"
+		;
+connectAttr "R_ArmClav_Ctrl.rp" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[3].trp"
+		;
+connectAttr "R_ArmClav_Ctrl.rpt" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[3].trt"
+		;
+connectAttr "R_ArmClav_Ctrl.r" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[3].tr"
+		;
+connectAttr "R_ArmClav_Ctrl.ro" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[3].tro"
+		;
+connectAttr "R_ArmClav_Ctrl.s" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[3].ts"
+		;
+connectAttr "R_ArmClav_Ctrl.pm" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[3].tpm"
+		;
+connectAttr "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.w3" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.tg[3].tw"
+		;
+connectAttr "R_Arm_IK_Base_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0.o" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.w0"
+		;
+connectAttr "R_Arm_IK_Base_CTRL_GRP_parentConstraint1_Cog_CtrlW1.o" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.w1"
+		;
+connectAttr "R_Arm_IK_Base_CTRL_GRP_parentConstraint1_Bear_ModelW2.o" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.w2"
+		;
+connectAttr "R_Arm_IK_Base_CTRL_GRP_parentConstraint1_R_ArmClav_CtrlW3.o" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.w3"
+		;
+connectAttr "R_Arm_IK_Base_CTRL_GRP.ro" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.cro"
+		;
+connectAttr "R_Arm_IK_Base_CTRL_GRP.pim" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.cpim"
+		;
+connectAttr "R_Arm_IK_Base_CTRL_GRP.rp" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.crp"
+		;
+connectAttr "R_Arm_IK_Base_CTRL_GRP.rpt" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1.crt"
+		;
+connectAttr "WorldTransform_Ctrl.s" "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1.tg[0].ts"
+		;
+connectAttr "WorldTransform_Ctrl.pm" "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1.tg[0].tpm"
+		;
+connectAttr "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1.w0" "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "Cog_Ctrl.s" "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1.tg[1].ts";
+connectAttr "Cog_Ctrl.pm" "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1.tg[1].tpm";
+connectAttr "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1.w1" "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1.tg[1].tw"
+		;
+connectAttr "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1.w2" "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1.tg[2].tw"
+		;
+connectAttr "R_ArmClav_Ctrl.s" "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1.tg[3].ts"
+		;
+connectAttr "R_ArmClav_Ctrl.pm" "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1.tg[3].tpm"
+		;
+connectAttr "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1.w3" "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1.tg[3].tw"
+		;
+connectAttr "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0.o" "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1.w0"
+		;
+connectAttr "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1_Cog_CtrlW1.o" "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1.w1"
+		;
+connectAttr "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1_Bear_ModelW2.o" "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1.w2"
+		;
+connectAttr "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1_R_ArmClav_CtrlW3.o" "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1.w3"
+		;
+connectAttr "R_Arm_IK_Base_CTRL_GRP.pim" "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1.cpim"
+		;
+connectAttr "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1_offsetX.o" "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1.ox"
+		;
+connectAttr "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1_offsetY.o" "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1.oy"
+		;
+connectAttr "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1_offsetZ.o" "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1.oz"
+		;
+connectAttr "Spine_Ctrl_GRP_1.ro" "Spine_Ctrl_GRP_1_parentConstraint1.cro";
+connectAttr "Spine_Ctrl_GRP_1.pim" "Spine_Ctrl_GRP_1_parentConstraint1.cpim";
+connectAttr "Spine_Ctrl_GRP_1.rp" "Spine_Ctrl_GRP_1_parentConstraint1.crp";
+connectAttr "Spine_Ctrl_GRP_1.rpt" "Spine_Ctrl_GRP_1_parentConstraint1.crt";
+connectAttr "Cog_Ctrl.t" "Spine_Ctrl_GRP_1_parentConstraint1.tg[0].tt";
+connectAttr "Cog_Ctrl.rp" "Spine_Ctrl_GRP_1_parentConstraint1.tg[0].trp";
+connectAttr "Cog_Ctrl.rpt" "Spine_Ctrl_GRP_1_parentConstraint1.tg[0].trt";
+connectAttr "Cog_Ctrl.r" "Spine_Ctrl_GRP_1_parentConstraint1.tg[0].tr";
+connectAttr "Cog_Ctrl.ro" "Spine_Ctrl_GRP_1_parentConstraint1.tg[0].tro";
+connectAttr "Cog_Ctrl.s" "Spine_Ctrl_GRP_1_parentConstraint1.tg[0].ts";
+connectAttr "Cog_Ctrl.pm" "Spine_Ctrl_GRP_1_parentConstraint1.tg[0].tpm";
+connectAttr "Spine_Ctrl_GRP_1_parentConstraint1.w0" "Spine_Ctrl_GRP_1_parentConstraint1.tg[0].tw"
+		;
+connectAttr "Spine_Ctrl_1.FollowTranslate" "Spine_Ctrl_GRP_1_parentConstraint1.w0"
+		;
+connectAttr "Spine_Ctrl_GRP_1.ro" "Spine_Ctrl_GRP_1_parentConstraint2.cro";
+connectAttr "Spine_Ctrl_GRP_1.pim" "Spine_Ctrl_GRP_1_parentConstraint2.cpim";
+connectAttr "Spine_Ctrl_GRP_1.rp" "Spine_Ctrl_GRP_1_parentConstraint2.crp";
+connectAttr "Spine_Ctrl_GRP_1.rpt" "Spine_Ctrl_GRP_1_parentConstraint2.crt";
+connectAttr "Cog_Ctrl.t" "Spine_Ctrl_GRP_1_parentConstraint2.tg[0].tt";
+connectAttr "Cog_Ctrl.rp" "Spine_Ctrl_GRP_1_parentConstraint2.tg[0].trp";
+connectAttr "Cog_Ctrl.rpt" "Spine_Ctrl_GRP_1_parentConstraint2.tg[0].trt";
+connectAttr "Cog_Ctrl.r" "Spine_Ctrl_GRP_1_parentConstraint2.tg[0].tr";
+connectAttr "Cog_Ctrl.ro" "Spine_Ctrl_GRP_1_parentConstraint2.tg[0].tro";
+connectAttr "Cog_Ctrl.s" "Spine_Ctrl_GRP_1_parentConstraint2.tg[0].ts";
+connectAttr "Cog_Ctrl.pm" "Spine_Ctrl_GRP_1_parentConstraint2.tg[0].tpm";
+connectAttr "Spine_Ctrl_GRP_1_parentConstraint2.w0" "Spine_Ctrl_GRP_1_parentConstraint2.tg[0].tw"
+		;
+connectAttr "Spine_Ctrl_1.FollowRotate" "Spine_Ctrl_GRP_1_parentConstraint2.w0";
+connectAttr "Spine_Ctrl_GRP_1.pim" "Spine_Ctrl_GRP_1_scaleConstraint1.cpim";
+connectAttr "Cog_Ctrl.s" "Spine_Ctrl_GRP_1_scaleConstraint1.tg[0].ts";
+connectAttr "Cog_Ctrl.pm" "Spine_Ctrl_GRP_1_scaleConstraint1.tg[0].tpm";
+connectAttr "Spine_Ctrl_GRP_1_scaleConstraint1.w0" "Spine_Ctrl_GRP_1_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "Pelvise_Ctrl_GRP_parentConstraint1.crx" "Pelvise_Ctrl_GRP.rx";
+connectAttr "Pelvise_Ctrl_GRP_parentConstraint1.cry" "Pelvise_Ctrl_GRP.ry";
+connectAttr "Pelvise_Ctrl_GRP_parentConstraint1.crz" "Pelvise_Ctrl_GRP.rz";
+connectAttr "Pelvise_Ctrl_GRP_parentConstraint2.ctx" "Pelvise_Ctrl_GRP.tx";
+connectAttr "Pelvise_Ctrl_GRP_parentConstraint2.cty" "Pelvise_Ctrl_GRP.ty";
+connectAttr "Pelvise_Ctrl_GRP_parentConstraint2.ctz" "Pelvise_Ctrl_GRP.tz";
+connectAttr "Pelvise_Ctrl_GRP_scaleConstraint1.csx" "Pelvise_Ctrl_GRP.sx";
+connectAttr "Pelvise_Ctrl_GRP_scaleConstraint1.csy" "Pelvise_Ctrl_GRP.sy";
+connectAttr "Pelvise_Ctrl_GRP_scaleConstraint1.csz" "Pelvise_Ctrl_GRP.sz";
+connectAttr "WorldTransform_Ctrl.LLegIKFK" "L_Leg_FK_Ctrl_GRP_1.v";
+connectAttr "reverse2.ox" "L_Leg_IK_Ctrl_GRP.v";
+connectAttr "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.ctx" "L_Leg_IK_Base_CTRL_GRP.tx"
+		;
+connectAttr "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.cty" "L_Leg_IK_Base_CTRL_GRP.ty"
+		;
+connectAttr "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.ctz" "L_Leg_IK_Base_CTRL_GRP.tz"
+		;
+connectAttr "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.crx" "L_Leg_IK_Base_CTRL_GRP.rx"
+		;
+connectAttr "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.cry" "L_Leg_IK_Base_CTRL_GRP.ry"
+		;
+connectAttr "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.crz" "L_Leg_IK_Base_CTRL_GRP.rz"
+		;
+connectAttr "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1.csx" "L_Leg_IK_Base_CTRL_GRP.sx"
+		;
+connectAttr "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1.csy" "L_Leg_IK_Base_CTRL_GRP.sy"
+		;
+connectAttr "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1.csz" "L_Leg_IK_Base_CTRL_GRP.sz"
+		;
+connectAttr "WorldTransform_Ctrl.t" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[0].tt"
+		;
+connectAttr "WorldTransform_Ctrl.rp" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[0].trp"
+		;
+connectAttr "WorldTransform_Ctrl.rpt" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[0].trt"
+		;
+connectAttr "WorldTransform_Ctrl.r" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[0].tr"
+		;
+connectAttr "WorldTransform_Ctrl.ro" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[0].tro"
+		;
+connectAttr "WorldTransform_Ctrl.s" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[0].ts"
+		;
+connectAttr "WorldTransform_Ctrl.pm" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[0].tpm"
+		;
+connectAttr "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.w0" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[0].tw"
+		;
+connectAttr "Cog_Ctrl.t" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[1].tt";
+connectAttr "Cog_Ctrl.rp" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[1].trp";
+connectAttr "Cog_Ctrl.rpt" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[1].trt";
+connectAttr "Cog_Ctrl.r" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[1].tr";
+connectAttr "Cog_Ctrl.ro" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[1].tro";
+connectAttr "Cog_Ctrl.s" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[1].ts";
+connectAttr "Cog_Ctrl.pm" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[1].tpm";
+connectAttr "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.w1" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[1].tw"
+		;
+connectAttr "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.w2" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[2].tw"
+		;
+connectAttr "L_Leg_Clav_Ctrl.t" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[3].tt"
+		;
+connectAttr "L_Leg_Clav_Ctrl.rp" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[3].trp"
+		;
+connectAttr "L_Leg_Clav_Ctrl.rpt" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[3].trt"
+		;
+connectAttr "L_Leg_Clav_Ctrl.r" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[3].tr"
+		;
+connectAttr "L_Leg_Clav_Ctrl.ro" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[3].tro"
+		;
+connectAttr "L_Leg_Clav_Ctrl.s" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[3].ts"
+		;
+connectAttr "L_Leg_Clav_Ctrl.pm" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[3].tpm"
+		;
+connectAttr "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.w3" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[3].tw"
+		;
+connectAttr "L_Leg_IK_Base_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0.o" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.w0"
+		;
+connectAttr "L_Leg_IK_Base_CTRL_GRP_parentConstraint1_Cog_CtrlW1.o" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.w1"
+		;
+connectAttr "L_Leg_IK_Base_CTRL_GRP_parentConstraint1_Bear_ModelW2.o" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.w2"
+		;
+connectAttr "L_Leg_IK_Base_CTRL_GRP_parentConstraint1_L_Leg_Clav_CtrlW3.o" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.w3"
+		;
+connectAttr "L_Leg_IK_Base_CTRL_GRP.ro" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.cro"
+		;
+connectAttr "L_Leg_IK_Base_CTRL_GRP.pim" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.cpim"
+		;
+connectAttr "L_Leg_IK_Base_CTRL_GRP.rp" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.crp"
+		;
+connectAttr "L_Leg_IK_Base_CTRL_GRP.rpt" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1.crt"
+		;
+connectAttr "WorldTransform_Ctrl.s" "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1.tg[0].ts"
+		;
+connectAttr "WorldTransform_Ctrl.pm" "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1.tg[0].tpm"
+		;
+connectAttr "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1.w0" "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "Cog_Ctrl.s" "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1.tg[1].ts";
+connectAttr "Cog_Ctrl.pm" "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1.tg[1].tpm";
+connectAttr "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1.w1" "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1.tg[1].tw"
+		;
+connectAttr "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1.w2" "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1.tg[2].tw"
+		;
+connectAttr "L_Leg_Clav_Ctrl.s" "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1.tg[3].ts"
+		;
+connectAttr "L_Leg_Clav_Ctrl.pm" "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1.tg[3].tpm"
+		;
+connectAttr "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1.w3" "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1.tg[3].tw"
+		;
+connectAttr "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0.o" "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1.w0"
+		;
+connectAttr "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1_Cog_CtrlW1.o" "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1.w1"
+		;
+connectAttr "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1_Bear_ModelW2.o" "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1.w2"
+		;
+connectAttr "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1_L_Leg_Clav_CtrlW3.o" "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1.w3"
+		;
+connectAttr "L_Leg_IK_Base_CTRL_GRP.pim" "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1.cpim"
+		;
+connectAttr "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1_offsetX.o" "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1.ox"
+		;
+connectAttr "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1_offsetY.o" "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1.oy"
+		;
+connectAttr "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1_offsetZ.o" "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1.oz"
+		;
+connectAttr "L_Leg_IK_CTRL_GRP_parentConstraint1.ctx" "L_Leg_IK_CTRL_GRP.tx";
+connectAttr "L_Leg_IK_CTRL_GRP_parentConstraint1.cty" "L_Leg_IK_CTRL_GRP.ty";
+connectAttr "L_Leg_IK_CTRL_GRP_parentConstraint1.ctz" "L_Leg_IK_CTRL_GRP.tz";
+connectAttr "L_Leg_IK_CTRL_GRP_parentConstraint1.crx" "L_Leg_IK_CTRL_GRP.rx";
+connectAttr "L_Leg_IK_CTRL_GRP_parentConstraint1.cry" "L_Leg_IK_CTRL_GRP.ry";
+connectAttr "L_Leg_IK_CTRL_GRP_parentConstraint1.crz" "L_Leg_IK_CTRL_GRP.rz";
+connectAttr "L_Leg_IK_CTRL_GRP_scaleConstraint1.csx" "L_Leg_IK_CTRL_GRP.sx";
+connectAttr "L_Leg_IK_CTRL_GRP_scaleConstraint1.csy" "L_Leg_IK_CTRL_GRP.sy";
+connectAttr "L_Leg_IK_CTRL_GRP_scaleConstraint1.csz" "L_Leg_IK_CTRL_GRP.sz";
+connectAttr "L_Leg_IK_CTRL.ControlVis" "L_Foot_IK_Out_CTRL_GRP.v";
+connectAttr "Foot_IK_Out_CTRL_Offset_GRP_rotateZ.o" "L_Foot_IK_Out_CTRL_Offset_GRP.rz"
+		;
+connectAttr "Foot_IK_In_CTRL_Offset_GRP_rotateZ.o" "L_Foot_IK_In_CTRL_Offset_GRP.rz"
+		;
+connectAttr "Foot_IK_Heel_Ctrl_Offset_GRP_rotateY.o" "L_Foot_IK_Heel_Ctrl_Offset_GRP.ry"
+		;
+connectAttr "Foot_IK_Heel_Ctrl_Offset_GRP_rotateX.o" "L_Foot_IK_Heel_Ctrl_Offset_GRP.rx"
+		;
+connectAttr "Foot_IK_Heel_Ctrl_Offset_GRP_rotateZ1.o" "L_Foot_IK_Heel_Ctrl_Offset_GRP.rz"
+		;
+connectAttr "Foot_IK_Heel_Ctrl_Offset_02_GRP_rotateX.o" "L_Foot_IK_Heel_Ctrl_Offset_02_GRP.rx"
+		;
+connectAttr "Foot_IK_Toe_Ctrl_Offset_GRP_rotateX.o" "L_Foot_IK_Toe_Ctrl_Offset_GRP.rx"
+		;
+connectAttr "Foot_IK_Toe_Ctrl_Offset_GRP_rotateY.o" "L_Foot_IK_Toe_Ctrl_Offset_GRP.ry"
+		;
+connectAttr "Foot_IK_Toe_Ctrl_Offset_GRP_rotateZ2.o" "L_Foot_IK_Toe_Ctrl_Offset_GRP.rz"
+		;
+connectAttr "Foot_IK_Toe_Ctrl_Offset_02_GRP_rotateX.o" "L_Foot_IK_Toe_Ctrl_Offset_02_GRP.rx"
+		;
+connectAttr "Foot_IK_Ball_Ctr_Offsetl_GRP_rotateX.o" "L_Foot_IK_Ball_Ctr_Offsetl_GRP.rx"
+		;
+connectAttr "Foot_IK_Ball_Ctr_Offsetl_GRP_rotateY.o" "L_Foot_IK_Ball_Ctr_Offsetl_GRP.ry"
+		;
+connectAttr "Foot_IK_Ball_Ctr_Offsetl_GRP_rotateZ.o" "L_Foot_IK_Ball_Ctr_Offsetl_GRP.rz"
+		;
+connectAttr "Foot_IK_Ball_Ctr_Offsetl_02_GRP_rotateX.o" "L_Foot_IK_Ball_Ctr_Offsetl_02_GRP.rx"
+		;
+connectAttr "L_IK_Foot_Jnt1.msg" "L_Foot_IK_01_Handle.hsj";
+connectAttr "effector5.hp" "L_Foot_IK_01_Handle.hee";
+connectAttr "ikSCsolver.msg" "L_Foot_IK_01_Handle.hsv";
+connectAttr "L_IKLeg_Jnt1.msg" "L_ikHandle3.hsj";
+connectAttr "effector3.hp" "L_ikHandle3.hee";
+connectAttr "ikRPsolver.msg" "L_ikHandle3.hsv";
+connectAttr "L_ikHandle3_poleVectorConstraint1.ctx" "L_ikHandle3.pvx";
+connectAttr "L_ikHandle3_poleVectorConstraint1.cty" "L_ikHandle3.pvy";
+connectAttr "L_ikHandle3_poleVectorConstraint1.ctz" "L_ikHandle3.pvz";
+connectAttr "L_ikHandle3.pim" "L_ikHandle3_poleVectorConstraint1.cpim";
+connectAttr "L_IKLeg_Jnt1.pm" "L_ikHandle3_poleVectorConstraint1.ps";
+connectAttr "L_IKLeg_Jnt1.t" "L_ikHandle3_poleVectorConstraint1.crp";
+connectAttr "L_Leg_PV_CTRL.t" "L_ikHandle3_poleVectorConstraint1.tg[0].tt";
+connectAttr "L_Leg_PV_CTRL.rp" "L_ikHandle3_poleVectorConstraint1.tg[0].trp";
+connectAttr "L_Leg_PV_CTRL.rpt" "L_ikHandle3_poleVectorConstraint1.tg[0].trt";
+connectAttr "L_Leg_PV_CTRL.pm" "L_ikHandle3_poleVectorConstraint1.tg[0].tpm";
+connectAttr "L_ikHandle3_poleVectorConstraint1.w0" "L_ikHandle3_poleVectorConstraint1.tg[0].tw"
+		;
+connectAttr "Foot_IK_Claw_Ctrl_01_Offset_GRP_rotateX.o" "L_Foot_IK_Claw_Ctrl_01_Offset_GRP.rx"
+		;
+connectAttr "Foot_IK_Claw_Ctrl_01_Offset_GRP_rotateY.o" "L_Foot_IK_Claw_Ctrl_01_Offset_GRP.ry"
+		;
+connectAttr "Foot_IK_Claw_Ctrl_01_Offset_GRP_rotateZ.o" "L_Foot_IK_Claw_Ctrl_01_Offset_GRP.rz"
+		;
+connectAttr "L_IK_Foot_Jnt2.msg" "ikHandle7.hsj";
+connectAttr "effector20.hp" "ikHandle7.hee";
+connectAttr "ikSCsolver.msg" "ikHandle7.hsv";
+connectAttr "Foot_IK_Claw_Ctrl_02_Offset_GRP_rotateX.o" "L_Foot_IK_Claw_Ctrl_02_Offset_GRP.rx"
+		;
+connectAttr "Foot_IK_Claw_Ctrl_02_Offset_GRP_rotateY.o" "L_Foot_IK_Claw_Ctrl_02_Offset_GRP.ry"
+		;
+connectAttr "Foot_IK_Claw_Ctrl_02_Offset_GRP_rotateZ.o" "L_Foot_IK_Claw_Ctrl_02_Offset_GRP.rz"
+		;
+connectAttr "L_IK_Foot_Jnt2.msg" "ikHandle12.hsj";
+connectAttr "effector25.hp" "ikHandle12.hee";
+connectAttr "ikSCsolver.msg" "ikHandle12.hsv";
+connectAttr "Foot_IK_Claw_Ctrl_03_Offset_GRP_rotateX.o" "L_Foot_IK_Claw_Ctrl_03_Offset_GRP.rx"
+		;
+connectAttr "Foot_IK_Claw_Ctrl_03_Offset_GRP_rotateY.o" "L_Foot_IK_Claw_Ctrl_03_Offset_GRP.ry"
+		;
+connectAttr "Foot_IK_Claw_Ctrl_03_Offset_GRP_rotateZ.o" "L_Foot_IK_Claw_Ctrl_03_Offset_GRP.rz"
+		;
+connectAttr "L_IK_Foot_Jnt2.msg" "ikHandle6.hsj";
+connectAttr "effector19.hp" "ikHandle6.hee";
+connectAttr "ikSCsolver.msg" "ikHandle6.hsv";
+connectAttr "WorldTransform_Ctrl.t" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[0].tt"
+		;
+connectAttr "WorldTransform_Ctrl.rp" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[0].trp"
+		;
+connectAttr "WorldTransform_Ctrl.rpt" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[0].trt"
+		;
+connectAttr "WorldTransform_Ctrl.r" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[0].tr"
+		;
+connectAttr "WorldTransform_Ctrl.ro" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[0].tro"
+		;
+connectAttr "WorldTransform_Ctrl.s" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[0].ts"
+		;
+connectAttr "WorldTransform_Ctrl.pm" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[0].tpm"
+		;
+connectAttr "L_Leg_IK_CTRL_GRP_parentConstraint1.w0" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[0].tw"
+		;
+connectAttr "Cog_Ctrl.t" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[1].tt";
+connectAttr "Cog_Ctrl.rp" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[1].trp";
+connectAttr "Cog_Ctrl.rpt" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[1].trt";
+connectAttr "Cog_Ctrl.r" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[1].tr";
+connectAttr "Cog_Ctrl.ro" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[1].tro";
+connectAttr "Cog_Ctrl.s" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[1].ts";
+connectAttr "Cog_Ctrl.pm" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[1].tpm";
+connectAttr "L_Leg_IK_CTRL_GRP_parentConstraint1.w1" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[1].tw"
+		;
+connectAttr "L_Leg_IK_CTRL_GRP_parentConstraint1.w2" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[2].tw"
+		;
+connectAttr "L_Leg_Clav_Ctrl.t" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[3].tt";
+connectAttr "L_Leg_Clav_Ctrl.rp" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[3].trp"
+		;
+connectAttr "L_Leg_Clav_Ctrl.rpt" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[3].trt"
+		;
+connectAttr "L_Leg_Clav_Ctrl.r" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[3].tr";
+connectAttr "L_Leg_Clav_Ctrl.ro" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[3].tro"
+		;
+connectAttr "L_Leg_Clav_Ctrl.s" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[3].ts";
+connectAttr "L_Leg_Clav_Ctrl.pm" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[3].tpm"
+		;
+connectAttr "L_Leg_IK_CTRL_GRP_parentConstraint1.w3" "L_Leg_IK_CTRL_GRP_parentConstraint1.tg[3].tw"
+		;
+connectAttr "L_Leg_IK_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0.o" "L_Leg_IK_CTRL_GRP_parentConstraint1.w0"
+		;
+connectAttr "L_Leg_IK_CTRL_GRP_parentConstraint1_Cog_CtrlW1.o" "L_Leg_IK_CTRL_GRP_parentConstraint1.w1"
+		;
+connectAttr "L_Leg_IK_CTRL_GRP_parentConstraint1_Bear_ModelW2.o" "L_Leg_IK_CTRL_GRP_parentConstraint1.w2"
+		;
+connectAttr "L_Leg_IK_CTRL_GRP_parentConstraint1_L_Leg_Clav_CtrlW3.o" "L_Leg_IK_CTRL_GRP_parentConstraint1.w3"
+		;
+connectAttr "L_Leg_IK_CTRL_GRP.ro" "L_Leg_IK_CTRL_GRP_parentConstraint1.cro";
+connectAttr "L_Leg_IK_CTRL_GRP.pim" "L_Leg_IK_CTRL_GRP_parentConstraint1.cpim";
+connectAttr "L_Leg_IK_CTRL_GRP.rp" "L_Leg_IK_CTRL_GRP_parentConstraint1.crp";
+connectAttr "L_Leg_IK_CTRL_GRP.rpt" "L_Leg_IK_CTRL_GRP_parentConstraint1.crt";
+connectAttr "WorldTransform_Ctrl.s" "L_Leg_IK_CTRL_GRP_scaleConstraint1.tg[0].ts"
+		;
+connectAttr "WorldTransform_Ctrl.pm" "L_Leg_IK_CTRL_GRP_scaleConstraint1.tg[0].tpm"
+		;
+connectAttr "L_Leg_IK_CTRL_GRP_scaleConstraint1.w0" "L_Leg_IK_CTRL_GRP_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "Cog_Ctrl.s" "L_Leg_IK_CTRL_GRP_scaleConstraint1.tg[1].ts";
+connectAttr "Cog_Ctrl.pm" "L_Leg_IK_CTRL_GRP_scaleConstraint1.tg[1].tpm";
+connectAttr "L_Leg_IK_CTRL_GRP_scaleConstraint1.w1" "L_Leg_IK_CTRL_GRP_scaleConstraint1.tg[1].tw"
+		;
+connectAttr "L_Leg_IK_CTRL_GRP_scaleConstraint1.w2" "L_Leg_IK_CTRL_GRP_scaleConstraint1.tg[2].tw"
+		;
+connectAttr "L_Leg_Clav_Ctrl.s" "L_Leg_IK_CTRL_GRP_scaleConstraint1.tg[3].ts";
+connectAttr "L_Leg_Clav_Ctrl.pm" "L_Leg_IK_CTRL_GRP_scaleConstraint1.tg[3].tpm";
+connectAttr "L_Leg_IK_CTRL_GRP_scaleConstraint1.w3" "L_Leg_IK_CTRL_GRP_scaleConstraint1.tg[3].tw"
+		;
+connectAttr "L_Leg_IK_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0.o" "L_Leg_IK_CTRL_GRP_scaleConstraint1.w0"
+		;
+connectAttr "L_Leg_IK_CTRL_GRP_scaleConstraint1_Cog_CtrlW1.o" "L_Leg_IK_CTRL_GRP_scaleConstraint1.w1"
+		;
+connectAttr "L_Leg_IK_CTRL_GRP_scaleConstraint1_Bear_ModelW2.o" "L_Leg_IK_CTRL_GRP_scaleConstraint1.w2"
+		;
+connectAttr "L_Leg_IK_CTRL_GRP_scaleConstraint1_L_Leg_Clav_CtrlW3.o" "L_Leg_IK_CTRL_GRP_scaleConstraint1.w3"
+		;
+connectAttr "L_Leg_IK_CTRL_GRP.pim" "L_Leg_IK_CTRL_GRP_scaleConstraint1.cpim";
+connectAttr "L_Leg_IK_CTRL_GRP_scaleConstraint1_offsetX.o" "L_Leg_IK_CTRL_GRP_scaleConstraint1.ox"
+		;
+connectAttr "L_Leg_IK_CTRL_GRP_scaleConstraint1_offsetY.o" "L_Leg_IK_CTRL_GRP_scaleConstraint1.oy"
+		;
+connectAttr "L_Leg_IK_CTRL_GRP_scaleConstraint1_offsetZ.o" "L_Leg_IK_CTRL_GRP_scaleConstraint1.oz"
+		;
+connectAttr "L_Leg_PV_CTRL_GRP_parentConstraint1.ctx" "L_Leg_PV_CTRL_GRP.tx";
+connectAttr "L_Leg_PV_CTRL_GRP_parentConstraint1.cty" "L_Leg_PV_CTRL_GRP.ty";
+connectAttr "L_Leg_PV_CTRL_GRP_parentConstraint1.ctz" "L_Leg_PV_CTRL_GRP.tz";
+connectAttr "L_Leg_PV_CTRL_GRP_parentConstraint1.crx" "L_Leg_PV_CTRL_GRP.rx";
+connectAttr "L_Leg_PV_CTRL_GRP_parentConstraint1.cry" "L_Leg_PV_CTRL_GRP.ry";
+connectAttr "L_Leg_PV_CTRL_GRP_parentConstraint1.crz" "L_Leg_PV_CTRL_GRP.rz";
+connectAttr "L_Leg_PV_CTRL_GRP_scaleConstraint1.csx" "L_Leg_PV_CTRL_GRP.sx";
+connectAttr "L_Leg_PV_CTRL_GRP_scaleConstraint1.csy" "L_Leg_PV_CTRL_GRP.sy";
+connectAttr "L_Leg_PV_CTRL_GRP_scaleConstraint1.csz" "L_Leg_PV_CTRL_GRP.sz";
+connectAttr "WorldTransform_Ctrl.t" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[0].tt"
+		;
+connectAttr "WorldTransform_Ctrl.rp" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[0].trp"
+		;
+connectAttr "WorldTransform_Ctrl.rpt" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[0].trt"
+		;
+connectAttr "WorldTransform_Ctrl.r" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[0].tr"
+		;
+connectAttr "WorldTransform_Ctrl.ro" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[0].tro"
+		;
+connectAttr "WorldTransform_Ctrl.s" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[0].ts"
+		;
+connectAttr "WorldTransform_Ctrl.pm" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[0].tpm"
+		;
+connectAttr "L_Leg_PV_CTRL_GRP_parentConstraint1.w0" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[0].tw"
+		;
+connectAttr "Cog_Ctrl.t" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[1].tt";
+connectAttr "Cog_Ctrl.rp" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[1].trp";
+connectAttr "Cog_Ctrl.rpt" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[1].trt";
+connectAttr "Cog_Ctrl.r" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[1].tr";
+connectAttr "Cog_Ctrl.ro" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[1].tro";
+connectAttr "Cog_Ctrl.s" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[1].ts";
+connectAttr "Cog_Ctrl.pm" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[1].tpm";
+connectAttr "L_Leg_PV_CTRL_GRP_parentConstraint1.w1" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[1].tw"
+		;
+connectAttr "L_Leg_PV_CTRL_GRP_parentConstraint1.w2" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[2].tw"
+		;
+connectAttr "L_Leg_Clav_Ctrl.t" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[3].tt";
+connectAttr "L_Leg_Clav_Ctrl.rp" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[3].trp"
+		;
+connectAttr "L_Leg_Clav_Ctrl.rpt" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[3].trt"
+		;
+connectAttr "L_Leg_Clav_Ctrl.r" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[3].tr";
+connectAttr "L_Leg_Clav_Ctrl.ro" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[3].tro"
+		;
+connectAttr "L_Leg_Clav_Ctrl.s" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[3].ts";
+connectAttr "L_Leg_Clav_Ctrl.pm" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[3].tpm"
+		;
+connectAttr "L_Leg_PV_CTRL_GRP_parentConstraint1.w3" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[3].tw"
+		;
+connectAttr "L_Leg_IK_CTRL.t" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[4].tt";
+connectAttr "L_Leg_IK_CTRL.rp" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[4].trp";
+connectAttr "L_Leg_IK_CTRL.rpt" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[4].trt";
+connectAttr "L_Leg_IK_CTRL.r" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[4].tr";
+connectAttr "L_Leg_IK_CTRL.ro" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[4].tro";
+connectAttr "L_Leg_IK_CTRL.s" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[4].ts";
+connectAttr "L_Leg_IK_CTRL.pm" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[4].tpm";
+connectAttr "L_Leg_PV_CTRL_GRP_parentConstraint1.w4" "L_Leg_PV_CTRL_GRP_parentConstraint1.tg[4].tw"
+		;
+connectAttr "L_Leg_PV_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0.o" "L_Leg_PV_CTRL_GRP_parentConstraint1.w0"
+		;
+connectAttr "L_Leg_PV_CTRL_GRP_parentConstraint1_Cog_CtrlW1.o" "L_Leg_PV_CTRL_GRP_parentConstraint1.w1"
+		;
+connectAttr "L_Leg_PV_CTRL_GRP_parentConstraint1_Bear_ModelW2.o" "L_Leg_PV_CTRL_GRP_parentConstraint1.w2"
+		;
+connectAttr "L_Leg_PV_CTRL_GRP_parentConstraint1_L_Leg_Clav_CtrlW3.o" "L_Leg_PV_CTRL_GRP_parentConstraint1.w3"
+		;
+connectAttr "L_Leg_PV_CTRL_GRP_parentConstraint1_L_Leg_IK_CTRLW4.o" "L_Leg_PV_CTRL_GRP_parentConstraint1.w4"
+		;
+connectAttr "L_Leg_PV_CTRL_GRP.ro" "L_Leg_PV_CTRL_GRP_parentConstraint1.cro";
+connectAttr "L_Leg_PV_CTRL_GRP.pim" "L_Leg_PV_CTRL_GRP_parentConstraint1.cpim";
+connectAttr "L_Leg_PV_CTRL_GRP.rp" "L_Leg_PV_CTRL_GRP_parentConstraint1.crp";
+connectAttr "L_Leg_PV_CTRL_GRP.rpt" "L_Leg_PV_CTRL_GRP_parentConstraint1.crt";
+connectAttr "WorldTransform_Ctrl.s" "L_Leg_PV_CTRL_GRP_scaleConstraint1.tg[0].ts"
+		;
+connectAttr "WorldTransform_Ctrl.pm" "L_Leg_PV_CTRL_GRP_scaleConstraint1.tg[0].tpm"
+		;
+connectAttr "L_Leg_PV_CTRL_GRP_scaleConstraint1.w0" "L_Leg_PV_CTRL_GRP_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "Cog_Ctrl.s" "L_Leg_PV_CTRL_GRP_scaleConstraint1.tg[1].ts";
+connectAttr "Cog_Ctrl.pm" "L_Leg_PV_CTRL_GRP_scaleConstraint1.tg[1].tpm";
+connectAttr "L_Leg_PV_CTRL_GRP_scaleConstraint1.w1" "L_Leg_PV_CTRL_GRP_scaleConstraint1.tg[1].tw"
+		;
+connectAttr "L_Leg_PV_CTRL_GRP_scaleConstraint1.w2" "L_Leg_PV_CTRL_GRP_scaleConstraint1.tg[2].tw"
+		;
+connectAttr "L_Leg_Clav_Ctrl.s" "L_Leg_PV_CTRL_GRP_scaleConstraint1.tg[3].ts";
+connectAttr "L_Leg_Clav_Ctrl.pm" "L_Leg_PV_CTRL_GRP_scaleConstraint1.tg[3].tpm";
+connectAttr "L_Leg_PV_CTRL_GRP_scaleConstraint1.w3" "L_Leg_PV_CTRL_GRP_scaleConstraint1.tg[3].tw"
+		;
+connectAttr "L_Leg_IK_CTRL.s" "L_Leg_PV_CTRL_GRP_scaleConstraint1.tg[4].ts";
+connectAttr "L_Leg_IK_CTRL.pm" "L_Leg_PV_CTRL_GRP_scaleConstraint1.tg[4].tpm";
+connectAttr "L_Leg_PV_CTRL_GRP_scaleConstraint1.w4" "L_Leg_PV_CTRL_GRP_scaleConstraint1.tg[4].tw"
+		;
+connectAttr "L_Leg_PV_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0.o" "L_Leg_PV_CTRL_GRP_scaleConstraint1.w0"
+		;
+connectAttr "L_Leg_PV_CTRL_GRP_scaleConstraint1_Cog_CtrlW1.o" "L_Leg_PV_CTRL_GRP_scaleConstraint1.w1"
+		;
+connectAttr "L_Leg_PV_CTRL_GRP_scaleConstraint1_Bear_ModelW2.o" "L_Leg_PV_CTRL_GRP_scaleConstraint1.w2"
+		;
+connectAttr "L_Leg_PV_CTRL_GRP_scaleConstraint1_L_Leg_Clav_CtrlW3.o" "L_Leg_PV_CTRL_GRP_scaleConstraint1.w3"
+		;
+connectAttr "L_Leg_PV_CTRL_GRP_scaleConstraint1_L_Leg_IK_CTRLW4.o" "L_Leg_PV_CTRL_GRP_scaleConstraint1.w4"
+		;
+connectAttr "L_Leg_PV_CTRL_GRP.pim" "L_Leg_PV_CTRL_GRP_scaleConstraint1.cpim";
+connectAttr "L_Leg_PV_CTRL_GRP_scaleConstraint1_offsetX.o" "L_Leg_PV_CTRL_GRP_scaleConstraint1.ox"
+		;
+connectAttr "L_Leg_PV_CTRL_GRP_scaleConstraint1_offsetY.o" "L_Leg_PV_CTRL_GRP_scaleConstraint1.oy"
+		;
+connectAttr "L_Leg_PV_CTRL_GRP_scaleConstraint1_offsetZ.o" "L_Leg_PV_CTRL_GRP_scaleConstraint1.oz"
+		;
+connectAttr "WorldTransform_Ctrl.RLegIKFK" "R_Leg_FK_Ctrl_GRP_1.v";
+connectAttr "reverse3.ox" "R_Leg_IK_Ctrl_GRP.v";
+connectAttr "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.ctx" "R_Leg_IK_Base_CTRL_GRP.tx"
+		;
+connectAttr "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.cty" "R_Leg_IK_Base_CTRL_GRP.ty"
+		;
+connectAttr "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.ctz" "R_Leg_IK_Base_CTRL_GRP.tz"
+		;
+connectAttr "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.crx" "R_Leg_IK_Base_CTRL_GRP.rx"
+		;
+connectAttr "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.cry" "R_Leg_IK_Base_CTRL_GRP.ry"
+		;
+connectAttr "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.crz" "R_Leg_IK_Base_CTRL_GRP.rz"
+		;
+connectAttr "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1.csx" "R_Leg_IK_Base_CTRL_GRP.sx"
+		;
+connectAttr "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1.csy" "R_Leg_IK_Base_CTRL_GRP.sy"
+		;
+connectAttr "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1.csz" "R_Leg_IK_Base_CTRL_GRP.sz"
+		;
+connectAttr "WorldTransform_Ctrl.t" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[0].tt"
+		;
+connectAttr "WorldTransform_Ctrl.rp" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[0].trp"
+		;
+connectAttr "WorldTransform_Ctrl.rpt" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[0].trt"
+		;
+connectAttr "WorldTransform_Ctrl.r" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[0].tr"
+		;
+connectAttr "WorldTransform_Ctrl.ro" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[0].tro"
+		;
+connectAttr "WorldTransform_Ctrl.s" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[0].ts"
+		;
+connectAttr "WorldTransform_Ctrl.pm" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[0].tpm"
+		;
+connectAttr "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.w0" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[0].tw"
+		;
+connectAttr "Cog_Ctrl.t" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[1].tt";
+connectAttr "Cog_Ctrl.rp" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[1].trp";
+connectAttr "Cog_Ctrl.rpt" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[1].trt";
+connectAttr "Cog_Ctrl.r" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[1].tr";
+connectAttr "Cog_Ctrl.ro" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[1].tro";
+connectAttr "Cog_Ctrl.s" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[1].ts";
+connectAttr "Cog_Ctrl.pm" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[1].tpm";
+connectAttr "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.w1" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[1].tw"
+		;
+connectAttr "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.w2" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[2].tw"
+		;
+connectAttr "R_Leg_Clav_Ctrl.t" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[3].tt"
+		;
+connectAttr "R_Leg_Clav_Ctrl.rp" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[3].trp"
+		;
+connectAttr "R_Leg_Clav_Ctrl.rpt" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[3].trt"
+		;
+connectAttr "R_Leg_Clav_Ctrl.r" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[3].tr"
+		;
+connectAttr "R_Leg_Clav_Ctrl.ro" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[3].tro"
+		;
+connectAttr "R_Leg_Clav_Ctrl.s" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[3].ts"
+		;
+connectAttr "R_Leg_Clav_Ctrl.pm" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[3].tpm"
+		;
+connectAttr "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.w3" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.tg[3].tw"
+		;
+connectAttr "R_Leg_IK_Base_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0.o" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.w0"
+		;
+connectAttr "R_Leg_IK_Base_CTRL_GRP_parentConstraint1_Cog_CtrlW1.o" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.w1"
+		;
+connectAttr "R_Leg_IK_Base_CTRL_GRP_parentConstraint1_Bear_ModelW2.o" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.w2"
+		;
+connectAttr "R_Leg_IK_Base_CTRL_GRP_parentConstraint1_R_Leg_Clav_CtrlW3.o" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.w3"
+		;
+connectAttr "R_Leg_IK_Base_CTRL_GRP.ro" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.cro"
+		;
+connectAttr "R_Leg_IK_Base_CTRL_GRP.pim" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.cpim"
+		;
+connectAttr "R_Leg_IK_Base_CTRL_GRP.rp" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.crp"
+		;
+connectAttr "R_Leg_IK_Base_CTRL_GRP.rpt" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1.crt"
+		;
+connectAttr "WorldTransform_Ctrl.s" "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1.tg[0].ts"
+		;
+connectAttr "WorldTransform_Ctrl.pm" "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1.tg[0].tpm"
+		;
+connectAttr "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1.w0" "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "Cog_Ctrl.s" "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1.tg[1].ts";
+connectAttr "Cog_Ctrl.pm" "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1.tg[1].tpm";
+connectAttr "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1.w1" "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1.tg[1].tw"
+		;
+connectAttr "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1.w2" "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1.tg[2].tw"
+		;
+connectAttr "R_Leg_Clav_Ctrl.s" "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1.tg[3].ts"
+		;
+connectAttr "R_Leg_Clav_Ctrl.pm" "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1.tg[3].tpm"
+		;
+connectAttr "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1.w3" "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1.tg[3].tw"
+		;
+connectAttr "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0.o" "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1.w0"
+		;
+connectAttr "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1_Cog_CtrlW1.o" "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1.w1"
+		;
+connectAttr "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1_Bear_ModelW2.o" "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1.w2"
+		;
+connectAttr "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1_R_Leg_Clav_CtrlW3.o" "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1.w3"
+		;
+connectAttr "R_Leg_IK_Base_CTRL_GRP.pim" "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1.cpim"
+		;
+connectAttr "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1_offsetX.o" "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1.ox"
+		;
+connectAttr "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1_offsetY.o" "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1.oy"
+		;
+connectAttr "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1_offsetZ.o" "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1.oz"
+		;
+connectAttr "R_Leg_IK_CTRL_GRP_parentConstraint1.ctx" "R_Leg_IK_CTRL_GRP.tx";
+connectAttr "R_Leg_IK_CTRL_GRP_parentConstraint1.cty" "R_Leg_IK_CTRL_GRP.ty";
+connectAttr "R_Leg_IK_CTRL_GRP_parentConstraint1.ctz" "R_Leg_IK_CTRL_GRP.tz";
+connectAttr "R_Leg_IK_CTRL_GRP_parentConstraint1.crx" "R_Leg_IK_CTRL_GRP.rx";
+connectAttr "R_Leg_IK_CTRL_GRP_parentConstraint1.cry" "R_Leg_IK_CTRL_GRP.ry";
+connectAttr "R_Leg_IK_CTRL_GRP_parentConstraint1.crz" "R_Leg_IK_CTRL_GRP.rz";
+connectAttr "R_Leg_IK_CTRL_GRP_scaleConstraint1.csx" "R_Leg_IK_CTRL_GRP.sx";
+connectAttr "R_Leg_IK_CTRL_GRP_scaleConstraint1.csy" "R_Leg_IK_CTRL_GRP.sy";
+connectAttr "R_Leg_IK_CTRL_GRP_scaleConstraint1.csz" "R_Leg_IK_CTRL_GRP.sz";
+connectAttr "R_Leg_IK_CTRL.ControlVis" "R_Foot_IK_Out_CTRL_GRP.v";
+connectAttr "R_Foot_IK_Out_CTRL_Offset_GRP_rotateZ.o" "R_Foot_IK_Out_CTRL_Offset_GRP.rz"
+		;
+connectAttr "R_Foot_IK_In__OffsetCTRL_GRP_rotateZ.o" "R_Foot_IK_In__OffsetCTRL_GRP.rz"
+		;
+connectAttr "R_Foot_IK_Heel_Ctrl_Offset_GRP_rotateX.o" "R_Foot_IK_Heel_Ctrl_Offset_GRP.rx"
+		;
+connectAttr "R_Foot_IK_Heel_Ctrl_Offset_GRP_rotateY.o" "R_Foot_IK_Heel_Ctrl_Offset_GRP.ry"
+		;
+connectAttr "R_Foot_IK_Heel_Ctrl_Offset_GRP_rotateZ.o" "R_Foot_IK_Heel_Ctrl_Offset_GRP.rz"
+		;
+connectAttr "R_Foot_IK_Heel_Ctrl_Offset__2_GRP_rotateX.o" "R_Foot_IK_Heel_Ctrl_Offset__2_GRP.rx"
+		;
+connectAttr "R_Foot_IK_Toe_Ctrl_Offset_GRP_rotateX.o" "R_Foot_IK_Toe_Ctrl_Offset_GRP.rx"
+		;
+connectAttr "R_Foot_IK_Toe_Ctrl_Offset_GRP_rotateY.o" "R_Foot_IK_Toe_Ctrl_Offset_GRP.ry"
+		;
+connectAttr "R_Foot_IK_Toe_Ctrl_Offset_GRP_rotateZ.o" "R_Foot_IK_Toe_Ctrl_Offset_GRP.rz"
+		;
+connectAttr "R_Foot_IK_Toe_Ctrl_Offset_2_GRP_rotateX.o" "R_Foot_IK_Toe_Ctrl_Offset_2_GRP.rx"
+		;
+connectAttr "R_Foot_IK_Ball__Offset_Ctrl_GRP_rotateX.o" "R_Foot_IK_Ball__Offset_Ctrl_GRP.rx"
+		;
+connectAttr "R_Foot_IK_Ball__Offset_Ctrl_GRP_rotateY.o" "R_Foot_IK_Ball__Offset_Ctrl_GRP.ry"
+		;
+connectAttr "R_Foot_IK_Ball__Offset_Ctrl_GRP_rotateZ.o" "R_Foot_IK_Ball__Offset_Ctrl_GRP.rz"
+		;
+connectAttr "R_Foot_IK_Ball__Offset_2_Ctrl_GRP_rotateX.o" "R_Foot_IK_Ball__Offset_2_Ctrl_GRP.rx"
+		;
+connectAttr "R_IK_Foot_Jnt1.msg" "R_Foot_IK_01_Handle.hsj";
+connectAttr "effector11.hp" "R_Foot_IK_01_Handle.hee";
+connectAttr "ikSCsolver.msg" "R_Foot_IK_01_Handle.hsv";
+connectAttr "R_IKLeg_Jnt1.msg" "R_Leg_IK_Handle.hsj";
+connectAttr "effector4.hp" "R_Leg_IK_Handle.hee";
+connectAttr "ikRPsolver.msg" "R_Leg_IK_Handle.hsv";
+connectAttr "ikHandle4_poleVectorConstraint1.ctx" "R_Leg_IK_Handle.pvx";
+connectAttr "ikHandle4_poleVectorConstraint1.cty" "R_Leg_IK_Handle.pvy";
+connectAttr "ikHandle4_poleVectorConstraint1.ctz" "R_Leg_IK_Handle.pvz";
+connectAttr "R_Leg_IK_Handle.pim" "ikHandle4_poleVectorConstraint1.cpim";
+connectAttr "R_IKLeg_Jnt1.pm" "ikHandle4_poleVectorConstraint1.ps";
+connectAttr "R_IKLeg_Jnt1.t" "ikHandle4_poleVectorConstraint1.crp";
+connectAttr "R_Leg_PV_CTRL.t" "ikHandle4_poleVectorConstraint1.tg[0].tt";
+connectAttr "R_Leg_PV_CTRL.rp" "ikHandle4_poleVectorConstraint1.tg[0].trp";
+connectAttr "R_Leg_PV_CTRL.rpt" "ikHandle4_poleVectorConstraint1.tg[0].trt";
+connectAttr "R_Leg_PV_CTRL.pm" "ikHandle4_poleVectorConstraint1.tg[0].tpm";
+connectAttr "ikHandle4_poleVectorConstraint1.w0" "ikHandle4_poleVectorConstraint1.tg[0].tw"
+		;
+connectAttr "R_Foot_IK_Claw_Ctrl__offset_01_GRP_rotateX.o" "R_Foot_IK_Claw_Ctrl__offset_01_GRP.rx"
+		;
+connectAttr "R_Foot_IK_Claw_Ctrl__offset_01_GRP_rotateY.o" "R_Foot_IK_Claw_Ctrl__offset_01_GRP.ry"
+		;
+connectAttr "R_Foot_IK_Claw_Ctrl__offset_01_GRP_rotateZ.o" "R_Foot_IK_Claw_Ctrl__offset_01_GRP.rz"
+		;
+connectAttr "R_IK_Foot_Jnt2.msg" "ikHandle8.hsj";
+connectAttr "effector21.hp" "ikHandle8.hee";
+connectAttr "ikSCsolver.msg" "ikHandle8.hsv";
+connectAttr "unitConversion10.o" "R_Foot_IK_Claw_Ctrl_Offset_02_GRP.rx";
+connectAttr "unitConversion13.o" "R_Foot_IK_Claw_Ctrl_Offset_02_GRP.ry";
+connectAttr "unitConversion16.o" "R_Foot_IK_Claw_Ctrl_Offset_02_GRP.rz";
+connectAttr "makeNurbCircle2.oc" "R_Foot_IK_Claw_Ctrl_Shape2.cr";
+connectAttr "R_IK_Foot_Jnt2.msg" "ikHandle11.hsj";
+connectAttr "effector24.hp" "ikHandle11.hee";
+connectAttr "ikSCsolver.msg" "ikHandle11.hsv";
+connectAttr "R_Foot_IK_Claw_Ctrl__Offset_03_GRP_rotateX.o" "R_Foot_IK_Claw_Ctrl__Offset_03_GRP.rx"
+		;
+connectAttr "R_Foot_IK_Claw_Ctrl__Offset_03_GRP_rotateY.o" "R_Foot_IK_Claw_Ctrl__Offset_03_GRP.ry"
+		;
+connectAttr "R_Foot_IK_Claw_Ctrl__Offset_03_GRP_rotateZ.o" "R_Foot_IK_Claw_Ctrl__Offset_03_GRP.rz"
+		;
+connectAttr "R_IK_Foot_Jnt2.msg" "ikHandle10.hsj";
+connectAttr "effector23.hp" "ikHandle10.hee";
+connectAttr "ikSCsolver.msg" "ikHandle10.hsv";
+connectAttr "WorldTransform_Ctrl.t" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[0].tt"
+		;
+connectAttr "WorldTransform_Ctrl.rp" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[0].trp"
+		;
+connectAttr "WorldTransform_Ctrl.rpt" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[0].trt"
+		;
+connectAttr "WorldTransform_Ctrl.r" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[0].tr"
+		;
+connectAttr "WorldTransform_Ctrl.ro" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[0].tro"
+		;
+connectAttr "WorldTransform_Ctrl.s" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[0].ts"
+		;
+connectAttr "WorldTransform_Ctrl.pm" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[0].tpm"
+		;
+connectAttr "R_Leg_IK_CTRL_GRP_parentConstraint1.w0" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[0].tw"
+		;
+connectAttr "Cog_Ctrl.t" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[1].tt";
+connectAttr "Cog_Ctrl.rp" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[1].trp";
+connectAttr "Cog_Ctrl.rpt" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[1].trt";
+connectAttr "Cog_Ctrl.r" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[1].tr";
+connectAttr "Cog_Ctrl.ro" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[1].tro";
+connectAttr "Cog_Ctrl.s" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[1].ts";
+connectAttr "Cog_Ctrl.pm" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[1].tpm";
+connectAttr "R_Leg_IK_CTRL_GRP_parentConstraint1.w1" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[1].tw"
+		;
+connectAttr "R_Leg_IK_CTRL_GRP_parentConstraint1.w2" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[2].tw"
+		;
+connectAttr "R_Leg_Clav_Ctrl.t" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[3].tt";
+connectAttr "R_Leg_Clav_Ctrl.rp" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[3].trp"
+		;
+connectAttr "R_Leg_Clav_Ctrl.rpt" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[3].trt"
+		;
+connectAttr "R_Leg_Clav_Ctrl.r" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[3].tr";
+connectAttr "R_Leg_Clav_Ctrl.ro" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[3].tro"
+		;
+connectAttr "R_Leg_Clav_Ctrl.s" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[3].ts";
+connectAttr "R_Leg_Clav_Ctrl.pm" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[3].tpm"
+		;
+connectAttr "R_Leg_IK_CTRL_GRP_parentConstraint1.w3" "R_Leg_IK_CTRL_GRP_parentConstraint1.tg[3].tw"
+		;
+connectAttr "R_Leg_IK_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0.o" "R_Leg_IK_CTRL_GRP_parentConstraint1.w0"
+		;
+connectAttr "R_Leg_IK_CTRL_GRP_parentConstraint1_Cog_CtrlW1.o" "R_Leg_IK_CTRL_GRP_parentConstraint1.w1"
+		;
+connectAttr "R_Leg_IK_CTRL_GRP_parentConstraint1_Bear_ModelW2.o" "R_Leg_IK_CTRL_GRP_parentConstraint1.w2"
+		;
+connectAttr "R_Leg_IK_CTRL_GRP_parentConstraint1_R_Leg_Clav_CtrlW3.o" "R_Leg_IK_CTRL_GRP_parentConstraint1.w3"
+		;
+connectAttr "R_Leg_IK_CTRL_GRP.ro" "R_Leg_IK_CTRL_GRP_parentConstraint1.cro";
+connectAttr "R_Leg_IK_CTRL_GRP.pim" "R_Leg_IK_CTRL_GRP_parentConstraint1.cpim";
+connectAttr "R_Leg_IK_CTRL_GRP.rp" "R_Leg_IK_CTRL_GRP_parentConstraint1.crp";
+connectAttr "R_Leg_IK_CTRL_GRP.rpt" "R_Leg_IK_CTRL_GRP_parentConstraint1.crt";
+connectAttr "WorldTransform_Ctrl.s" "R_Leg_IK_CTRL_GRP_scaleConstraint1.tg[0].ts"
+		;
+connectAttr "WorldTransform_Ctrl.pm" "R_Leg_IK_CTRL_GRP_scaleConstraint1.tg[0].tpm"
+		;
+connectAttr "R_Leg_IK_CTRL_GRP_scaleConstraint1.w0" "R_Leg_IK_CTRL_GRP_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "Cog_Ctrl.s" "R_Leg_IK_CTRL_GRP_scaleConstraint1.tg[1].ts";
+connectAttr "Cog_Ctrl.pm" "R_Leg_IK_CTRL_GRP_scaleConstraint1.tg[1].tpm";
+connectAttr "R_Leg_IK_CTRL_GRP_scaleConstraint1.w1" "R_Leg_IK_CTRL_GRP_scaleConstraint1.tg[1].tw"
+		;
+connectAttr "R_Leg_IK_CTRL_GRP_scaleConstraint1.w2" "R_Leg_IK_CTRL_GRP_scaleConstraint1.tg[2].tw"
+		;
+connectAttr "R_Leg_Clav_Ctrl.s" "R_Leg_IK_CTRL_GRP_scaleConstraint1.tg[3].ts";
+connectAttr "R_Leg_Clav_Ctrl.pm" "R_Leg_IK_CTRL_GRP_scaleConstraint1.tg[3].tpm";
+connectAttr "R_Leg_IK_CTRL_GRP_scaleConstraint1.w3" "R_Leg_IK_CTRL_GRP_scaleConstraint1.tg[3].tw"
+		;
+connectAttr "R_Leg_IK_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0.o" "R_Leg_IK_CTRL_GRP_scaleConstraint1.w0"
+		;
+connectAttr "R_Leg_IK_CTRL_GRP_scaleConstraint1_Cog_CtrlW1.o" "R_Leg_IK_CTRL_GRP_scaleConstraint1.w1"
+		;
+connectAttr "R_Leg_IK_CTRL_GRP_scaleConstraint1_Bear_ModelW2.o" "R_Leg_IK_CTRL_GRP_scaleConstraint1.w2"
+		;
+connectAttr "R_Leg_IK_CTRL_GRP_scaleConstraint1_R_Leg_Clav_CtrlW3.o" "R_Leg_IK_CTRL_GRP_scaleConstraint1.w3"
+		;
+connectAttr "R_Leg_IK_CTRL_GRP.pim" "R_Leg_IK_CTRL_GRP_scaleConstraint1.cpim";
+connectAttr "R_Leg_IK_CTRL_GRP_scaleConstraint1_offsetX.o" "R_Leg_IK_CTRL_GRP_scaleConstraint1.ox"
+		;
+connectAttr "R_Leg_IK_CTRL_GRP_scaleConstraint1_offsetY.o" "R_Leg_IK_CTRL_GRP_scaleConstraint1.oy"
+		;
+connectAttr "R_Leg_IK_CTRL_GRP_scaleConstraint1_offsetZ.o" "R_Leg_IK_CTRL_GRP_scaleConstraint1.oz"
+		;
+connectAttr "R_Leg_PV_CTRL_GRP_parentConstraint1.ctx" "R_Leg_PV_CTRL_GRP.tx";
+connectAttr "R_Leg_PV_CTRL_GRP_parentConstraint1.cty" "R_Leg_PV_CTRL_GRP.ty";
+connectAttr "R_Leg_PV_CTRL_GRP_parentConstraint1.ctz" "R_Leg_PV_CTRL_GRP.tz";
+connectAttr "R_Leg_PV_CTRL_GRP_parentConstraint1.crx" "R_Leg_PV_CTRL_GRP.rx";
+connectAttr "R_Leg_PV_CTRL_GRP_parentConstraint1.cry" "R_Leg_PV_CTRL_GRP.ry";
+connectAttr "R_Leg_PV_CTRL_GRP_parentConstraint1.crz" "R_Leg_PV_CTRL_GRP.rz";
+connectAttr "R_Leg_PV_CTRL_GRP_scaleConstraint1.csx" "R_Leg_PV_CTRL_GRP.sx";
+connectAttr "R_Leg_PV_CTRL_GRP_scaleConstraint1.csy" "R_Leg_PV_CTRL_GRP.sy";
+connectAttr "R_Leg_PV_CTRL_GRP_scaleConstraint1.csz" "R_Leg_PV_CTRL_GRP.sz";
+connectAttr "WorldTransform_Ctrl.t" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[0].tt"
+		;
+connectAttr "WorldTransform_Ctrl.rp" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[0].trp"
+		;
+connectAttr "WorldTransform_Ctrl.rpt" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[0].trt"
+		;
+connectAttr "WorldTransform_Ctrl.r" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[0].tr"
+		;
+connectAttr "WorldTransform_Ctrl.ro" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[0].tro"
+		;
+connectAttr "WorldTransform_Ctrl.s" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[0].ts"
+		;
+connectAttr "WorldTransform_Ctrl.pm" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[0].tpm"
+		;
+connectAttr "R_Leg_PV_CTRL_GRP_parentConstraint1.w0" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[0].tw"
+		;
+connectAttr "Cog_Ctrl.t" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[1].tt";
+connectAttr "Cog_Ctrl.rp" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[1].trp";
+connectAttr "Cog_Ctrl.rpt" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[1].trt";
+connectAttr "Cog_Ctrl.r" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[1].tr";
+connectAttr "Cog_Ctrl.ro" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[1].tro";
+connectAttr "Cog_Ctrl.s" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[1].ts";
+connectAttr "Cog_Ctrl.pm" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[1].tpm";
+connectAttr "R_Leg_PV_CTRL_GRP_parentConstraint1.w1" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[1].tw"
+		;
+connectAttr "R_Leg_PV_CTRL_GRP_parentConstraint1.w2" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[2].tw"
+		;
+connectAttr "R_Leg_Clav_Ctrl.t" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[3].tt";
+connectAttr "R_Leg_Clav_Ctrl.rp" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[3].trp"
+		;
+connectAttr "R_Leg_Clav_Ctrl.rpt" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[3].trt"
+		;
+connectAttr "R_Leg_Clav_Ctrl.r" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[3].tr";
+connectAttr "R_Leg_Clav_Ctrl.ro" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[3].tro"
+		;
+connectAttr "R_Leg_Clav_Ctrl.s" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[3].ts";
+connectAttr "R_Leg_Clav_Ctrl.pm" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[3].tpm"
+		;
+connectAttr "R_Leg_PV_CTRL_GRP_parentConstraint1.w3" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[3].tw"
+		;
+connectAttr "R_Leg_IK_CTRL.t" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[4].tt";
+connectAttr "R_Leg_IK_CTRL.rp" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[4].trp";
+connectAttr "R_Leg_IK_CTRL.rpt" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[4].trt";
+connectAttr "R_Leg_IK_CTRL.r" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[4].tr";
+connectAttr "R_Leg_IK_CTRL.ro" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[4].tro";
+connectAttr "R_Leg_IK_CTRL.s" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[4].ts";
+connectAttr "R_Leg_IK_CTRL.pm" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[4].tpm";
+connectAttr "R_Leg_PV_CTRL_GRP_parentConstraint1.w4" "R_Leg_PV_CTRL_GRP_parentConstraint1.tg[4].tw"
+		;
+connectAttr "R_Leg_PV_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0.o" "R_Leg_PV_CTRL_GRP_parentConstraint1.w0"
+		;
+connectAttr "R_Leg_PV_CTRL_GRP_parentConstraint1_Cog_CtrlW1.o" "R_Leg_PV_CTRL_GRP_parentConstraint1.w1"
+		;
+connectAttr "R_Leg_PV_CTRL_GRP_parentConstraint1_Bear_ModelW2.o" "R_Leg_PV_CTRL_GRP_parentConstraint1.w2"
+		;
+connectAttr "R_Leg_PV_CTRL_GRP_parentConstraint1_R_Leg_Clav_CtrlW3.o" "R_Leg_PV_CTRL_GRP_parentConstraint1.w3"
+		;
+connectAttr "R_Leg_PV_CTRL_GRP_parentConstraint1_R_Leg_IK_CTRLW4.o" "R_Leg_PV_CTRL_GRP_parentConstraint1.w4"
+		;
+connectAttr "R_Leg_PV_CTRL_GRP.ro" "R_Leg_PV_CTRL_GRP_parentConstraint1.cro";
+connectAttr "R_Leg_PV_CTRL_GRP.pim" "R_Leg_PV_CTRL_GRP_parentConstraint1.cpim";
+connectAttr "R_Leg_PV_CTRL_GRP.rp" "R_Leg_PV_CTRL_GRP_parentConstraint1.crp";
+connectAttr "R_Leg_PV_CTRL_GRP.rpt" "R_Leg_PV_CTRL_GRP_parentConstraint1.crt";
+connectAttr "WorldTransform_Ctrl.s" "R_Leg_PV_CTRL_GRP_scaleConstraint1.tg[0].ts"
+		;
+connectAttr "WorldTransform_Ctrl.pm" "R_Leg_PV_CTRL_GRP_scaleConstraint1.tg[0].tpm"
+		;
+connectAttr "R_Leg_PV_CTRL_GRP_scaleConstraint1.w0" "R_Leg_PV_CTRL_GRP_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "Cog_Ctrl.s" "R_Leg_PV_CTRL_GRP_scaleConstraint1.tg[1].ts";
+connectAttr "Cog_Ctrl.pm" "R_Leg_PV_CTRL_GRP_scaleConstraint1.tg[1].tpm";
+connectAttr "R_Leg_PV_CTRL_GRP_scaleConstraint1.w1" "R_Leg_PV_CTRL_GRP_scaleConstraint1.tg[1].tw"
+		;
+connectAttr "R_Leg_PV_CTRL_GRP_scaleConstraint1.w2" "R_Leg_PV_CTRL_GRP_scaleConstraint1.tg[2].tw"
+		;
+connectAttr "R_Leg_Clav_Ctrl.s" "R_Leg_PV_CTRL_GRP_scaleConstraint1.tg[3].ts";
+connectAttr "R_Leg_Clav_Ctrl.pm" "R_Leg_PV_CTRL_GRP_scaleConstraint1.tg[3].tpm";
+connectAttr "R_Leg_PV_CTRL_GRP_scaleConstraint1.w3" "R_Leg_PV_CTRL_GRP_scaleConstraint1.tg[3].tw"
+		;
+connectAttr "R_Leg_IK_CTRL.s" "R_Leg_PV_CTRL_GRP_scaleConstraint1.tg[4].ts";
+connectAttr "R_Leg_IK_CTRL.pm" "R_Leg_PV_CTRL_GRP_scaleConstraint1.tg[4].tpm";
+connectAttr "R_Leg_PV_CTRL_GRP_scaleConstraint1.w4" "R_Leg_PV_CTRL_GRP_scaleConstraint1.tg[4].tw"
+		;
+connectAttr "R_Leg_PV_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0.o" "R_Leg_PV_CTRL_GRP_scaleConstraint1.w0"
+		;
+connectAttr "R_Leg_PV_CTRL_GRP_scaleConstraint1_Cog_CtrlW1.o" "R_Leg_PV_CTRL_GRP_scaleConstraint1.w1"
+		;
+connectAttr "R_Leg_PV_CTRL_GRP_scaleConstraint1_Bear_ModelW2.o" "R_Leg_PV_CTRL_GRP_scaleConstraint1.w2"
+		;
+connectAttr "R_Leg_PV_CTRL_GRP_scaleConstraint1_R_Leg_Clav_CtrlW3.o" "R_Leg_PV_CTRL_GRP_scaleConstraint1.w3"
+		;
+connectAttr "R_Leg_PV_CTRL_GRP_scaleConstraint1_R_Leg_IK_CTRLW4.o" "R_Leg_PV_CTRL_GRP_scaleConstraint1.w4"
+		;
+connectAttr "R_Leg_PV_CTRL_GRP.pim" "R_Leg_PV_CTRL_GRP_scaleConstraint1.cpim";
+connectAttr "R_Leg_PV_CTRL_GRP_scaleConstraint1_offsetX.o" "R_Leg_PV_CTRL_GRP_scaleConstraint1.ox"
+		;
+connectAttr "R_Leg_PV_CTRL_GRP_scaleConstraint1_offsetY.o" "R_Leg_PV_CTRL_GRP_scaleConstraint1.oy"
+		;
+connectAttr "R_Leg_PV_CTRL_GRP_scaleConstraint1_offsetZ.o" "R_Leg_PV_CTRL_GRP_scaleConstraint1.oz"
+		;
+connectAttr "Pelvise_Ctrl_GRP.ro" "Pelvise_Ctrl_GRP_parentConstraint1.cro";
+connectAttr "Pelvise_Ctrl_GRP.pim" "Pelvise_Ctrl_GRP_parentConstraint1.cpim";
+connectAttr "Pelvise_Ctrl_GRP.rp" "Pelvise_Ctrl_GRP_parentConstraint1.crp";
+connectAttr "Pelvise_Ctrl_GRP.rpt" "Pelvise_Ctrl_GRP_parentConstraint1.crt";
+connectAttr "Cog_Ctrl.t" "Pelvise_Ctrl_GRP_parentConstraint1.tg[0].tt";
+connectAttr "Cog_Ctrl.rp" "Pelvise_Ctrl_GRP_parentConstraint1.tg[0].trp";
+connectAttr "Cog_Ctrl.rpt" "Pelvise_Ctrl_GRP_parentConstraint1.tg[0].trt";
+connectAttr "Cog_Ctrl.r" "Pelvise_Ctrl_GRP_parentConstraint1.tg[0].tr";
+connectAttr "Cog_Ctrl.ro" "Pelvise_Ctrl_GRP_parentConstraint1.tg[0].tro";
+connectAttr "Cog_Ctrl.s" "Pelvise_Ctrl_GRP_parentConstraint1.tg[0].ts";
+connectAttr "Cog_Ctrl.pm" "Pelvise_Ctrl_GRP_parentConstraint1.tg[0].tpm";
+connectAttr "Pelvise_Ctrl_GRP_parentConstraint1.w0" "Pelvise_Ctrl_GRP_parentConstraint1.tg[0].tw"
+		;
+connectAttr "Pelvise_Ctrl.FollowTranslate" "Pelvise_Ctrl_GRP_parentConstraint1.w0"
+		;
+connectAttr "Pelvise_Ctrl_GRP.ro" "Pelvise_Ctrl_GRP_parentConstraint2.cro";
+connectAttr "Pelvise_Ctrl_GRP.pim" "Pelvise_Ctrl_GRP_parentConstraint2.cpim";
+connectAttr "Pelvise_Ctrl_GRP.rp" "Pelvise_Ctrl_GRP_parentConstraint2.crp";
+connectAttr "Pelvise_Ctrl_GRP.rpt" "Pelvise_Ctrl_GRP_parentConstraint2.crt";
+connectAttr "Cog_Ctrl.t" "Pelvise_Ctrl_GRP_parentConstraint2.tg[0].tt";
+connectAttr "Cog_Ctrl.rp" "Pelvise_Ctrl_GRP_parentConstraint2.tg[0].trp";
+connectAttr "Cog_Ctrl.rpt" "Pelvise_Ctrl_GRP_parentConstraint2.tg[0].trt";
+connectAttr "Cog_Ctrl.r" "Pelvise_Ctrl_GRP_parentConstraint2.tg[0].tr";
+connectAttr "Cog_Ctrl.ro" "Pelvise_Ctrl_GRP_parentConstraint2.tg[0].tro";
+connectAttr "Cog_Ctrl.s" "Pelvise_Ctrl_GRP_parentConstraint2.tg[0].ts";
+connectAttr "Cog_Ctrl.pm" "Pelvise_Ctrl_GRP_parentConstraint2.tg[0].tpm";
+connectAttr "Pelvise_Ctrl_GRP_parentConstraint2.w0" "Pelvise_Ctrl_GRP_parentConstraint2.tg[0].tw"
+		;
+connectAttr "Pelvise_Ctrl.FollowRotate" "Pelvise_Ctrl_GRP_parentConstraint2.w0";
+connectAttr "Pelvise_Ctrl_GRP.pim" "Pelvise_Ctrl_GRP_scaleConstraint1.cpim";
+connectAttr "Cog_Ctrl.s" "Pelvise_Ctrl_GRP_scaleConstraint1.tg[0].ts";
+connectAttr "Cog_Ctrl.pm" "Pelvise_Ctrl_GRP_scaleConstraint1.tg[0].tpm";
+connectAttr "Pelvise_Ctrl_GRP_scaleConstraint1.w0" "Pelvise_Ctrl_GRP_scaleConstraint1.tg[0].tw"
 		;
 connectAttr "Cog_Jnt_scaleConstraint1.csx" "Cog_Jnt.sx";
 connectAttr "Cog_Jnt_scaleConstraint1.csy" "Cog_Jnt.sy";
@@ -22874,19 +27241,583 @@ connectAttr "L_IKLeg_Jnt1_pointConstraint1.ctz" "L_IKLeg_Jnt1.tz";
 connectAttr "L_Leg_Clav_Jnt.s" "L_IKLeg_Jnt1.is";
 connectAttr "L_IKLeg_Jnt1.s" "L_IKLeg_Jnt2.is";
 connectAttr "L_IKLeg_Jnt2.s" "L_IKLeg_Jnt3.is";
-connectAttr "L_IKLeg_Jnt3.tx" "effector4.tx";
-connectAttr "L_IKLeg_Jnt3.ty" "effector4.ty";
-connectAttr "L_IKLeg_Jnt3.tz" "effector4.tz";
-connectAttr "L_IKLeg_Jnt3.opm" "effector4.opm";
+connectAttr "L_IKLeg_Jnt3.s" "L_IK_Foot_Jnt1.is";
+connectAttr "L_IK_Foot_Jnt2.tx" "effector5.tx";
+connectAttr "L_IK_Foot_Jnt2.ty" "effector5.ty";
+connectAttr "L_IK_Foot_Jnt2.tz" "effector5.tz";
+connectAttr "L_IK_Foot_Jnt2.opm" "effector5.opm";
+connectAttr "L_IK_Foot_Jnt1.s" "L_IK_Foot_Jnt2.is";
+connectAttr "L_IK_Foot_Jnt2.s" "L_IK_Foot_Claw_Jnt2.is";
+connectAttr "L_IK_Foot_Jnt2.s" "L_IK_Foot_Claw_Jnt3.is";
+connectAttr "L_IK_Foot_Jnt2.s" "L_IK_Foot_Claw_Jnt1.is";
+connectAttr "L_IK_Foot_Claw_Jnt1.tx" "effector19.tx";
+connectAttr "L_IK_Foot_Claw_Jnt1.ty" "effector19.ty";
+connectAttr "L_IK_Foot_Claw_Jnt1.tz" "effector19.tz";
+connectAttr "L_IK_Foot_Claw_Jnt1.opm" "effector19.opm";
+connectAttr "L_IK_Foot_Claw_Jnt3.tx" "effector20.tx";
+connectAttr "L_IK_Foot_Claw_Jnt3.ty" "effector20.ty";
+connectAttr "L_IK_Foot_Claw_Jnt3.tz" "effector20.tz";
+connectAttr "L_IK_Foot_Claw_Jnt3.opm" "effector20.opm";
+connectAttr "L_IK_Foot_Claw_Jnt2.tx" "effector25.tx";
+connectAttr "L_IK_Foot_Claw_Jnt2.ty" "effector25.ty";
+connectAttr "L_IK_Foot_Claw_Jnt2.tz" "effector25.tz";
+connectAttr "L_IK_Foot_Claw_Jnt2.opm" "effector25.opm";
+connectAttr "L_IKLeg_Jnt3.tx" "effector3.tx";
+connectAttr "L_IKLeg_Jnt3.ty" "effector3.ty";
+connectAttr "L_IKLeg_Jnt3.tz" "effector3.tz";
+connectAttr "L_IKLeg_Jnt3.opm" "effector3.opm";
 connectAttr "L_IKLeg_Jnt1.pim" "L_IKLeg_Jnt1_pointConstraint1.cpim";
 connectAttr "L_IKLeg_Jnt1.rp" "L_IKLeg_Jnt1_pointConstraint1.crp";
 connectAttr "L_IKLeg_Jnt1.rpt" "L_IKLeg_Jnt1_pointConstraint1.crt";
-connectAttr "L_Leg_IK_Base_Ctrl.t" "L_IKLeg_Jnt1_pointConstraint1.tg[0].tt";
-connectAttr "L_Leg_IK_Base_Ctrl.rp" "L_IKLeg_Jnt1_pointConstraint1.tg[0].trp";
-connectAttr "L_Leg_IK_Base_Ctrl.rpt" "L_IKLeg_Jnt1_pointConstraint1.tg[0].trt";
-connectAttr "L_Leg_IK_Base_Ctrl.pm" "L_IKLeg_Jnt1_pointConstraint1.tg[0].tpm";
+connectAttr "L_Leg_IK_Base_CTRL.t" "L_IKLeg_Jnt1_pointConstraint1.tg[0].tt";
+connectAttr "L_Leg_IK_Base_CTRL.rp" "L_IKLeg_Jnt1_pointConstraint1.tg[0].trp";
+connectAttr "L_Leg_IK_Base_CTRL.rpt" "L_IKLeg_Jnt1_pointConstraint1.tg[0].trt";
+connectAttr "L_Leg_IK_Base_CTRL.pm" "L_IKLeg_Jnt1_pointConstraint1.tg[0].tpm";
 connectAttr "L_IKLeg_Jnt1_pointConstraint1.w0" "L_IKLeg_Jnt1_pointConstraint1.tg[0].tw"
 		;
+connectAttr "L_RKLeg_Jnt1_scaleConstraint1.csx" "L_RKLeg_Jnt1.sx";
+connectAttr "L_RKLeg_Jnt1_scaleConstraint1.csy" "L_RKLeg_Jnt1.sy";
+connectAttr "L_RKLeg_Jnt1_scaleConstraint1.csz" "L_RKLeg_Jnt1.sz";
+connectAttr "L_Leg_Clav_Jnt.s" "L_RKLeg_Jnt1.is";
+connectAttr "L_RKLeg_Jnt1_parentConstraint1.ctx" "L_RKLeg_Jnt1.tx";
+connectAttr "L_RKLeg_Jnt1_parentConstraint1.cty" "L_RKLeg_Jnt1.ty";
+connectAttr "L_RKLeg_Jnt1_parentConstraint1.ctz" "L_RKLeg_Jnt1.tz";
+connectAttr "L_RKLeg_Jnt1_parentConstraint1.crx" "L_RKLeg_Jnt1.rx";
+connectAttr "L_RKLeg_Jnt1_parentConstraint1.cry" "L_RKLeg_Jnt1.ry";
+connectAttr "L_RKLeg_Jnt1_parentConstraint1.crz" "L_RKLeg_Jnt1.rz";
+connectAttr "L_RKLeg_Jnt1.s" "L_RKLeg_Jnt2.is";
+connectAttr "L_RKLeg_Jnt2_scaleConstraint1.csx" "L_RKLeg_Jnt2.sx";
+connectAttr "L_RKLeg_Jnt2_scaleConstraint1.csy" "L_RKLeg_Jnt2.sy";
+connectAttr "L_RKLeg_Jnt2_scaleConstraint1.csz" "L_RKLeg_Jnt2.sz";
+connectAttr "L_RKLeg_Jnt2_parentConstraint1.ctx" "L_RKLeg_Jnt2.tx";
+connectAttr "L_RKLeg_Jnt2_parentConstraint1.cty" "L_RKLeg_Jnt2.ty";
+connectAttr "L_RKLeg_Jnt2_parentConstraint1.ctz" "L_RKLeg_Jnt2.tz";
+connectAttr "L_RKLeg_Jnt2_parentConstraint1.crx" "L_RKLeg_Jnt2.rx";
+connectAttr "L_RKLeg_Jnt2_parentConstraint1.cry" "L_RKLeg_Jnt2.ry";
+connectAttr "L_RKLeg_Jnt2_parentConstraint1.crz" "L_RKLeg_Jnt2.rz";
+connectAttr "L_RKLeg_Jnt2.s" "L_RKLeg_Jnt3.is";
+connectAttr "L_RKLeg_Jnt3_parentConstraint1.ctx" "L_RKLeg_Jnt3.tx";
+connectAttr "L_RKLeg_Jnt3_parentConstraint1.cty" "L_RKLeg_Jnt3.ty";
+connectAttr "L_RKLeg_Jnt3_parentConstraint1.ctz" "L_RKLeg_Jnt3.tz";
+connectAttr "L_RKLeg_Jnt3_parentConstraint1.crx" "L_RKLeg_Jnt3.rx";
+connectAttr "L_RKLeg_Jnt3_parentConstraint1.cry" "L_RKLeg_Jnt3.ry";
+connectAttr "L_RKLeg_Jnt3_parentConstraint1.crz" "L_RKLeg_Jnt3.rz";
+connectAttr "L_RKLeg_Jnt3_scaleConstraint1.csx" "L_RKLeg_Jnt3.sx";
+connectAttr "L_RKLeg_Jnt3_scaleConstraint1.csy" "L_RKLeg_Jnt3.sy";
+connectAttr "L_RKLeg_Jnt3_scaleConstraint1.csz" "L_RKLeg_Jnt3.sz";
+connectAttr "L_RKLeg_Jnt3.ro" "L_RKLeg_Jnt3_parentConstraint1.cro";
+connectAttr "L_RKLeg_Jnt3.pim" "L_RKLeg_Jnt3_parentConstraint1.cpim";
+connectAttr "L_RKLeg_Jnt3.rp" "L_RKLeg_Jnt3_parentConstraint1.crp";
+connectAttr "L_RKLeg_Jnt3.rpt" "L_RKLeg_Jnt3_parentConstraint1.crt";
+connectAttr "L_RKLeg_Jnt3.jo" "L_RKLeg_Jnt3_parentConstraint1.cjo";
+connectAttr "L_FK_Leg_Jnt3.t" "L_RKLeg_Jnt3_parentConstraint1.tg[0].tt";
+connectAttr "L_FK_Leg_Jnt3.rp" "L_RKLeg_Jnt3_parentConstraint1.tg[0].trp";
+connectAttr "L_FK_Leg_Jnt3.rpt" "L_RKLeg_Jnt3_parentConstraint1.tg[0].trt";
+connectAttr "L_FK_Leg_Jnt3.r" "L_RKLeg_Jnt3_parentConstraint1.tg[0].tr";
+connectAttr "L_FK_Leg_Jnt3.ro" "L_RKLeg_Jnt3_parentConstraint1.tg[0].tro";
+connectAttr "L_FK_Leg_Jnt3.s" "L_RKLeg_Jnt3_parentConstraint1.tg[0].ts";
+connectAttr "L_FK_Leg_Jnt3.pm" "L_RKLeg_Jnt3_parentConstraint1.tg[0].tpm";
+connectAttr "L_FK_Leg_Jnt3.jo" "L_RKLeg_Jnt3_parentConstraint1.tg[0].tjo";
+connectAttr "L_FK_Leg_Jnt3.ssc" "L_RKLeg_Jnt3_parentConstraint1.tg[0].tsc";
+connectAttr "L_FK_Leg_Jnt3.is" "L_RKLeg_Jnt3_parentConstraint1.tg[0].tis";
+connectAttr "L_RKLeg_Jnt3_parentConstraint1.w0" "L_RKLeg_Jnt3_parentConstraint1.tg[0].tw"
+		;
+connectAttr "L_IKLeg_Jnt3.t" "L_RKLeg_Jnt3_parentConstraint1.tg[1].tt";
+connectAttr "L_IKLeg_Jnt3.rp" "L_RKLeg_Jnt3_parentConstraint1.tg[1].trp";
+connectAttr "L_IKLeg_Jnt3.rpt" "L_RKLeg_Jnt3_parentConstraint1.tg[1].trt";
+connectAttr "L_IKLeg_Jnt3.r" "L_RKLeg_Jnt3_parentConstraint1.tg[1].tr";
+connectAttr "L_IKLeg_Jnt3.ro" "L_RKLeg_Jnt3_parentConstraint1.tg[1].tro";
+connectAttr "L_IKLeg_Jnt3.s" "L_RKLeg_Jnt3_parentConstraint1.tg[1].ts";
+connectAttr "L_IKLeg_Jnt3.pm" "L_RKLeg_Jnt3_parentConstraint1.tg[1].tpm";
+connectAttr "L_IKLeg_Jnt3.jo" "L_RKLeg_Jnt3_parentConstraint1.tg[1].tjo";
+connectAttr "L_IKLeg_Jnt3.ssc" "L_RKLeg_Jnt3_parentConstraint1.tg[1].tsc";
+connectAttr "L_IKLeg_Jnt3.is" "L_RKLeg_Jnt3_parentConstraint1.tg[1].tis";
+connectAttr "L_RKLeg_Jnt3_parentConstraint1.w1" "L_RKLeg_Jnt3_parentConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.LLegIKFK" "L_RKLeg_Jnt3_parentConstraint1.w0";
+connectAttr "reverse2.ox" "L_RKLeg_Jnt3_parentConstraint1.w1";
+connectAttr "L_RKLeg_Jnt3.ssc" "L_RKLeg_Jnt3_scaleConstraint1.tsc";
+connectAttr "L_RKLeg_Jnt3.pim" "L_RKLeg_Jnt3_scaleConstraint1.cpim";
+connectAttr "L_FK_Leg_Jnt3.s" "L_RKLeg_Jnt3_scaleConstraint1.tg[0].ts";
+connectAttr "L_FK_Leg_Jnt3.pm" "L_RKLeg_Jnt3_scaleConstraint1.tg[0].tpm";
+connectAttr "L_RKLeg_Jnt3_scaleConstraint1.w0" "L_RKLeg_Jnt3_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "L_IKLeg_Jnt3.s" "L_RKLeg_Jnt3_scaleConstraint1.tg[1].ts";
+connectAttr "L_IKLeg_Jnt3.pm" "L_RKLeg_Jnt3_scaleConstraint1.tg[1].tpm";
+connectAttr "L_RKLeg_Jnt3_scaleConstraint1.w1" "L_RKLeg_Jnt3_scaleConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.LLegIKFK" "L_RKLeg_Jnt3_scaleConstraint1.w0";
+connectAttr "reverse2.ox" "L_RKLeg_Jnt3_scaleConstraint1.w1";
+connectAttr "L_RKLeg_Jnt3.s" "L_RK_Foot_Jnt3.is";
+connectAttr "L_RK_Foot_Jnt3_scaleConstraint1.csx" "L_RK_Foot_Jnt3.sx";
+connectAttr "L_RK_Foot_Jnt3_scaleConstraint1.csy" "L_RK_Foot_Jnt3.sy";
+connectAttr "L_RK_Foot_Jnt3_scaleConstraint1.csz" "L_RK_Foot_Jnt3.sz";
+connectAttr "L_RK_Foot_Jnt3_parentConstraint1.ctx" "L_RK_Foot_Jnt3.tx";
+connectAttr "L_RK_Foot_Jnt3_parentConstraint1.cty" "L_RK_Foot_Jnt3.ty";
+connectAttr "L_RK_Foot_Jnt3_parentConstraint1.ctz" "L_RK_Foot_Jnt3.tz";
+connectAttr "L_RK_Foot_Jnt3_parentConstraint1.crx" "L_RK_Foot_Jnt3.rx";
+connectAttr "L_RK_Foot_Jnt3_parentConstraint1.cry" "L_RK_Foot_Jnt3.ry";
+connectAttr "L_RK_Foot_Jnt3_parentConstraint1.crz" "L_RK_Foot_Jnt3.rz";
+connectAttr "L_RK_Foot_Jnt3.s" "L_RK_Foot_Jnt2.is";
+connectAttr "L_RK_Foot_Jnt2_scaleConstraint1.csx" "L_RK_Foot_Jnt2.sx";
+connectAttr "L_RK_Foot_Jnt2_scaleConstraint1.csy" "L_RK_Foot_Jnt2.sy";
+connectAttr "L_RK_Foot_Jnt2_scaleConstraint1.csz" "L_RK_Foot_Jnt2.sz";
+connectAttr "L_RK_Foot_Jnt2_parentConstraint1.ctx" "L_RK_Foot_Jnt2.tx";
+connectAttr "L_RK_Foot_Jnt2_parentConstraint1.cty" "L_RK_Foot_Jnt2.ty";
+connectAttr "L_RK_Foot_Jnt2_parentConstraint1.ctz" "L_RK_Foot_Jnt2.tz";
+connectAttr "L_RK_Foot_Jnt2_parentConstraint1.crx" "L_RK_Foot_Jnt2.rx";
+connectAttr "L_RK_Foot_Jnt2_parentConstraint1.cry" "L_RK_Foot_Jnt2.ry";
+connectAttr "L_RK_Foot_Jnt2_parentConstraint1.crz" "L_RK_Foot_Jnt2.rz";
+connectAttr "L_RK_Foot_Jnt2.s" "L_RK_Foot_Claw_Jnt2.is";
+connectAttr "L_RK_Foot_Claw_Jnt2_parentConstraint1.ctx" "L_RK_Foot_Claw_Jnt2.tx"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt2_parentConstraint1.cty" "L_RK_Foot_Claw_Jnt2.ty"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt2_parentConstraint1.ctz" "L_RK_Foot_Claw_Jnt2.tz"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt2_parentConstraint1.crx" "L_RK_Foot_Claw_Jnt2.rx"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt2_parentConstraint1.cry" "L_RK_Foot_Claw_Jnt2.ry"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt2_parentConstraint1.crz" "L_RK_Foot_Claw_Jnt2.rz"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt2_scaleConstraint1.csx" "L_RK_Foot_Claw_Jnt2.sx";
+connectAttr "L_RK_Foot_Claw_Jnt2_scaleConstraint1.csy" "L_RK_Foot_Claw_Jnt2.sy";
+connectAttr "L_RK_Foot_Claw_Jnt2_scaleConstraint1.csz" "L_RK_Foot_Claw_Jnt2.sz";
+connectAttr "L_RK_Foot_Claw_Jnt2.ro" "L_RK_Foot_Claw_Jnt2_parentConstraint1.cro"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt2.pim" "L_RK_Foot_Claw_Jnt2_parentConstraint1.cpim"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt2.rp" "L_RK_Foot_Claw_Jnt2_parentConstraint1.crp"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt2.rpt" "L_RK_Foot_Claw_Jnt2_parentConstraint1.crt"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt2.jo" "L_RK_Foot_Claw_Jnt2_parentConstraint1.cjo"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt2.t" "L_RK_Foot_Claw_Jnt2_parentConstraint1.tg[0].tt"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt2.rp" "L_RK_Foot_Claw_Jnt2_parentConstraint1.tg[0].trp"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt2.rpt" "L_RK_Foot_Claw_Jnt2_parentConstraint1.tg[0].trt"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt2.r" "L_RK_Foot_Claw_Jnt2_parentConstraint1.tg[0].tr"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt2.ro" "L_RK_Foot_Claw_Jnt2_parentConstraint1.tg[0].tro"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt2.s" "L_RK_Foot_Claw_Jnt2_parentConstraint1.tg[0].ts"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt2.pm" "L_RK_Foot_Claw_Jnt2_parentConstraint1.tg[0].tpm"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt2.jo" "L_RK_Foot_Claw_Jnt2_parentConstraint1.tg[0].tjo"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt2.ssc" "L_RK_Foot_Claw_Jnt2_parentConstraint1.tg[0].tsc"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt2.is" "L_RK_Foot_Claw_Jnt2_parentConstraint1.tg[0].tis"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt2_parentConstraint1.w0" "L_RK_Foot_Claw_Jnt2_parentConstraint1.tg[0].tw"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt2.t" "L_RK_Foot_Claw_Jnt2_parentConstraint1.tg[1].tt"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt2.rp" "L_RK_Foot_Claw_Jnt2_parentConstraint1.tg[1].trp"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt2.rpt" "L_RK_Foot_Claw_Jnt2_parentConstraint1.tg[1].trt"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt2.r" "L_RK_Foot_Claw_Jnt2_parentConstraint1.tg[1].tr"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt2.ro" "L_RK_Foot_Claw_Jnt2_parentConstraint1.tg[1].tro"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt2.s" "L_RK_Foot_Claw_Jnt2_parentConstraint1.tg[1].ts"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt2.pm" "L_RK_Foot_Claw_Jnt2_parentConstraint1.tg[1].tpm"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt2.jo" "L_RK_Foot_Claw_Jnt2_parentConstraint1.tg[1].tjo"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt2.ssc" "L_RK_Foot_Claw_Jnt2_parentConstraint1.tg[1].tsc"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt2.is" "L_RK_Foot_Claw_Jnt2_parentConstraint1.tg[1].tis"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt2_parentConstraint1.w1" "L_RK_Foot_Claw_Jnt2_parentConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.LLegIKFK" "L_RK_Foot_Claw_Jnt2_parentConstraint1.w0"
+		;
+connectAttr "l_Leg_Reverse_Foot.ox" "L_RK_Foot_Claw_Jnt2_parentConstraint1.w1";
+connectAttr "L_RK_Foot_Claw_Jnt2.ssc" "L_RK_Foot_Claw_Jnt2_scaleConstraint1.tsc"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt2.pim" "L_RK_Foot_Claw_Jnt2_scaleConstraint1.cpim"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt2.s" "L_RK_Foot_Claw_Jnt2_scaleConstraint1.tg[0].ts"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt2.pm" "L_RK_Foot_Claw_Jnt2_scaleConstraint1.tg[0].tpm"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt2_scaleConstraint1.w0" "L_RK_Foot_Claw_Jnt2_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt2.s" "L_RK_Foot_Claw_Jnt2_scaleConstraint1.tg[1].ts"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt2.pm" "L_RK_Foot_Claw_Jnt2_scaleConstraint1.tg[1].tpm"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt2_scaleConstraint1.w1" "L_RK_Foot_Claw_Jnt2_scaleConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.LLegIKFK" "L_RK_Foot_Claw_Jnt2_scaleConstraint1.w0"
+		;
+connectAttr "l_Leg_Reverse_Foot.ox" "L_RK_Foot_Claw_Jnt2_scaleConstraint1.w1";
+connectAttr "L_RK_Foot_Jnt2.s" "L_RK_Foot_Claw_Jnt3.is";
+connectAttr "L_RK_Foot_Claw_Jnt3_parentConstraint1.ctx" "L_RK_Foot_Claw_Jnt3.tx"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt3_parentConstraint1.cty" "L_RK_Foot_Claw_Jnt3.ty"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt3_parentConstraint1.ctz" "L_RK_Foot_Claw_Jnt3.tz"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt3_parentConstraint1.crx" "L_RK_Foot_Claw_Jnt3.rx"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt3_parentConstraint1.cry" "L_RK_Foot_Claw_Jnt3.ry"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt3_parentConstraint1.crz" "L_RK_Foot_Claw_Jnt3.rz"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt3_scaleConstraint1.csx" "L_RK_Foot_Claw_Jnt3.sx";
+connectAttr "L_RK_Foot_Claw_Jnt3_scaleConstraint1.csy" "L_RK_Foot_Claw_Jnt3.sy";
+connectAttr "L_RK_Foot_Claw_Jnt3_scaleConstraint1.csz" "L_RK_Foot_Claw_Jnt3.sz";
+connectAttr "L_RK_Foot_Claw_Jnt3.ro" "L_RK_Foot_Claw_Jnt3_parentConstraint1.cro"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt3.pim" "L_RK_Foot_Claw_Jnt3_parentConstraint1.cpim"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt3.rp" "L_RK_Foot_Claw_Jnt3_parentConstraint1.crp"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt3.rpt" "L_RK_Foot_Claw_Jnt3_parentConstraint1.crt"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt3.jo" "L_RK_Foot_Claw_Jnt3_parentConstraint1.cjo"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt3.t" "L_RK_Foot_Claw_Jnt3_parentConstraint1.tg[0].tt"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt3.rp" "L_RK_Foot_Claw_Jnt3_parentConstraint1.tg[0].trp"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt3.rpt" "L_RK_Foot_Claw_Jnt3_parentConstraint1.tg[0].trt"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt3.r" "L_RK_Foot_Claw_Jnt3_parentConstraint1.tg[0].tr"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt3.ro" "L_RK_Foot_Claw_Jnt3_parentConstraint1.tg[0].tro"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt3.s" "L_RK_Foot_Claw_Jnt3_parentConstraint1.tg[0].ts"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt3.pm" "L_RK_Foot_Claw_Jnt3_parentConstraint1.tg[0].tpm"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt3.jo" "L_RK_Foot_Claw_Jnt3_parentConstraint1.tg[0].tjo"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt3.ssc" "L_RK_Foot_Claw_Jnt3_parentConstraint1.tg[0].tsc"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt3.is" "L_RK_Foot_Claw_Jnt3_parentConstraint1.tg[0].tis"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt3_parentConstraint1.w0" "L_RK_Foot_Claw_Jnt3_parentConstraint1.tg[0].tw"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt3.t" "L_RK_Foot_Claw_Jnt3_parentConstraint1.tg[1].tt"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt3.rp" "L_RK_Foot_Claw_Jnt3_parentConstraint1.tg[1].trp"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt3.rpt" "L_RK_Foot_Claw_Jnt3_parentConstraint1.tg[1].trt"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt3.r" "L_RK_Foot_Claw_Jnt3_parentConstraint1.tg[1].tr"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt3.ro" "L_RK_Foot_Claw_Jnt3_parentConstraint1.tg[1].tro"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt3.s" "L_RK_Foot_Claw_Jnt3_parentConstraint1.tg[1].ts"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt3.pm" "L_RK_Foot_Claw_Jnt3_parentConstraint1.tg[1].tpm"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt3.jo" "L_RK_Foot_Claw_Jnt3_parentConstraint1.tg[1].tjo"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt3.ssc" "L_RK_Foot_Claw_Jnt3_parentConstraint1.tg[1].tsc"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt3.is" "L_RK_Foot_Claw_Jnt3_parentConstraint1.tg[1].tis"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt3_parentConstraint1.w1" "L_RK_Foot_Claw_Jnt3_parentConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.LLegIKFK" "L_RK_Foot_Claw_Jnt3_parentConstraint1.w0"
+		;
+connectAttr "l_Leg_Reverse_Foot.ox" "L_RK_Foot_Claw_Jnt3_parentConstraint1.w1";
+connectAttr "L_RK_Foot_Claw_Jnt3.ssc" "L_RK_Foot_Claw_Jnt3_scaleConstraint1.tsc"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt3.pim" "L_RK_Foot_Claw_Jnt3_scaleConstraint1.cpim"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt3.s" "L_RK_Foot_Claw_Jnt3_scaleConstraint1.tg[0].ts"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt3.pm" "L_RK_Foot_Claw_Jnt3_scaleConstraint1.tg[0].tpm"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt3_scaleConstraint1.w0" "L_RK_Foot_Claw_Jnt3_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt3.s" "L_RK_Foot_Claw_Jnt3_scaleConstraint1.tg[1].ts"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt3.pm" "L_RK_Foot_Claw_Jnt3_scaleConstraint1.tg[1].tpm"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt3_scaleConstraint1.w1" "L_RK_Foot_Claw_Jnt3_scaleConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.LLegIKFK" "L_RK_Foot_Claw_Jnt3_scaleConstraint1.w0"
+		;
+connectAttr "l_Leg_Reverse_Foot.ox" "L_RK_Foot_Claw_Jnt3_scaleConstraint1.w1";
+connectAttr "L_RK_Foot_Jnt2.s" "L_RK_Foot_Claw_Jnt1.is";
+connectAttr "L_RK_Foot_Claw_Jnt1_parentConstraint1.ctx" "L_RK_Foot_Claw_Jnt1.tx"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt1_parentConstraint1.cty" "L_RK_Foot_Claw_Jnt1.ty"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt1_parentConstraint1.ctz" "L_RK_Foot_Claw_Jnt1.tz"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt1_parentConstraint1.crx" "L_RK_Foot_Claw_Jnt1.rx"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt1_parentConstraint1.cry" "L_RK_Foot_Claw_Jnt1.ry"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt1_parentConstraint1.crz" "L_RK_Foot_Claw_Jnt1.rz"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt1_scaleConstraint1.csx" "L_RK_Foot_Claw_Jnt1.sx";
+connectAttr "L_RK_Foot_Claw_Jnt1_scaleConstraint1.csy" "L_RK_Foot_Claw_Jnt1.sy";
+connectAttr "L_RK_Foot_Claw_Jnt1_scaleConstraint1.csz" "L_RK_Foot_Claw_Jnt1.sz";
+connectAttr "L_RK_Foot_Claw_Jnt1.ro" "L_RK_Foot_Claw_Jnt1_parentConstraint1.cro"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt1.pim" "L_RK_Foot_Claw_Jnt1_parentConstraint1.cpim"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt1.rp" "L_RK_Foot_Claw_Jnt1_parentConstraint1.crp"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt1.rpt" "L_RK_Foot_Claw_Jnt1_parentConstraint1.crt"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt1.jo" "L_RK_Foot_Claw_Jnt1_parentConstraint1.cjo"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt1.t" "L_RK_Foot_Claw_Jnt1_parentConstraint1.tg[0].tt"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt1.rp" "L_RK_Foot_Claw_Jnt1_parentConstraint1.tg[0].trp"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt1.rpt" "L_RK_Foot_Claw_Jnt1_parentConstraint1.tg[0].trt"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt1.r" "L_RK_Foot_Claw_Jnt1_parentConstraint1.tg[0].tr"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt1.ro" "L_RK_Foot_Claw_Jnt1_parentConstraint1.tg[0].tro"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt1.s" "L_RK_Foot_Claw_Jnt1_parentConstraint1.tg[0].ts"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt1.pm" "L_RK_Foot_Claw_Jnt1_parentConstraint1.tg[0].tpm"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt1.jo" "L_RK_Foot_Claw_Jnt1_parentConstraint1.tg[0].tjo"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt1.ssc" "L_RK_Foot_Claw_Jnt1_parentConstraint1.tg[0].tsc"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt1.is" "L_RK_Foot_Claw_Jnt1_parentConstraint1.tg[0].tis"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt1_parentConstraint1.w0" "L_RK_Foot_Claw_Jnt1_parentConstraint1.tg[0].tw"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt1.t" "L_RK_Foot_Claw_Jnt1_parentConstraint1.tg[1].tt"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt1.rp" "L_RK_Foot_Claw_Jnt1_parentConstraint1.tg[1].trp"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt1.rpt" "L_RK_Foot_Claw_Jnt1_parentConstraint1.tg[1].trt"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt1.r" "L_RK_Foot_Claw_Jnt1_parentConstraint1.tg[1].tr"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt1.ro" "L_RK_Foot_Claw_Jnt1_parentConstraint1.tg[1].tro"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt1.s" "L_RK_Foot_Claw_Jnt1_parentConstraint1.tg[1].ts"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt1.pm" "L_RK_Foot_Claw_Jnt1_parentConstraint1.tg[1].tpm"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt1.jo" "L_RK_Foot_Claw_Jnt1_parentConstraint1.tg[1].tjo"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt1.ssc" "L_RK_Foot_Claw_Jnt1_parentConstraint1.tg[1].tsc"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt1.is" "L_RK_Foot_Claw_Jnt1_parentConstraint1.tg[1].tis"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt1_parentConstraint1.w1" "L_RK_Foot_Claw_Jnt1_parentConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.LLegIKFK" "L_RK_Foot_Claw_Jnt1_parentConstraint1.w0"
+		;
+connectAttr "l_Leg_Reverse_Foot.ox" "L_RK_Foot_Claw_Jnt1_parentConstraint1.w1";
+connectAttr "L_RK_Foot_Claw_Jnt1.ssc" "L_RK_Foot_Claw_Jnt1_scaleConstraint1.tsc"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt1.pim" "L_RK_Foot_Claw_Jnt1_scaleConstraint1.cpim"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt1.s" "L_RK_Foot_Claw_Jnt1_scaleConstraint1.tg[0].ts"
+		;
+connectAttr "L_FK_Foot_Claw_Jnt1.pm" "L_RK_Foot_Claw_Jnt1_scaleConstraint1.tg[0].tpm"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt1_scaleConstraint1.w0" "L_RK_Foot_Claw_Jnt1_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt1.s" "L_RK_Foot_Claw_Jnt1_scaleConstraint1.tg[1].ts"
+		;
+connectAttr "L_IK_Foot_Claw_Jnt1.pm" "L_RK_Foot_Claw_Jnt1_scaleConstraint1.tg[1].tpm"
+		;
+connectAttr "L_RK_Foot_Claw_Jnt1_scaleConstraint1.w1" "L_RK_Foot_Claw_Jnt1_scaleConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.LLegIKFK" "L_RK_Foot_Claw_Jnt1_scaleConstraint1.w0"
+		;
+connectAttr "l_Leg_Reverse_Foot.ox" "L_RK_Foot_Claw_Jnt1_scaleConstraint1.w1";
+connectAttr "L_RK_Foot_Jnt2.ro" "L_RK_Foot_Jnt2_parentConstraint1.cro";
+connectAttr "L_RK_Foot_Jnt2.pim" "L_RK_Foot_Jnt2_parentConstraint1.cpim";
+connectAttr "L_RK_Foot_Jnt2.rp" "L_RK_Foot_Jnt2_parentConstraint1.crp";
+connectAttr "L_RK_Foot_Jnt2.rpt" "L_RK_Foot_Jnt2_parentConstraint1.crt";
+connectAttr "L_RK_Foot_Jnt2.jo" "L_RK_Foot_Jnt2_parentConstraint1.cjo";
+connectAttr "L_FK_Foot_Jnt2.t" "L_RK_Foot_Jnt2_parentConstraint1.tg[0].tt";
+connectAttr "L_FK_Foot_Jnt2.rp" "L_RK_Foot_Jnt2_parentConstraint1.tg[0].trp";
+connectAttr "L_FK_Foot_Jnt2.rpt" "L_RK_Foot_Jnt2_parentConstraint1.tg[0].trt";
+connectAttr "L_FK_Foot_Jnt2.r" "L_RK_Foot_Jnt2_parentConstraint1.tg[0].tr";
+connectAttr "L_FK_Foot_Jnt2.ro" "L_RK_Foot_Jnt2_parentConstraint1.tg[0].tro";
+connectAttr "L_FK_Foot_Jnt2.s" "L_RK_Foot_Jnt2_parentConstraint1.tg[0].ts";
+connectAttr "L_FK_Foot_Jnt2.pm" "L_RK_Foot_Jnt2_parentConstraint1.tg[0].tpm";
+connectAttr "L_FK_Foot_Jnt2.jo" "L_RK_Foot_Jnt2_parentConstraint1.tg[0].tjo";
+connectAttr "L_FK_Foot_Jnt2.ssc" "L_RK_Foot_Jnt2_parentConstraint1.tg[0].tsc";
+connectAttr "L_FK_Foot_Jnt2.is" "L_RK_Foot_Jnt2_parentConstraint1.tg[0].tis";
+connectAttr "L_RK_Foot_Jnt2_parentConstraint1.w0" "L_RK_Foot_Jnt2_parentConstraint1.tg[0].tw"
+		;
+connectAttr "L_IK_Foot_Jnt2.t" "L_RK_Foot_Jnt2_parentConstraint1.tg[1].tt";
+connectAttr "L_IK_Foot_Jnt2.rp" "L_RK_Foot_Jnt2_parentConstraint1.tg[1].trp";
+connectAttr "L_IK_Foot_Jnt2.rpt" "L_RK_Foot_Jnt2_parentConstraint1.tg[1].trt";
+connectAttr "L_IK_Foot_Jnt2.r" "L_RK_Foot_Jnt2_parentConstraint1.tg[1].tr";
+connectAttr "L_IK_Foot_Jnt2.ro" "L_RK_Foot_Jnt2_parentConstraint1.tg[1].tro";
+connectAttr "L_IK_Foot_Jnt2.s" "L_RK_Foot_Jnt2_parentConstraint1.tg[1].ts";
+connectAttr "L_IK_Foot_Jnt2.pm" "L_RK_Foot_Jnt2_parentConstraint1.tg[1].tpm";
+connectAttr "L_IK_Foot_Jnt2.jo" "L_RK_Foot_Jnt2_parentConstraint1.tg[1].tjo";
+connectAttr "L_IK_Foot_Jnt2.ssc" "L_RK_Foot_Jnt2_parentConstraint1.tg[1].tsc";
+connectAttr "L_IK_Foot_Jnt2.is" "L_RK_Foot_Jnt2_parentConstraint1.tg[1].tis";
+connectAttr "L_RK_Foot_Jnt2_parentConstraint1.w1" "L_RK_Foot_Jnt2_parentConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.LLegIKFK" "L_RK_Foot_Jnt2_parentConstraint1.w0"
+		;
+connectAttr "l_Leg_Reverse_Foot.ox" "L_RK_Foot_Jnt2_parentConstraint1.w1";
+connectAttr "L_RK_Foot_Jnt2.ssc" "L_RK_Foot_Jnt2_scaleConstraint1.tsc";
+connectAttr "L_RK_Foot_Jnt2.pim" "L_RK_Foot_Jnt2_scaleConstraint1.cpim";
+connectAttr "L_FK_Foot_Jnt2.s" "L_RK_Foot_Jnt2_scaleConstraint1.tg[0].ts";
+connectAttr "L_FK_Foot_Jnt2.pm" "L_RK_Foot_Jnt2_scaleConstraint1.tg[0].tpm";
+connectAttr "L_RK_Foot_Jnt2_scaleConstraint1.w0" "L_RK_Foot_Jnt2_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "L_IK_Foot_Jnt2.s" "L_RK_Foot_Jnt2_scaleConstraint1.tg[1].ts";
+connectAttr "L_IK_Foot_Jnt2.pm" "L_RK_Foot_Jnt2_scaleConstraint1.tg[1].tpm";
+connectAttr "L_RK_Foot_Jnt2_scaleConstraint1.w1" "L_RK_Foot_Jnt2_scaleConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.LLegIKFK" "L_RK_Foot_Jnt2_scaleConstraint1.w0";
+connectAttr "l_Leg_Reverse_Foot.ox" "L_RK_Foot_Jnt2_scaleConstraint1.w1";
+connectAttr "L_RK_Foot_Jnt3.ro" "L_RK_Foot_Jnt3_parentConstraint1.cro";
+connectAttr "L_RK_Foot_Jnt3.pim" "L_RK_Foot_Jnt3_parentConstraint1.cpim";
+connectAttr "L_RK_Foot_Jnt3.rp" "L_RK_Foot_Jnt3_parentConstraint1.crp";
+connectAttr "L_RK_Foot_Jnt3.rpt" "L_RK_Foot_Jnt3_parentConstraint1.crt";
+connectAttr "L_RK_Foot_Jnt3.jo" "L_RK_Foot_Jnt3_parentConstraint1.cjo";
+connectAttr "L_FK_Foot_Jnt1.t" "L_RK_Foot_Jnt3_parentConstraint1.tg[0].tt";
+connectAttr "L_FK_Foot_Jnt1.rp" "L_RK_Foot_Jnt3_parentConstraint1.tg[0].trp";
+connectAttr "L_FK_Foot_Jnt1.rpt" "L_RK_Foot_Jnt3_parentConstraint1.tg[0].trt";
+connectAttr "L_FK_Foot_Jnt1.r" "L_RK_Foot_Jnt3_parentConstraint1.tg[0].tr";
+connectAttr "L_FK_Foot_Jnt1.ro" "L_RK_Foot_Jnt3_parentConstraint1.tg[0].tro";
+connectAttr "L_FK_Foot_Jnt1.s" "L_RK_Foot_Jnt3_parentConstraint1.tg[0].ts";
+connectAttr "L_FK_Foot_Jnt1.pm" "L_RK_Foot_Jnt3_parentConstraint1.tg[0].tpm";
+connectAttr "L_FK_Foot_Jnt1.jo" "L_RK_Foot_Jnt3_parentConstraint1.tg[0].tjo";
+connectAttr "L_FK_Foot_Jnt1.ssc" "L_RK_Foot_Jnt3_parentConstraint1.tg[0].tsc";
+connectAttr "L_FK_Foot_Jnt1.is" "L_RK_Foot_Jnt3_parentConstraint1.tg[0].tis";
+connectAttr "L_RK_Foot_Jnt3_parentConstraint1.w0" "L_RK_Foot_Jnt3_parentConstraint1.tg[0].tw"
+		;
+connectAttr "L_IK_Foot_Jnt1.t" "L_RK_Foot_Jnt3_parentConstraint1.tg[1].tt";
+connectAttr "L_IK_Foot_Jnt1.rp" "L_RK_Foot_Jnt3_parentConstraint1.tg[1].trp";
+connectAttr "L_IK_Foot_Jnt1.rpt" "L_RK_Foot_Jnt3_parentConstraint1.tg[1].trt";
+connectAttr "L_IK_Foot_Jnt1.r" "L_RK_Foot_Jnt3_parentConstraint1.tg[1].tr";
+connectAttr "L_IK_Foot_Jnt1.ro" "L_RK_Foot_Jnt3_parentConstraint1.tg[1].tro";
+connectAttr "L_IK_Foot_Jnt1.s" "L_RK_Foot_Jnt3_parentConstraint1.tg[1].ts";
+connectAttr "L_IK_Foot_Jnt1.pm" "L_RK_Foot_Jnt3_parentConstraint1.tg[1].tpm";
+connectAttr "L_IK_Foot_Jnt1.jo" "L_RK_Foot_Jnt3_parentConstraint1.tg[1].tjo";
+connectAttr "L_IK_Foot_Jnt1.ssc" "L_RK_Foot_Jnt3_parentConstraint1.tg[1].tsc";
+connectAttr "L_IK_Foot_Jnt1.is" "L_RK_Foot_Jnt3_parentConstraint1.tg[1].tis";
+connectAttr "L_RK_Foot_Jnt3_parentConstraint1.w1" "L_RK_Foot_Jnt3_parentConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.LLegIKFK" "L_RK_Foot_Jnt3_parentConstraint1.w0"
+		;
+connectAttr "l_Leg_Reverse_Foot.ox" "L_RK_Foot_Jnt3_parentConstraint1.w1";
+connectAttr "L_RK_Foot_Jnt3.ssc" "L_RK_Foot_Jnt3_scaleConstraint1.tsc";
+connectAttr "L_RK_Foot_Jnt3.pim" "L_RK_Foot_Jnt3_scaleConstraint1.cpim";
+connectAttr "L_FK_Foot_Jnt1.s" "L_RK_Foot_Jnt3_scaleConstraint1.tg[0].ts";
+connectAttr "L_FK_Foot_Jnt1.pm" "L_RK_Foot_Jnt3_scaleConstraint1.tg[0].tpm";
+connectAttr "L_RK_Foot_Jnt3_scaleConstraint1.w0" "L_RK_Foot_Jnt3_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "L_IK_Foot_Jnt1.s" "L_RK_Foot_Jnt3_scaleConstraint1.tg[1].ts";
+connectAttr "L_IK_Foot_Jnt1.pm" "L_RK_Foot_Jnt3_scaleConstraint1.tg[1].tpm";
+connectAttr "L_RK_Foot_Jnt3_scaleConstraint1.w1" "L_RK_Foot_Jnt3_scaleConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.LLegIKFK" "L_RK_Foot_Jnt3_scaleConstraint1.w0";
+connectAttr "l_Leg_Reverse_Foot.ox" "L_RK_Foot_Jnt3_scaleConstraint1.w1";
+connectAttr "L_RKLeg_Jnt2.ro" "L_RKLeg_Jnt2_parentConstraint1.cro";
+connectAttr "L_RKLeg_Jnt2.pim" "L_RKLeg_Jnt2_parentConstraint1.cpim";
+connectAttr "L_RKLeg_Jnt2.rp" "L_RKLeg_Jnt2_parentConstraint1.crp";
+connectAttr "L_RKLeg_Jnt2.rpt" "L_RKLeg_Jnt2_parentConstraint1.crt";
+connectAttr "L_RKLeg_Jnt2.jo" "L_RKLeg_Jnt2_parentConstraint1.cjo";
+connectAttr "L_FK_Leg_Jnt2.t" "L_RKLeg_Jnt2_parentConstraint1.tg[0].tt";
+connectAttr "L_FK_Leg_Jnt2.rp" "L_RKLeg_Jnt2_parentConstraint1.tg[0].trp";
+connectAttr "L_FK_Leg_Jnt2.rpt" "L_RKLeg_Jnt2_parentConstraint1.tg[0].trt";
+connectAttr "L_FK_Leg_Jnt2.r" "L_RKLeg_Jnt2_parentConstraint1.tg[0].tr";
+connectAttr "L_FK_Leg_Jnt2.ro" "L_RKLeg_Jnt2_parentConstraint1.tg[0].tro";
+connectAttr "L_FK_Leg_Jnt2.s" "L_RKLeg_Jnt2_parentConstraint1.tg[0].ts";
+connectAttr "L_FK_Leg_Jnt2.pm" "L_RKLeg_Jnt2_parentConstraint1.tg[0].tpm";
+connectAttr "L_FK_Leg_Jnt2.jo" "L_RKLeg_Jnt2_parentConstraint1.tg[0].tjo";
+connectAttr "L_FK_Leg_Jnt2.ssc" "L_RKLeg_Jnt2_parentConstraint1.tg[0].tsc";
+connectAttr "L_FK_Leg_Jnt2.is" "L_RKLeg_Jnt2_parentConstraint1.tg[0].tis";
+connectAttr "L_RKLeg_Jnt2_parentConstraint1.w0" "L_RKLeg_Jnt2_parentConstraint1.tg[0].tw"
+		;
+connectAttr "L_IKLeg_Jnt2.t" "L_RKLeg_Jnt2_parentConstraint1.tg[1].tt";
+connectAttr "L_IKLeg_Jnt2.rp" "L_RKLeg_Jnt2_parentConstraint1.tg[1].trp";
+connectAttr "L_IKLeg_Jnt2.rpt" "L_RKLeg_Jnt2_parentConstraint1.tg[1].trt";
+connectAttr "L_IKLeg_Jnt2.r" "L_RKLeg_Jnt2_parentConstraint1.tg[1].tr";
+connectAttr "L_IKLeg_Jnt2.ro" "L_RKLeg_Jnt2_parentConstraint1.tg[1].tro";
+connectAttr "L_IKLeg_Jnt2.s" "L_RKLeg_Jnt2_parentConstraint1.tg[1].ts";
+connectAttr "L_IKLeg_Jnt2.pm" "L_RKLeg_Jnt2_parentConstraint1.tg[1].tpm";
+connectAttr "L_IKLeg_Jnt2.jo" "L_RKLeg_Jnt2_parentConstraint1.tg[1].tjo";
+connectAttr "L_IKLeg_Jnt2.ssc" "L_RKLeg_Jnt2_parentConstraint1.tg[1].tsc";
+connectAttr "L_IKLeg_Jnt2.is" "L_RKLeg_Jnt2_parentConstraint1.tg[1].tis";
+connectAttr "L_RKLeg_Jnt2_parentConstraint1.w1" "L_RKLeg_Jnt2_parentConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.LLegIKFK" "L_RKLeg_Jnt2_parentConstraint1.w0";
+connectAttr "reverse2.ox" "L_RKLeg_Jnt2_parentConstraint1.w1";
+connectAttr "L_RKLeg_Jnt2.ssc" "L_RKLeg_Jnt2_scaleConstraint1.tsc";
+connectAttr "L_RKLeg_Jnt2.pim" "L_RKLeg_Jnt2_scaleConstraint1.cpim";
+connectAttr "L_FK_Leg_Jnt2.s" "L_RKLeg_Jnt2_scaleConstraint1.tg[0].ts";
+connectAttr "L_FK_Leg_Jnt2.pm" "L_RKLeg_Jnt2_scaleConstraint1.tg[0].tpm";
+connectAttr "L_RKLeg_Jnt2_scaleConstraint1.w0" "L_RKLeg_Jnt2_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "L_IKLeg_Jnt2.s" "L_RKLeg_Jnt2_scaleConstraint1.tg[1].ts";
+connectAttr "L_IKLeg_Jnt2.pm" "L_RKLeg_Jnt2_scaleConstraint1.tg[1].tpm";
+connectAttr "L_RKLeg_Jnt2_scaleConstraint1.w1" "L_RKLeg_Jnt2_scaleConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.LLegIKFK" "L_RKLeg_Jnt2_scaleConstraint1.w0";
+connectAttr "reverse2.ox" "L_RKLeg_Jnt2_scaleConstraint1.w1";
+connectAttr "L_RKLeg_Jnt1.ro" "L_RKLeg_Jnt1_parentConstraint1.cro";
+connectAttr "L_RKLeg_Jnt1.pim" "L_RKLeg_Jnt1_parentConstraint1.cpim";
+connectAttr "L_RKLeg_Jnt1.rp" "L_RKLeg_Jnt1_parentConstraint1.crp";
+connectAttr "L_RKLeg_Jnt1.rpt" "L_RKLeg_Jnt1_parentConstraint1.crt";
+connectAttr "L_RKLeg_Jnt1.jo" "L_RKLeg_Jnt1_parentConstraint1.cjo";
+connectAttr "L_FK_Leg_Jnt1.t" "L_RKLeg_Jnt1_parentConstraint1.tg[0].tt";
+connectAttr "L_FK_Leg_Jnt1.rp" "L_RKLeg_Jnt1_parentConstraint1.tg[0].trp";
+connectAttr "L_FK_Leg_Jnt1.rpt" "L_RKLeg_Jnt1_parentConstraint1.tg[0].trt";
+connectAttr "L_FK_Leg_Jnt1.r" "L_RKLeg_Jnt1_parentConstraint1.tg[0].tr";
+connectAttr "L_FK_Leg_Jnt1.ro" "L_RKLeg_Jnt1_parentConstraint1.tg[0].tro";
+connectAttr "L_FK_Leg_Jnt1.s" "L_RKLeg_Jnt1_parentConstraint1.tg[0].ts";
+connectAttr "L_FK_Leg_Jnt1.pm" "L_RKLeg_Jnt1_parentConstraint1.tg[0].tpm";
+connectAttr "L_FK_Leg_Jnt1.jo" "L_RKLeg_Jnt1_parentConstraint1.tg[0].tjo";
+connectAttr "L_FK_Leg_Jnt1.ssc" "L_RKLeg_Jnt1_parentConstraint1.tg[0].tsc";
+connectAttr "L_FK_Leg_Jnt1.is" "L_RKLeg_Jnt1_parentConstraint1.tg[0].tis";
+connectAttr "L_RKLeg_Jnt1_parentConstraint1.w0" "L_RKLeg_Jnt1_parentConstraint1.tg[0].tw"
+		;
+connectAttr "L_IKLeg_Jnt1.t" "L_RKLeg_Jnt1_parentConstraint1.tg[1].tt";
+connectAttr "L_IKLeg_Jnt1.rp" "L_RKLeg_Jnt1_parentConstraint1.tg[1].trp";
+connectAttr "L_IKLeg_Jnt1.rpt" "L_RKLeg_Jnt1_parentConstraint1.tg[1].trt";
+connectAttr "L_IKLeg_Jnt1.r" "L_RKLeg_Jnt1_parentConstraint1.tg[1].tr";
+connectAttr "L_IKLeg_Jnt1.ro" "L_RKLeg_Jnt1_parentConstraint1.tg[1].tro";
+connectAttr "L_IKLeg_Jnt1.s" "L_RKLeg_Jnt1_parentConstraint1.tg[1].ts";
+connectAttr "L_IKLeg_Jnt1.pm" "L_RKLeg_Jnt1_parentConstraint1.tg[1].tpm";
+connectAttr "L_IKLeg_Jnt1.jo" "L_RKLeg_Jnt1_parentConstraint1.tg[1].tjo";
+connectAttr "L_IKLeg_Jnt1.ssc" "L_RKLeg_Jnt1_parentConstraint1.tg[1].tsc";
+connectAttr "L_IKLeg_Jnt1.is" "L_RKLeg_Jnt1_parentConstraint1.tg[1].tis";
+connectAttr "L_RKLeg_Jnt1_parentConstraint1.w1" "L_RKLeg_Jnt1_parentConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.LLegIKFK" "L_RKLeg_Jnt1_parentConstraint1.w0";
+connectAttr "reverse2.ox" "L_RKLeg_Jnt1_parentConstraint1.w1";
+connectAttr "L_RKLeg_Jnt1.ssc" "L_RKLeg_Jnt1_scaleConstraint1.tsc";
+connectAttr "L_RKLeg_Jnt1.pim" "L_RKLeg_Jnt1_scaleConstraint1.cpim";
+connectAttr "L_FK_Leg_Jnt1.s" "L_RKLeg_Jnt1_scaleConstraint1.tg[0].ts";
+connectAttr "L_FK_Leg_Jnt1.pm" "L_RKLeg_Jnt1_scaleConstraint1.tg[0].tpm";
+connectAttr "L_RKLeg_Jnt1_scaleConstraint1.w0" "L_RKLeg_Jnt1_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "L_IKLeg_Jnt1.s" "L_RKLeg_Jnt1_scaleConstraint1.tg[1].ts";
+connectAttr "L_IKLeg_Jnt1.pm" "L_RKLeg_Jnt1_scaleConstraint1.tg[1].tpm";
+connectAttr "L_RKLeg_Jnt1_scaleConstraint1.w1" "L_RKLeg_Jnt1_scaleConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.LLegIKFK" "L_RKLeg_Jnt1_scaleConstraint1.w0";
+connectAttr "reverse2.ox" "L_RKLeg_Jnt1_scaleConstraint1.w1";
 connectAttr "R_Leg_Clav_Jnt_scaleConstraint1.csx" "R_Leg_Clav_Jnt.sx";
 connectAttr "R_Leg_Clav_Jnt_scaleConstraint1.csy" "R_Leg_Clav_Jnt.sy";
 connectAttr "R_Leg_Clav_Jnt_scaleConstraint1.csz" "R_Leg_Clav_Jnt.sz";
@@ -23229,19 +28160,583 @@ connectAttr "R_IKLeg_Jnt1_pointConstraint1.ctz" "R_IKLeg_Jnt1.tz";
 connectAttr "R_Leg_Clav_Jnt.s" "R_IKLeg_Jnt1.is";
 connectAttr "R_IKLeg_Jnt1.s" "R_IKLeg_Jnt2.is";
 connectAttr "R_IKLeg_Jnt2.s" "R_IKLeg_Jnt3.is";
-connectAttr "R_IKLeg_Jnt3.tx" "effector3.tx";
-connectAttr "R_IKLeg_Jnt3.ty" "effector3.ty";
-connectAttr "R_IKLeg_Jnt3.tz" "effector3.tz";
-connectAttr "R_IKLeg_Jnt3.opm" "effector3.opm";
+connectAttr "R_IKLeg_Jnt3.s" "R_IK_Foot_Jnt1.is";
+connectAttr "R_IK_Foot_Jnt1.s" "R_IK_Foot_Jnt2.is";
+connectAttr "R_IK_Foot_Jnt2.s" "R_IK_Foot_Claw_Jnt2.is";
+connectAttr "R_IK_Foot_Jnt2.s" "R_IK_Foot_Claw_Jnt3.is";
+connectAttr "R_IK_Foot_Jnt2.s" "R_IK_Foot_Claw_Jnt1.is";
+connectAttr "R_IK_Foot_Claw_Jnt3.tx" "effector21.tx";
+connectAttr "R_IK_Foot_Claw_Jnt3.ty" "effector21.ty";
+connectAttr "R_IK_Foot_Claw_Jnt3.tz" "effector21.tz";
+connectAttr "R_IK_Foot_Claw_Jnt3.opm" "effector21.opm";
+connectAttr "R_IK_Foot_Claw_Jnt1.tx" "effector23.tx";
+connectAttr "R_IK_Foot_Claw_Jnt1.ty" "effector23.ty";
+connectAttr "R_IK_Foot_Claw_Jnt1.tz" "effector23.tz";
+connectAttr "R_IK_Foot_Claw_Jnt1.opm" "effector23.opm";
+connectAttr "R_IK_Foot_Claw_Jnt2.tx" "effector24.tx";
+connectAttr "R_IK_Foot_Claw_Jnt2.ty" "effector24.ty";
+connectAttr "R_IK_Foot_Claw_Jnt2.tz" "effector24.tz";
+connectAttr "R_IK_Foot_Claw_Jnt2.opm" "effector24.opm";
+connectAttr "R_IK_Foot_Jnt2.tx" "effector11.tx";
+connectAttr "R_IK_Foot_Jnt2.ty" "effector11.ty";
+connectAttr "R_IK_Foot_Jnt2.tz" "effector11.tz";
+connectAttr "R_IK_Foot_Jnt2.opm" "effector11.opm";
+connectAttr "R_IKLeg_Jnt3.tx" "effector4.tx";
+connectAttr "R_IKLeg_Jnt3.ty" "effector4.ty";
+connectAttr "R_IKLeg_Jnt3.tz" "effector4.tz";
+connectAttr "R_IKLeg_Jnt3.opm" "effector4.opm";
 connectAttr "R_IKLeg_Jnt1.pim" "R_IKLeg_Jnt1_pointConstraint1.cpim";
 connectAttr "R_IKLeg_Jnt1.rp" "R_IKLeg_Jnt1_pointConstraint1.crp";
 connectAttr "R_IKLeg_Jnt1.rpt" "R_IKLeg_Jnt1_pointConstraint1.crt";
-connectAttr "R_Leg_IK_Base_Ctrl.t" "R_IKLeg_Jnt1_pointConstraint1.tg[0].tt";
-connectAttr "R_Leg_IK_Base_Ctrl.rp" "R_IKLeg_Jnt1_pointConstraint1.tg[0].trp";
-connectAttr "R_Leg_IK_Base_Ctrl.rpt" "R_IKLeg_Jnt1_pointConstraint1.tg[0].trt";
-connectAttr "R_Leg_IK_Base_Ctrl.pm" "R_IKLeg_Jnt1_pointConstraint1.tg[0].tpm";
+connectAttr "R_Leg_IK_Base_CTRL.t" "R_IKLeg_Jnt1_pointConstraint1.tg[0].tt";
+connectAttr "R_Leg_IK_Base_CTRL.rp" "R_IKLeg_Jnt1_pointConstraint1.tg[0].trp";
+connectAttr "R_Leg_IK_Base_CTRL.rpt" "R_IKLeg_Jnt1_pointConstraint1.tg[0].trt";
+connectAttr "R_Leg_IK_Base_CTRL.pm" "R_IKLeg_Jnt1_pointConstraint1.tg[0].tpm";
 connectAttr "R_IKLeg_Jnt1_pointConstraint1.w0" "R_IKLeg_Jnt1_pointConstraint1.tg[0].tw"
 		;
+connectAttr "R_RKLeg_Jnt1_scaleConstraint1.csx" "R_RKLeg_Jnt1.sx";
+connectAttr "R_RKLeg_Jnt1_scaleConstraint1.csy" "R_RKLeg_Jnt1.sy";
+connectAttr "R_RKLeg_Jnt1_scaleConstraint1.csz" "R_RKLeg_Jnt1.sz";
+connectAttr "R_Leg_Clav_Jnt.s" "R_RKLeg_Jnt1.is";
+connectAttr "R_RKLeg_Jnt1_parentConstraint1.ctx" "R_RKLeg_Jnt1.tx";
+connectAttr "R_RKLeg_Jnt1_parentConstraint1.cty" "R_RKLeg_Jnt1.ty";
+connectAttr "R_RKLeg_Jnt1_parentConstraint1.ctz" "R_RKLeg_Jnt1.tz";
+connectAttr "R_RKLeg_Jnt1_parentConstraint1.crx" "R_RKLeg_Jnt1.rx";
+connectAttr "R_RKLeg_Jnt1_parentConstraint1.cry" "R_RKLeg_Jnt1.ry";
+connectAttr "R_RKLeg_Jnt1_parentConstraint1.crz" "R_RKLeg_Jnt1.rz";
+connectAttr "R_RKLeg_Jnt1.s" "R_RKLeg_Jnt2.is";
+connectAttr "R_RKLeg_Jnt2_scaleConstraint1.csx" "R_RKLeg_Jnt2.sx";
+connectAttr "R_RKLeg_Jnt2_scaleConstraint1.csy" "R_RKLeg_Jnt2.sy";
+connectAttr "R_RKLeg_Jnt2_scaleConstraint1.csz" "R_RKLeg_Jnt2.sz";
+connectAttr "R_RKLeg_Jnt2_parentConstraint1.ctx" "R_RKLeg_Jnt2.tx";
+connectAttr "R_RKLeg_Jnt2_parentConstraint1.cty" "R_RKLeg_Jnt2.ty";
+connectAttr "R_RKLeg_Jnt2_parentConstraint1.ctz" "R_RKLeg_Jnt2.tz";
+connectAttr "R_RKLeg_Jnt2_parentConstraint1.crx" "R_RKLeg_Jnt2.rx";
+connectAttr "R_RKLeg_Jnt2_parentConstraint1.cry" "R_RKLeg_Jnt2.ry";
+connectAttr "R_RKLeg_Jnt2_parentConstraint1.crz" "R_RKLeg_Jnt2.rz";
+connectAttr "R_RKLeg_Jnt2.s" "R_RKLeg_Jnt3.is";
+connectAttr "R_RKLeg_Jnt3_parentConstraint1.ctx" "R_RKLeg_Jnt3.tx";
+connectAttr "R_RKLeg_Jnt3_parentConstraint1.cty" "R_RKLeg_Jnt3.ty";
+connectAttr "R_RKLeg_Jnt3_parentConstraint1.ctz" "R_RKLeg_Jnt3.tz";
+connectAttr "R_RKLeg_Jnt3_parentConstraint1.crx" "R_RKLeg_Jnt3.rx";
+connectAttr "R_RKLeg_Jnt3_parentConstraint1.cry" "R_RKLeg_Jnt3.ry";
+connectAttr "R_RKLeg_Jnt3_parentConstraint1.crz" "R_RKLeg_Jnt3.rz";
+connectAttr "R_RKLeg_Jnt3_scaleConstraint1.csx" "R_RKLeg_Jnt3.sx";
+connectAttr "R_RKLeg_Jnt3_scaleConstraint1.csy" "R_RKLeg_Jnt3.sy";
+connectAttr "R_RKLeg_Jnt3_scaleConstraint1.csz" "R_RKLeg_Jnt3.sz";
+connectAttr "R_RKLeg_Jnt3.ro" "R_RKLeg_Jnt3_parentConstraint1.cro";
+connectAttr "R_RKLeg_Jnt3.pim" "R_RKLeg_Jnt3_parentConstraint1.cpim";
+connectAttr "R_RKLeg_Jnt3.rp" "R_RKLeg_Jnt3_parentConstraint1.crp";
+connectAttr "R_RKLeg_Jnt3.rpt" "R_RKLeg_Jnt3_parentConstraint1.crt";
+connectAttr "R_RKLeg_Jnt3.jo" "R_RKLeg_Jnt3_parentConstraint1.cjo";
+connectAttr "R_FK_Leg_Jnt3.t" "R_RKLeg_Jnt3_parentConstraint1.tg[0].tt";
+connectAttr "R_FK_Leg_Jnt3.rp" "R_RKLeg_Jnt3_parentConstraint1.tg[0].trp";
+connectAttr "R_FK_Leg_Jnt3.rpt" "R_RKLeg_Jnt3_parentConstraint1.tg[0].trt";
+connectAttr "R_FK_Leg_Jnt3.r" "R_RKLeg_Jnt3_parentConstraint1.tg[0].tr";
+connectAttr "R_FK_Leg_Jnt3.ro" "R_RKLeg_Jnt3_parentConstraint1.tg[0].tro";
+connectAttr "R_FK_Leg_Jnt3.s" "R_RKLeg_Jnt3_parentConstraint1.tg[0].ts";
+connectAttr "R_FK_Leg_Jnt3.pm" "R_RKLeg_Jnt3_parentConstraint1.tg[0].tpm";
+connectAttr "R_FK_Leg_Jnt3.jo" "R_RKLeg_Jnt3_parentConstraint1.tg[0].tjo";
+connectAttr "R_FK_Leg_Jnt3.ssc" "R_RKLeg_Jnt3_parentConstraint1.tg[0].tsc";
+connectAttr "R_FK_Leg_Jnt3.is" "R_RKLeg_Jnt3_parentConstraint1.tg[0].tis";
+connectAttr "R_RKLeg_Jnt3_parentConstraint1.w0" "R_RKLeg_Jnt3_parentConstraint1.tg[0].tw"
+		;
+connectAttr "R_IKLeg_Jnt3.t" "R_RKLeg_Jnt3_parentConstraint1.tg[1].tt";
+connectAttr "R_IKLeg_Jnt3.rp" "R_RKLeg_Jnt3_parentConstraint1.tg[1].trp";
+connectAttr "R_IKLeg_Jnt3.rpt" "R_RKLeg_Jnt3_parentConstraint1.tg[1].trt";
+connectAttr "R_IKLeg_Jnt3.r" "R_RKLeg_Jnt3_parentConstraint1.tg[1].tr";
+connectAttr "R_IKLeg_Jnt3.ro" "R_RKLeg_Jnt3_parentConstraint1.tg[1].tro";
+connectAttr "R_IKLeg_Jnt3.s" "R_RKLeg_Jnt3_parentConstraint1.tg[1].ts";
+connectAttr "R_IKLeg_Jnt3.pm" "R_RKLeg_Jnt3_parentConstraint1.tg[1].tpm";
+connectAttr "R_IKLeg_Jnt3.jo" "R_RKLeg_Jnt3_parentConstraint1.tg[1].tjo";
+connectAttr "R_IKLeg_Jnt3.ssc" "R_RKLeg_Jnt3_parentConstraint1.tg[1].tsc";
+connectAttr "R_IKLeg_Jnt3.is" "R_RKLeg_Jnt3_parentConstraint1.tg[1].tis";
+connectAttr "R_RKLeg_Jnt3_parentConstraint1.w1" "R_RKLeg_Jnt3_parentConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.RLegIKFK" "R_RKLeg_Jnt3_parentConstraint1.w0";
+connectAttr "reverse3.ox" "R_RKLeg_Jnt3_parentConstraint1.w1";
+connectAttr "R_RKLeg_Jnt3.ssc" "R_RKLeg_Jnt3_scaleConstraint1.tsc";
+connectAttr "R_RKLeg_Jnt3.pim" "R_RKLeg_Jnt3_scaleConstraint1.cpim";
+connectAttr "R_FK_Leg_Jnt3.s" "R_RKLeg_Jnt3_scaleConstraint1.tg[0].ts";
+connectAttr "R_FK_Leg_Jnt3.pm" "R_RKLeg_Jnt3_scaleConstraint1.tg[0].tpm";
+connectAttr "R_RKLeg_Jnt3_scaleConstraint1.w0" "R_RKLeg_Jnt3_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "R_IKLeg_Jnt3.s" "R_RKLeg_Jnt3_scaleConstraint1.tg[1].ts";
+connectAttr "R_IKLeg_Jnt3.pm" "R_RKLeg_Jnt3_scaleConstraint1.tg[1].tpm";
+connectAttr "R_RKLeg_Jnt3_scaleConstraint1.w1" "R_RKLeg_Jnt3_scaleConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.RLegIKFK" "R_RKLeg_Jnt3_scaleConstraint1.w0";
+connectAttr "reverse3.ox" "R_RKLeg_Jnt3_scaleConstraint1.w1";
+connectAttr "R_RKLeg_Jnt3.s" "R_RK_Foot_Jnt1.is";
+connectAttr "R_RK_Foot_Jnt1_scaleConstraint1.csx" "R_RK_Foot_Jnt1.sx";
+connectAttr "R_RK_Foot_Jnt1_scaleConstraint1.csy" "R_RK_Foot_Jnt1.sy";
+connectAttr "R_RK_Foot_Jnt1_scaleConstraint1.csz" "R_RK_Foot_Jnt1.sz";
+connectAttr "R_RK_Foot_Jnt1_parentConstraint1.ctx" "R_RK_Foot_Jnt1.tx";
+connectAttr "R_RK_Foot_Jnt1_parentConstraint1.cty" "R_RK_Foot_Jnt1.ty";
+connectAttr "R_RK_Foot_Jnt1_parentConstraint1.ctz" "R_RK_Foot_Jnt1.tz";
+connectAttr "R_RK_Foot_Jnt1_parentConstraint1.crx" "R_RK_Foot_Jnt1.rx";
+connectAttr "R_RK_Foot_Jnt1_parentConstraint1.cry" "R_RK_Foot_Jnt1.ry";
+connectAttr "R_RK_Foot_Jnt1_parentConstraint1.crz" "R_RK_Foot_Jnt1.rz";
+connectAttr "R_RK_Foot_Jnt1.s" "R_RK_Foot_Jnt2.is";
+connectAttr "R_RK_Foot_Jnt2_scaleConstraint1.csx" "R_RK_Foot_Jnt2.sx";
+connectAttr "R_RK_Foot_Jnt2_scaleConstraint1.csy" "R_RK_Foot_Jnt2.sy";
+connectAttr "R_RK_Foot_Jnt2_scaleConstraint1.csz" "R_RK_Foot_Jnt2.sz";
+connectAttr "R_RK_Foot_Jnt2_parentConstraint1.ctx" "R_RK_Foot_Jnt2.tx";
+connectAttr "R_RK_Foot_Jnt2_parentConstraint1.cty" "R_RK_Foot_Jnt2.ty";
+connectAttr "R_RK_Foot_Jnt2_parentConstraint1.ctz" "R_RK_Foot_Jnt2.tz";
+connectAttr "R_RK_Foot_Jnt2_parentConstraint1.crx" "R_RK_Foot_Jnt2.rx";
+connectAttr "R_RK_Foot_Jnt2_parentConstraint1.cry" "R_RK_Foot_Jnt2.ry";
+connectAttr "R_RK_Foot_Jnt2_parentConstraint1.crz" "R_RK_Foot_Jnt2.rz";
+connectAttr "R_RK_Foot_Jnt2.s" "R_RK_Foot_Claw_Jnt2.is";
+connectAttr "R_RK_Foot_Claw_Jnt2_parentConstraint1.ctx" "R_RK_Foot_Claw_Jnt2.tx"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt2_parentConstraint1.cty" "R_RK_Foot_Claw_Jnt2.ty"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt2_parentConstraint1.ctz" "R_RK_Foot_Claw_Jnt2.tz"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt2_parentConstraint1.crx" "R_RK_Foot_Claw_Jnt2.rx"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt2_parentConstraint1.cry" "R_RK_Foot_Claw_Jnt2.ry"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt2_parentConstraint1.crz" "R_RK_Foot_Claw_Jnt2.rz"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt2_scaleConstraint1.csx" "R_RK_Foot_Claw_Jnt2.sx";
+connectAttr "R_RK_Foot_Claw_Jnt2_scaleConstraint1.csy" "R_RK_Foot_Claw_Jnt2.sy";
+connectAttr "R_RK_Foot_Claw_Jnt2_scaleConstraint1.csz" "R_RK_Foot_Claw_Jnt2.sz";
+connectAttr "R_RK_Foot_Claw_Jnt2.ro" "R_RK_Foot_Claw_Jnt2_parentConstraint1.cro"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt2.pim" "R_RK_Foot_Claw_Jnt2_parentConstraint1.cpim"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt2.rp" "R_RK_Foot_Claw_Jnt2_parentConstraint1.crp"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt2.rpt" "R_RK_Foot_Claw_Jnt2_parentConstraint1.crt"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt2.jo" "R_RK_Foot_Claw_Jnt2_parentConstraint1.cjo"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt2.t" "R_RK_Foot_Claw_Jnt2_parentConstraint1.tg[0].tt"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt2.rp" "R_RK_Foot_Claw_Jnt2_parentConstraint1.tg[0].trp"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt2.rpt" "R_RK_Foot_Claw_Jnt2_parentConstraint1.tg[0].trt"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt2.r" "R_RK_Foot_Claw_Jnt2_parentConstraint1.tg[0].tr"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt2.ro" "R_RK_Foot_Claw_Jnt2_parentConstraint1.tg[0].tro"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt2.s" "R_RK_Foot_Claw_Jnt2_parentConstraint1.tg[0].ts"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt2.pm" "R_RK_Foot_Claw_Jnt2_parentConstraint1.tg[0].tpm"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt2.jo" "R_RK_Foot_Claw_Jnt2_parentConstraint1.tg[0].tjo"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt2.ssc" "R_RK_Foot_Claw_Jnt2_parentConstraint1.tg[0].tsc"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt2.is" "R_RK_Foot_Claw_Jnt2_parentConstraint1.tg[0].tis"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt2_parentConstraint1.w0" "R_RK_Foot_Claw_Jnt2_parentConstraint1.tg[0].tw"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt2.t" "R_RK_Foot_Claw_Jnt2_parentConstraint1.tg[1].tt"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt2.rp" "R_RK_Foot_Claw_Jnt2_parentConstraint1.tg[1].trp"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt2.rpt" "R_RK_Foot_Claw_Jnt2_parentConstraint1.tg[1].trt"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt2.r" "R_RK_Foot_Claw_Jnt2_parentConstraint1.tg[1].tr"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt2.ro" "R_RK_Foot_Claw_Jnt2_parentConstraint1.tg[1].tro"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt2.s" "R_RK_Foot_Claw_Jnt2_parentConstraint1.tg[1].ts"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt2.pm" "R_RK_Foot_Claw_Jnt2_parentConstraint1.tg[1].tpm"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt2.jo" "R_RK_Foot_Claw_Jnt2_parentConstraint1.tg[1].tjo"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt2.ssc" "R_RK_Foot_Claw_Jnt2_parentConstraint1.tg[1].tsc"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt2.is" "R_RK_Foot_Claw_Jnt2_parentConstraint1.tg[1].tis"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt2_parentConstraint1.w1" "R_RK_Foot_Claw_Jnt2_parentConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.RLegIKFK" "R_RK_Foot_Claw_Jnt2_parentConstraint1.w0"
+		;
+connectAttr "R_Foot_Reverse.ox" "R_RK_Foot_Claw_Jnt2_parentConstraint1.w1";
+connectAttr "R_RK_Foot_Claw_Jnt2.ssc" "R_RK_Foot_Claw_Jnt2_scaleConstraint1.tsc"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt2.pim" "R_RK_Foot_Claw_Jnt2_scaleConstraint1.cpim"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt2.s" "R_RK_Foot_Claw_Jnt2_scaleConstraint1.tg[0].ts"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt2.pm" "R_RK_Foot_Claw_Jnt2_scaleConstraint1.tg[0].tpm"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt2_scaleConstraint1.w0" "R_RK_Foot_Claw_Jnt2_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt2.s" "R_RK_Foot_Claw_Jnt2_scaleConstraint1.tg[1].ts"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt2.pm" "R_RK_Foot_Claw_Jnt2_scaleConstraint1.tg[1].tpm"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt2_scaleConstraint1.w1" "R_RK_Foot_Claw_Jnt2_scaleConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.RLegIKFK" "R_RK_Foot_Claw_Jnt2_scaleConstraint1.w0"
+		;
+connectAttr "R_Foot_Reverse.ox" "R_RK_Foot_Claw_Jnt2_scaleConstraint1.w1";
+connectAttr "R_RK_Foot_Jnt2.s" "R_RK_Foot_Claw_Jnt3.is";
+connectAttr "R_RK_Foot_Claw_Jnt3_parentConstraint1.ctx" "R_RK_Foot_Claw_Jnt3.tx"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt3_parentConstraint1.cty" "R_RK_Foot_Claw_Jnt3.ty"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt3_parentConstraint1.ctz" "R_RK_Foot_Claw_Jnt3.tz"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt3_parentConstraint1.crx" "R_RK_Foot_Claw_Jnt3.rx"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt3_parentConstraint1.cry" "R_RK_Foot_Claw_Jnt3.ry"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt3_parentConstraint1.crz" "R_RK_Foot_Claw_Jnt3.rz"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt3_scaleConstraint1.csx" "R_RK_Foot_Claw_Jnt3.sx";
+connectAttr "R_RK_Foot_Claw_Jnt3_scaleConstraint1.csy" "R_RK_Foot_Claw_Jnt3.sy";
+connectAttr "R_RK_Foot_Claw_Jnt3_scaleConstraint1.csz" "R_RK_Foot_Claw_Jnt3.sz";
+connectAttr "R_RK_Foot_Claw_Jnt3.ro" "R_RK_Foot_Claw_Jnt3_parentConstraint1.cro"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt3.pim" "R_RK_Foot_Claw_Jnt3_parentConstraint1.cpim"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt3.rp" "R_RK_Foot_Claw_Jnt3_parentConstraint1.crp"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt3.rpt" "R_RK_Foot_Claw_Jnt3_parentConstraint1.crt"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt3.jo" "R_RK_Foot_Claw_Jnt3_parentConstraint1.cjo"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt3.t" "R_RK_Foot_Claw_Jnt3_parentConstraint1.tg[0].tt"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt3.rp" "R_RK_Foot_Claw_Jnt3_parentConstraint1.tg[0].trp"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt3.rpt" "R_RK_Foot_Claw_Jnt3_parentConstraint1.tg[0].trt"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt3.r" "R_RK_Foot_Claw_Jnt3_parentConstraint1.tg[0].tr"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt3.ro" "R_RK_Foot_Claw_Jnt3_parentConstraint1.tg[0].tro"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt3.s" "R_RK_Foot_Claw_Jnt3_parentConstraint1.tg[0].ts"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt3.pm" "R_RK_Foot_Claw_Jnt3_parentConstraint1.tg[0].tpm"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt3.jo" "R_RK_Foot_Claw_Jnt3_parentConstraint1.tg[0].tjo"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt3.ssc" "R_RK_Foot_Claw_Jnt3_parentConstraint1.tg[0].tsc"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt3.is" "R_RK_Foot_Claw_Jnt3_parentConstraint1.tg[0].tis"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt3_parentConstraint1.w0" "R_RK_Foot_Claw_Jnt3_parentConstraint1.tg[0].tw"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt3.t" "R_RK_Foot_Claw_Jnt3_parentConstraint1.tg[1].tt"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt3.rp" "R_RK_Foot_Claw_Jnt3_parentConstraint1.tg[1].trp"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt3.rpt" "R_RK_Foot_Claw_Jnt3_parentConstraint1.tg[1].trt"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt3.r" "R_RK_Foot_Claw_Jnt3_parentConstraint1.tg[1].tr"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt3.ro" "R_RK_Foot_Claw_Jnt3_parentConstraint1.tg[1].tro"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt3.s" "R_RK_Foot_Claw_Jnt3_parentConstraint1.tg[1].ts"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt3.pm" "R_RK_Foot_Claw_Jnt3_parentConstraint1.tg[1].tpm"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt3.jo" "R_RK_Foot_Claw_Jnt3_parentConstraint1.tg[1].tjo"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt3.ssc" "R_RK_Foot_Claw_Jnt3_parentConstraint1.tg[1].tsc"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt3.is" "R_RK_Foot_Claw_Jnt3_parentConstraint1.tg[1].tis"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt3_parentConstraint1.w1" "R_RK_Foot_Claw_Jnt3_parentConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.RLegIKFK" "R_RK_Foot_Claw_Jnt3_parentConstraint1.w0"
+		;
+connectAttr "R_Foot_Reverse.ox" "R_RK_Foot_Claw_Jnt3_parentConstraint1.w1";
+connectAttr "R_RK_Foot_Claw_Jnt3.ssc" "R_RK_Foot_Claw_Jnt3_scaleConstraint1.tsc"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt3.pim" "R_RK_Foot_Claw_Jnt3_scaleConstraint1.cpim"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt3.s" "R_RK_Foot_Claw_Jnt3_scaleConstraint1.tg[0].ts"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt3.pm" "R_RK_Foot_Claw_Jnt3_scaleConstraint1.tg[0].tpm"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt3_scaleConstraint1.w0" "R_RK_Foot_Claw_Jnt3_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt3.s" "R_RK_Foot_Claw_Jnt3_scaleConstraint1.tg[1].ts"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt3.pm" "R_RK_Foot_Claw_Jnt3_scaleConstraint1.tg[1].tpm"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt3_scaleConstraint1.w1" "R_RK_Foot_Claw_Jnt3_scaleConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.RLegIKFK" "R_RK_Foot_Claw_Jnt3_scaleConstraint1.w0"
+		;
+connectAttr "R_Foot_Reverse.ox" "R_RK_Foot_Claw_Jnt3_scaleConstraint1.w1";
+connectAttr "R_RK_Foot_Jnt2.s" "R_RK_Foot_Claw_Jnt1.is";
+connectAttr "R_RK_Foot_Claw_Jnt1_parentConstraint1.ctx" "R_RK_Foot_Claw_Jnt1.tx"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt1_parentConstraint1.cty" "R_RK_Foot_Claw_Jnt1.ty"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt1_parentConstraint1.ctz" "R_RK_Foot_Claw_Jnt1.tz"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt1_parentConstraint1.crx" "R_RK_Foot_Claw_Jnt1.rx"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt1_parentConstraint1.cry" "R_RK_Foot_Claw_Jnt1.ry"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt1_parentConstraint1.crz" "R_RK_Foot_Claw_Jnt1.rz"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt1_scaleConstraint1.csx" "R_RK_Foot_Claw_Jnt1.sx";
+connectAttr "R_RK_Foot_Claw_Jnt1_scaleConstraint1.csy" "R_RK_Foot_Claw_Jnt1.sy";
+connectAttr "R_RK_Foot_Claw_Jnt1_scaleConstraint1.csz" "R_RK_Foot_Claw_Jnt1.sz";
+connectAttr "R_RK_Foot_Claw_Jnt1.ro" "R_RK_Foot_Claw_Jnt1_parentConstraint1.cro"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt1.pim" "R_RK_Foot_Claw_Jnt1_parentConstraint1.cpim"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt1.rp" "R_RK_Foot_Claw_Jnt1_parentConstraint1.crp"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt1.rpt" "R_RK_Foot_Claw_Jnt1_parentConstraint1.crt"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt1.jo" "R_RK_Foot_Claw_Jnt1_parentConstraint1.cjo"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt1.t" "R_RK_Foot_Claw_Jnt1_parentConstraint1.tg[0].tt"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt1.rp" "R_RK_Foot_Claw_Jnt1_parentConstraint1.tg[0].trp"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt1.rpt" "R_RK_Foot_Claw_Jnt1_parentConstraint1.tg[0].trt"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt1.r" "R_RK_Foot_Claw_Jnt1_parentConstraint1.tg[0].tr"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt1.ro" "R_RK_Foot_Claw_Jnt1_parentConstraint1.tg[0].tro"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt1.s" "R_RK_Foot_Claw_Jnt1_parentConstraint1.tg[0].ts"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt1.pm" "R_RK_Foot_Claw_Jnt1_parentConstraint1.tg[0].tpm"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt1.jo" "R_RK_Foot_Claw_Jnt1_parentConstraint1.tg[0].tjo"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt1.ssc" "R_RK_Foot_Claw_Jnt1_parentConstraint1.tg[0].tsc"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt1.is" "R_RK_Foot_Claw_Jnt1_parentConstraint1.tg[0].tis"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt1_parentConstraint1.w0" "R_RK_Foot_Claw_Jnt1_parentConstraint1.tg[0].tw"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt1.t" "R_RK_Foot_Claw_Jnt1_parentConstraint1.tg[1].tt"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt1.rp" "R_RK_Foot_Claw_Jnt1_parentConstraint1.tg[1].trp"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt1.rpt" "R_RK_Foot_Claw_Jnt1_parentConstraint1.tg[1].trt"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt1.r" "R_RK_Foot_Claw_Jnt1_parentConstraint1.tg[1].tr"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt1.ro" "R_RK_Foot_Claw_Jnt1_parentConstraint1.tg[1].tro"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt1.s" "R_RK_Foot_Claw_Jnt1_parentConstraint1.tg[1].ts"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt1.pm" "R_RK_Foot_Claw_Jnt1_parentConstraint1.tg[1].tpm"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt1.jo" "R_RK_Foot_Claw_Jnt1_parentConstraint1.tg[1].tjo"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt1.ssc" "R_RK_Foot_Claw_Jnt1_parentConstraint1.tg[1].tsc"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt1.is" "R_RK_Foot_Claw_Jnt1_parentConstraint1.tg[1].tis"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt1_parentConstraint1.w1" "R_RK_Foot_Claw_Jnt1_parentConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.RLegIKFK" "R_RK_Foot_Claw_Jnt1_parentConstraint1.w0"
+		;
+connectAttr "R_Foot_Reverse.ox" "R_RK_Foot_Claw_Jnt1_parentConstraint1.w1";
+connectAttr "R_RK_Foot_Claw_Jnt1.ssc" "R_RK_Foot_Claw_Jnt1_scaleConstraint1.tsc"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt1.pim" "R_RK_Foot_Claw_Jnt1_scaleConstraint1.cpim"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt1.s" "R_RK_Foot_Claw_Jnt1_scaleConstraint1.tg[0].ts"
+		;
+connectAttr "R_FK_Foot_Claw_Jnt1.pm" "R_RK_Foot_Claw_Jnt1_scaleConstraint1.tg[0].tpm"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt1_scaleConstraint1.w0" "R_RK_Foot_Claw_Jnt1_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt1.s" "R_RK_Foot_Claw_Jnt1_scaleConstraint1.tg[1].ts"
+		;
+connectAttr "R_IK_Foot_Claw_Jnt1.pm" "R_RK_Foot_Claw_Jnt1_scaleConstraint1.tg[1].tpm"
+		;
+connectAttr "R_RK_Foot_Claw_Jnt1_scaleConstraint1.w1" "R_RK_Foot_Claw_Jnt1_scaleConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.RLegIKFK" "R_RK_Foot_Claw_Jnt1_scaleConstraint1.w0"
+		;
+connectAttr "R_Foot_Reverse.ox" "R_RK_Foot_Claw_Jnt1_scaleConstraint1.w1";
+connectAttr "R_RK_Foot_Jnt2.ro" "R_RK_Foot_Jnt2_parentConstraint1.cro";
+connectAttr "R_RK_Foot_Jnt2.pim" "R_RK_Foot_Jnt2_parentConstraint1.cpim";
+connectAttr "R_RK_Foot_Jnt2.rp" "R_RK_Foot_Jnt2_parentConstraint1.crp";
+connectAttr "R_RK_Foot_Jnt2.rpt" "R_RK_Foot_Jnt2_parentConstraint1.crt";
+connectAttr "R_RK_Foot_Jnt2.jo" "R_RK_Foot_Jnt2_parentConstraint1.cjo";
+connectAttr "R_FK_Foot_Jnt2.t" "R_RK_Foot_Jnt2_parentConstraint1.tg[0].tt";
+connectAttr "R_FK_Foot_Jnt2.rp" "R_RK_Foot_Jnt2_parentConstraint1.tg[0].trp";
+connectAttr "R_FK_Foot_Jnt2.rpt" "R_RK_Foot_Jnt2_parentConstraint1.tg[0].trt";
+connectAttr "R_FK_Foot_Jnt2.r" "R_RK_Foot_Jnt2_parentConstraint1.tg[0].tr";
+connectAttr "R_FK_Foot_Jnt2.ro" "R_RK_Foot_Jnt2_parentConstraint1.tg[0].tro";
+connectAttr "R_FK_Foot_Jnt2.s" "R_RK_Foot_Jnt2_parentConstraint1.tg[0].ts";
+connectAttr "R_FK_Foot_Jnt2.pm" "R_RK_Foot_Jnt2_parentConstraint1.tg[0].tpm";
+connectAttr "R_FK_Foot_Jnt2.jo" "R_RK_Foot_Jnt2_parentConstraint1.tg[0].tjo";
+connectAttr "R_FK_Foot_Jnt2.ssc" "R_RK_Foot_Jnt2_parentConstraint1.tg[0].tsc";
+connectAttr "R_FK_Foot_Jnt2.is" "R_RK_Foot_Jnt2_parentConstraint1.tg[0].tis";
+connectAttr "R_RK_Foot_Jnt2_parentConstraint1.w0" "R_RK_Foot_Jnt2_parentConstraint1.tg[0].tw"
+		;
+connectAttr "R_IK_Foot_Jnt2.t" "R_RK_Foot_Jnt2_parentConstraint1.tg[1].tt";
+connectAttr "R_IK_Foot_Jnt2.rp" "R_RK_Foot_Jnt2_parentConstraint1.tg[1].trp";
+connectAttr "R_IK_Foot_Jnt2.rpt" "R_RK_Foot_Jnt2_parentConstraint1.tg[1].trt";
+connectAttr "R_IK_Foot_Jnt2.r" "R_RK_Foot_Jnt2_parentConstraint1.tg[1].tr";
+connectAttr "R_IK_Foot_Jnt2.ro" "R_RK_Foot_Jnt2_parentConstraint1.tg[1].tro";
+connectAttr "R_IK_Foot_Jnt2.s" "R_RK_Foot_Jnt2_parentConstraint1.tg[1].ts";
+connectAttr "R_IK_Foot_Jnt2.pm" "R_RK_Foot_Jnt2_parentConstraint1.tg[1].tpm";
+connectAttr "R_IK_Foot_Jnt2.jo" "R_RK_Foot_Jnt2_parentConstraint1.tg[1].tjo";
+connectAttr "R_IK_Foot_Jnt2.ssc" "R_RK_Foot_Jnt2_parentConstraint1.tg[1].tsc";
+connectAttr "R_IK_Foot_Jnt2.is" "R_RK_Foot_Jnt2_parentConstraint1.tg[1].tis";
+connectAttr "R_RK_Foot_Jnt2_parentConstraint1.w1" "R_RK_Foot_Jnt2_parentConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.RLegIKFK" "R_RK_Foot_Jnt2_parentConstraint1.w0"
+		;
+connectAttr "R_Foot_Reverse.ox" "R_RK_Foot_Jnt2_parentConstraint1.w1";
+connectAttr "R_RK_Foot_Jnt2.ssc" "R_RK_Foot_Jnt2_scaleConstraint1.tsc";
+connectAttr "R_RK_Foot_Jnt2.pim" "R_RK_Foot_Jnt2_scaleConstraint1.cpim";
+connectAttr "R_FK_Foot_Jnt2.s" "R_RK_Foot_Jnt2_scaleConstraint1.tg[0].ts";
+connectAttr "R_FK_Foot_Jnt2.pm" "R_RK_Foot_Jnt2_scaleConstraint1.tg[0].tpm";
+connectAttr "R_RK_Foot_Jnt2_scaleConstraint1.w0" "R_RK_Foot_Jnt2_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "R_IK_Foot_Jnt2.s" "R_RK_Foot_Jnt2_scaleConstraint1.tg[1].ts";
+connectAttr "R_IK_Foot_Jnt2.pm" "R_RK_Foot_Jnt2_scaleConstraint1.tg[1].tpm";
+connectAttr "R_RK_Foot_Jnt2_scaleConstraint1.w1" "R_RK_Foot_Jnt2_scaleConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.RLegIKFK" "R_RK_Foot_Jnt2_scaleConstraint1.w0";
+connectAttr "R_Foot_Reverse.ox" "R_RK_Foot_Jnt2_scaleConstraint1.w1";
+connectAttr "R_RK_Foot_Jnt1.ro" "R_RK_Foot_Jnt1_parentConstraint1.cro";
+connectAttr "R_RK_Foot_Jnt1.pim" "R_RK_Foot_Jnt1_parentConstraint1.cpim";
+connectAttr "R_RK_Foot_Jnt1.rp" "R_RK_Foot_Jnt1_parentConstraint1.crp";
+connectAttr "R_RK_Foot_Jnt1.rpt" "R_RK_Foot_Jnt1_parentConstraint1.crt";
+connectAttr "R_RK_Foot_Jnt1.jo" "R_RK_Foot_Jnt1_parentConstraint1.cjo";
+connectAttr "R_FK_Foot_Jnt1.t" "R_RK_Foot_Jnt1_parentConstraint1.tg[0].tt";
+connectAttr "R_FK_Foot_Jnt1.rp" "R_RK_Foot_Jnt1_parentConstraint1.tg[0].trp";
+connectAttr "R_FK_Foot_Jnt1.rpt" "R_RK_Foot_Jnt1_parentConstraint1.tg[0].trt";
+connectAttr "R_FK_Foot_Jnt1.r" "R_RK_Foot_Jnt1_parentConstraint1.tg[0].tr";
+connectAttr "R_FK_Foot_Jnt1.ro" "R_RK_Foot_Jnt1_parentConstraint1.tg[0].tro";
+connectAttr "R_FK_Foot_Jnt1.s" "R_RK_Foot_Jnt1_parentConstraint1.tg[0].ts";
+connectAttr "R_FK_Foot_Jnt1.pm" "R_RK_Foot_Jnt1_parentConstraint1.tg[0].tpm";
+connectAttr "R_FK_Foot_Jnt1.jo" "R_RK_Foot_Jnt1_parentConstraint1.tg[0].tjo";
+connectAttr "R_FK_Foot_Jnt1.ssc" "R_RK_Foot_Jnt1_parentConstraint1.tg[0].tsc";
+connectAttr "R_FK_Foot_Jnt1.is" "R_RK_Foot_Jnt1_parentConstraint1.tg[0].tis";
+connectAttr "R_RK_Foot_Jnt1_parentConstraint1.w0" "R_RK_Foot_Jnt1_parentConstraint1.tg[0].tw"
+		;
+connectAttr "R_IK_Foot_Jnt1.t" "R_RK_Foot_Jnt1_parentConstraint1.tg[1].tt";
+connectAttr "R_IK_Foot_Jnt1.rp" "R_RK_Foot_Jnt1_parentConstraint1.tg[1].trp";
+connectAttr "R_IK_Foot_Jnt1.rpt" "R_RK_Foot_Jnt1_parentConstraint1.tg[1].trt";
+connectAttr "R_IK_Foot_Jnt1.r" "R_RK_Foot_Jnt1_parentConstraint1.tg[1].tr";
+connectAttr "R_IK_Foot_Jnt1.ro" "R_RK_Foot_Jnt1_parentConstraint1.tg[1].tro";
+connectAttr "R_IK_Foot_Jnt1.s" "R_RK_Foot_Jnt1_parentConstraint1.tg[1].ts";
+connectAttr "R_IK_Foot_Jnt1.pm" "R_RK_Foot_Jnt1_parentConstraint1.tg[1].tpm";
+connectAttr "R_IK_Foot_Jnt1.jo" "R_RK_Foot_Jnt1_parentConstraint1.tg[1].tjo";
+connectAttr "R_IK_Foot_Jnt1.ssc" "R_RK_Foot_Jnt1_parentConstraint1.tg[1].tsc";
+connectAttr "R_IK_Foot_Jnt1.is" "R_RK_Foot_Jnt1_parentConstraint1.tg[1].tis";
+connectAttr "R_RK_Foot_Jnt1_parentConstraint1.w1" "R_RK_Foot_Jnt1_parentConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.RLegIKFK" "R_RK_Foot_Jnt1_parentConstraint1.w0"
+		;
+connectAttr "R_Foot_Reverse.ox" "R_RK_Foot_Jnt1_parentConstraint1.w1";
+connectAttr "R_RK_Foot_Jnt1.ssc" "R_RK_Foot_Jnt1_scaleConstraint1.tsc";
+connectAttr "R_RK_Foot_Jnt1.pim" "R_RK_Foot_Jnt1_scaleConstraint1.cpim";
+connectAttr "R_FK_Foot_Jnt1.s" "R_RK_Foot_Jnt1_scaleConstraint1.tg[0].ts";
+connectAttr "R_FK_Foot_Jnt1.pm" "R_RK_Foot_Jnt1_scaleConstraint1.tg[0].tpm";
+connectAttr "R_RK_Foot_Jnt1_scaleConstraint1.w0" "R_RK_Foot_Jnt1_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "R_IK_Foot_Jnt1.s" "R_RK_Foot_Jnt1_scaleConstraint1.tg[1].ts";
+connectAttr "R_IK_Foot_Jnt1.pm" "R_RK_Foot_Jnt1_scaleConstraint1.tg[1].tpm";
+connectAttr "R_RK_Foot_Jnt1_scaleConstraint1.w1" "R_RK_Foot_Jnt1_scaleConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.RLegIKFK" "R_RK_Foot_Jnt1_scaleConstraint1.w0";
+connectAttr "R_Foot_Reverse.ox" "R_RK_Foot_Jnt1_scaleConstraint1.w1";
+connectAttr "R_RKLeg_Jnt2.ro" "R_RKLeg_Jnt2_parentConstraint1.cro";
+connectAttr "R_RKLeg_Jnt2.pim" "R_RKLeg_Jnt2_parentConstraint1.cpim";
+connectAttr "R_RKLeg_Jnt2.rp" "R_RKLeg_Jnt2_parentConstraint1.crp";
+connectAttr "R_RKLeg_Jnt2.rpt" "R_RKLeg_Jnt2_parentConstraint1.crt";
+connectAttr "R_RKLeg_Jnt2.jo" "R_RKLeg_Jnt2_parentConstraint1.cjo";
+connectAttr "R_FK_Leg_Jnt2.t" "R_RKLeg_Jnt2_parentConstraint1.tg[0].tt";
+connectAttr "R_FK_Leg_Jnt2.rp" "R_RKLeg_Jnt2_parentConstraint1.tg[0].trp";
+connectAttr "R_FK_Leg_Jnt2.rpt" "R_RKLeg_Jnt2_parentConstraint1.tg[0].trt";
+connectAttr "R_FK_Leg_Jnt2.r" "R_RKLeg_Jnt2_parentConstraint1.tg[0].tr";
+connectAttr "R_FK_Leg_Jnt2.ro" "R_RKLeg_Jnt2_parentConstraint1.tg[0].tro";
+connectAttr "R_FK_Leg_Jnt2.s" "R_RKLeg_Jnt2_parentConstraint1.tg[0].ts";
+connectAttr "R_FK_Leg_Jnt2.pm" "R_RKLeg_Jnt2_parentConstraint1.tg[0].tpm";
+connectAttr "R_FK_Leg_Jnt2.jo" "R_RKLeg_Jnt2_parentConstraint1.tg[0].tjo";
+connectAttr "R_FK_Leg_Jnt2.ssc" "R_RKLeg_Jnt2_parentConstraint1.tg[0].tsc";
+connectAttr "R_FK_Leg_Jnt2.is" "R_RKLeg_Jnt2_parentConstraint1.tg[0].tis";
+connectAttr "R_RKLeg_Jnt2_parentConstraint1.w0" "R_RKLeg_Jnt2_parentConstraint1.tg[0].tw"
+		;
+connectAttr "R_IKLeg_Jnt2.t" "R_RKLeg_Jnt2_parentConstraint1.tg[1].tt";
+connectAttr "R_IKLeg_Jnt2.rp" "R_RKLeg_Jnt2_parentConstraint1.tg[1].trp";
+connectAttr "R_IKLeg_Jnt2.rpt" "R_RKLeg_Jnt2_parentConstraint1.tg[1].trt";
+connectAttr "R_IKLeg_Jnt2.r" "R_RKLeg_Jnt2_parentConstraint1.tg[1].tr";
+connectAttr "R_IKLeg_Jnt2.ro" "R_RKLeg_Jnt2_parentConstraint1.tg[1].tro";
+connectAttr "R_IKLeg_Jnt2.s" "R_RKLeg_Jnt2_parentConstraint1.tg[1].ts";
+connectAttr "R_IKLeg_Jnt2.pm" "R_RKLeg_Jnt2_parentConstraint1.tg[1].tpm";
+connectAttr "R_IKLeg_Jnt2.jo" "R_RKLeg_Jnt2_parentConstraint1.tg[1].tjo";
+connectAttr "R_IKLeg_Jnt2.ssc" "R_RKLeg_Jnt2_parentConstraint1.tg[1].tsc";
+connectAttr "R_IKLeg_Jnt2.is" "R_RKLeg_Jnt2_parentConstraint1.tg[1].tis";
+connectAttr "R_RKLeg_Jnt2_parentConstraint1.w1" "R_RKLeg_Jnt2_parentConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.RLegIKFK" "R_RKLeg_Jnt2_parentConstraint1.w0";
+connectAttr "reverse3.ox" "R_RKLeg_Jnt2_parentConstraint1.w1";
+connectAttr "R_RKLeg_Jnt2.ssc" "R_RKLeg_Jnt2_scaleConstraint1.tsc";
+connectAttr "R_RKLeg_Jnt2.pim" "R_RKLeg_Jnt2_scaleConstraint1.cpim";
+connectAttr "R_FK_Leg_Jnt2.s" "R_RKLeg_Jnt2_scaleConstraint1.tg[0].ts";
+connectAttr "R_FK_Leg_Jnt2.pm" "R_RKLeg_Jnt2_scaleConstraint1.tg[0].tpm";
+connectAttr "R_RKLeg_Jnt2_scaleConstraint1.w0" "R_RKLeg_Jnt2_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "R_IKLeg_Jnt2.s" "R_RKLeg_Jnt2_scaleConstraint1.tg[1].ts";
+connectAttr "R_IKLeg_Jnt2.pm" "R_RKLeg_Jnt2_scaleConstraint1.tg[1].tpm";
+connectAttr "R_RKLeg_Jnt2_scaleConstraint1.w1" "R_RKLeg_Jnt2_scaleConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.RLegIKFK" "R_RKLeg_Jnt2_scaleConstraint1.w0";
+connectAttr "reverse3.ox" "R_RKLeg_Jnt2_scaleConstraint1.w1";
+connectAttr "R_RKLeg_Jnt1.ro" "R_RKLeg_Jnt1_parentConstraint1.cro";
+connectAttr "R_RKLeg_Jnt1.pim" "R_RKLeg_Jnt1_parentConstraint1.cpim";
+connectAttr "R_RKLeg_Jnt1.rp" "R_RKLeg_Jnt1_parentConstraint1.crp";
+connectAttr "R_RKLeg_Jnt1.rpt" "R_RKLeg_Jnt1_parentConstraint1.crt";
+connectAttr "R_RKLeg_Jnt1.jo" "R_RKLeg_Jnt1_parentConstraint1.cjo";
+connectAttr "R_FK_Leg_Jnt1.t" "R_RKLeg_Jnt1_parentConstraint1.tg[0].tt";
+connectAttr "R_FK_Leg_Jnt1.rp" "R_RKLeg_Jnt1_parentConstraint1.tg[0].trp";
+connectAttr "R_FK_Leg_Jnt1.rpt" "R_RKLeg_Jnt1_parentConstraint1.tg[0].trt";
+connectAttr "R_FK_Leg_Jnt1.r" "R_RKLeg_Jnt1_parentConstraint1.tg[0].tr";
+connectAttr "R_FK_Leg_Jnt1.ro" "R_RKLeg_Jnt1_parentConstraint1.tg[0].tro";
+connectAttr "R_FK_Leg_Jnt1.s" "R_RKLeg_Jnt1_parentConstraint1.tg[0].ts";
+connectAttr "R_FK_Leg_Jnt1.pm" "R_RKLeg_Jnt1_parentConstraint1.tg[0].tpm";
+connectAttr "R_FK_Leg_Jnt1.jo" "R_RKLeg_Jnt1_parentConstraint1.tg[0].tjo";
+connectAttr "R_FK_Leg_Jnt1.ssc" "R_RKLeg_Jnt1_parentConstraint1.tg[0].tsc";
+connectAttr "R_FK_Leg_Jnt1.is" "R_RKLeg_Jnt1_parentConstraint1.tg[0].tis";
+connectAttr "R_RKLeg_Jnt1_parentConstraint1.w0" "R_RKLeg_Jnt1_parentConstraint1.tg[0].tw"
+		;
+connectAttr "R_IKLeg_Jnt1.t" "R_RKLeg_Jnt1_parentConstraint1.tg[1].tt";
+connectAttr "R_IKLeg_Jnt1.rp" "R_RKLeg_Jnt1_parentConstraint1.tg[1].trp";
+connectAttr "R_IKLeg_Jnt1.rpt" "R_RKLeg_Jnt1_parentConstraint1.tg[1].trt";
+connectAttr "R_IKLeg_Jnt1.r" "R_RKLeg_Jnt1_parentConstraint1.tg[1].tr";
+connectAttr "R_IKLeg_Jnt1.ro" "R_RKLeg_Jnt1_parentConstraint1.tg[1].tro";
+connectAttr "R_IKLeg_Jnt1.s" "R_RKLeg_Jnt1_parentConstraint1.tg[1].ts";
+connectAttr "R_IKLeg_Jnt1.pm" "R_RKLeg_Jnt1_parentConstraint1.tg[1].tpm";
+connectAttr "R_IKLeg_Jnt1.jo" "R_RKLeg_Jnt1_parentConstraint1.tg[1].tjo";
+connectAttr "R_IKLeg_Jnt1.ssc" "R_RKLeg_Jnt1_parentConstraint1.tg[1].tsc";
+connectAttr "R_IKLeg_Jnt1.is" "R_RKLeg_Jnt1_parentConstraint1.tg[1].tis";
+connectAttr "R_RKLeg_Jnt1_parentConstraint1.w1" "R_RKLeg_Jnt1_parentConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.RLegIKFK" "R_RKLeg_Jnt1_parentConstraint1.w0";
+connectAttr "reverse3.ox" "R_RKLeg_Jnt1_parentConstraint1.w1";
+connectAttr "R_RKLeg_Jnt1.ssc" "R_RKLeg_Jnt1_scaleConstraint1.tsc";
+connectAttr "R_RKLeg_Jnt1.pim" "R_RKLeg_Jnt1_scaleConstraint1.cpim";
+connectAttr "R_FK_Leg_Jnt1.s" "R_RKLeg_Jnt1_scaleConstraint1.tg[0].ts";
+connectAttr "R_FK_Leg_Jnt1.pm" "R_RKLeg_Jnt1_scaleConstraint1.tg[0].tpm";
+connectAttr "R_RKLeg_Jnt1_scaleConstraint1.w0" "R_RKLeg_Jnt1_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "R_IKLeg_Jnt1.s" "R_RKLeg_Jnt1_scaleConstraint1.tg[1].ts";
+connectAttr "R_IKLeg_Jnt1.pm" "R_RKLeg_Jnt1_scaleConstraint1.tg[1].tpm";
+connectAttr "R_RKLeg_Jnt1_scaleConstraint1.w1" "R_RKLeg_Jnt1_scaleConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.RLegIKFK" "R_RKLeg_Jnt1_scaleConstraint1.w0";
+connectAttr "reverse3.ox" "R_RKLeg_Jnt1_scaleConstraint1.w1";
 connectAttr "Pelvis_Jnt.ro" "Pelvis_Jnt_parentConstraint1.cro";
 connectAttr "Pelvis_Jnt.pim" "Pelvis_Jnt_parentConstraint1.cpim";
 connectAttr "Pelvis_Jnt.rp" "Pelvis_Jnt_parentConstraint1.crp";
@@ -23421,7 +28916,192 @@ connectAttr "L_FK_Arm_Jnt3_parentConstraint1.ctz" "L_FK_Arm_Jnt3.tz";
 connectAttr "L_FK_Arm_Jnt3_parentConstraint1.crx" "L_FK_Arm_Jnt3.rx";
 connectAttr "L_FK_Arm_Jnt3_parentConstraint1.cry" "L_FK_Arm_Jnt3.ry";
 connectAttr "L_FK_Arm_Jnt3_parentConstraint1.crz" "L_FK_Arm_Jnt3.rz";
-connectAttr "L_FK_Arm_Jnt3.s" "L_FK_Hand_Jnt1.is";
+connectAttr "L_FK_Arm_Jnt3.ro" "L_FK_Arm_Jnt3_parentConstraint1.cro";
+connectAttr "L_FK_Arm_Jnt3.pim" "L_FK_Arm_Jnt3_parentConstraint1.cpim";
+connectAttr "L_FK_Arm_Jnt3.rp" "L_FK_Arm_Jnt3_parentConstraint1.crp";
+connectAttr "L_FK_Arm_Jnt3.rpt" "L_FK_Arm_Jnt3_parentConstraint1.crt";
+connectAttr "L_FK_Arm_Jnt3.jo" "L_FK_Arm_Jnt3_parentConstraint1.cjo";
+connectAttr "L_Arm_Ctrl_3.t" "L_FK_Arm_Jnt3_parentConstraint1.tg[0].tt";
+connectAttr "L_Arm_Ctrl_3.rp" "L_FK_Arm_Jnt3_parentConstraint1.tg[0].trp";
+connectAttr "L_Arm_Ctrl_3.rpt" "L_FK_Arm_Jnt3_parentConstraint1.tg[0].trt";
+connectAttr "L_Arm_Ctrl_3.r" "L_FK_Arm_Jnt3_parentConstraint1.tg[0].tr";
+connectAttr "L_Arm_Ctrl_3.ro" "L_FK_Arm_Jnt3_parentConstraint1.tg[0].tro";
+connectAttr "L_Arm_Ctrl_3.s" "L_FK_Arm_Jnt3_parentConstraint1.tg[0].ts";
+connectAttr "L_Arm_Ctrl_3.pm" "L_FK_Arm_Jnt3_parentConstraint1.tg[0].tpm";
+connectAttr "L_FK_Arm_Jnt3_parentConstraint1.w0" "L_FK_Arm_Jnt3_parentConstraint1.tg[0].tw"
+		;
+connectAttr "L_FK_Arm_Jnt3.ssc" "L_FK_Arm_Jnt3_scaleConstraint1.tsc";
+connectAttr "L_FK_Arm_Jnt3.pim" "L_FK_Arm_Jnt3_scaleConstraint1.cpim";
+connectAttr "L_Arm_Ctrl_3.s" "L_FK_Arm_Jnt3_scaleConstraint1.tg[0].ts";
+connectAttr "L_Arm_Ctrl_3.pm" "L_FK_Arm_Jnt3_scaleConstraint1.tg[0].tpm";
+connectAttr "L_FK_Arm_Jnt3_scaleConstraint1.w0" "L_FK_Arm_Jnt3_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "L_FK_Arm_Jnt2.ro" "L_FK_Arm_Jnt2_parentConstraint1.cro";
+connectAttr "L_FK_Arm_Jnt2.pim" "L_FK_Arm_Jnt2_parentConstraint1.cpim";
+connectAttr "L_FK_Arm_Jnt2.rp" "L_FK_Arm_Jnt2_parentConstraint1.crp";
+connectAttr "L_FK_Arm_Jnt2.rpt" "L_FK_Arm_Jnt2_parentConstraint1.crt";
+connectAttr "L_FK_Arm_Jnt2.jo" "L_FK_Arm_Jnt2_parentConstraint1.cjo";
+connectAttr "L_Arm_Ctrl_2.t" "L_FK_Arm_Jnt2_parentConstraint1.tg[0].tt";
+connectAttr "L_Arm_Ctrl_2.rp" "L_FK_Arm_Jnt2_parentConstraint1.tg[0].trp";
+connectAttr "L_Arm_Ctrl_2.rpt" "L_FK_Arm_Jnt2_parentConstraint1.tg[0].trt";
+connectAttr "L_Arm_Ctrl_2.r" "L_FK_Arm_Jnt2_parentConstraint1.tg[0].tr";
+connectAttr "L_Arm_Ctrl_2.ro" "L_FK_Arm_Jnt2_parentConstraint1.tg[0].tro";
+connectAttr "L_Arm_Ctrl_2.s" "L_FK_Arm_Jnt2_parentConstraint1.tg[0].ts";
+connectAttr "L_Arm_Ctrl_2.pm" "L_FK_Arm_Jnt2_parentConstraint1.tg[0].tpm";
+connectAttr "L_FK_Arm_Jnt2_parentConstraint1.w0" "L_FK_Arm_Jnt2_parentConstraint1.tg[0].tw"
+		;
+connectAttr "L_FK_Arm_Jnt2.ssc" "L_FK_Arm_Jnt2_scaleConstraint1.tsc";
+connectAttr "L_FK_Arm_Jnt2.pim" "L_FK_Arm_Jnt2_scaleConstraint1.cpim";
+connectAttr "L_Arm_Ctrl_2.s" "L_FK_Arm_Jnt2_scaleConstraint1.tg[0].ts";
+connectAttr "L_Arm_Ctrl_2.pm" "L_FK_Arm_Jnt2_scaleConstraint1.tg[0].tpm";
+connectAttr "L_FK_Arm_Jnt2_scaleConstraint1.w0" "L_FK_Arm_Jnt2_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "L_FK_Arm_Jnt1.ro" "L_FK_Arm_Jnt1_parentConstraint1.cro";
+connectAttr "L_FK_Arm_Jnt1.pim" "L_FK_Arm_Jnt1_parentConstraint1.cpim";
+connectAttr "L_FK_Arm_Jnt1.rp" "L_FK_Arm_Jnt1_parentConstraint1.crp";
+connectAttr "L_FK_Arm_Jnt1.rpt" "L_FK_Arm_Jnt1_parentConstraint1.crt";
+connectAttr "L_FK_Arm_Jnt1.jo" "L_FK_Arm_Jnt1_parentConstraint1.cjo";
+connectAttr "L_Arm_Ctrl_1.t" "L_FK_Arm_Jnt1_parentConstraint1.tg[0].tt";
+connectAttr "L_Arm_Ctrl_1.rp" "L_FK_Arm_Jnt1_parentConstraint1.tg[0].trp";
+connectAttr "L_Arm_Ctrl_1.rpt" "L_FK_Arm_Jnt1_parentConstraint1.tg[0].trt";
+connectAttr "L_Arm_Ctrl_1.r" "L_FK_Arm_Jnt1_parentConstraint1.tg[0].tr";
+connectAttr "L_Arm_Ctrl_1.ro" "L_FK_Arm_Jnt1_parentConstraint1.tg[0].tro";
+connectAttr "L_Arm_Ctrl_1.s" "L_FK_Arm_Jnt1_parentConstraint1.tg[0].ts";
+connectAttr "L_Arm_Ctrl_1.pm" "L_FK_Arm_Jnt1_parentConstraint1.tg[0].tpm";
+connectAttr "L_FK_Arm_Jnt1_parentConstraint1.w0" "L_FK_Arm_Jnt1_parentConstraint1.tg[0].tw"
+		;
+connectAttr "L_FK_Arm_Jnt1.ssc" "L_FK_Arm_Jnt1_scaleConstraint1.tsc";
+connectAttr "L_FK_Arm_Jnt1.pim" "L_FK_Arm_Jnt1_scaleConstraint1.cpim";
+connectAttr "L_Arm_Ctrl_1.s" "L_FK_Arm_Jnt1_scaleConstraint1.tg[0].ts";
+connectAttr "L_Arm_Ctrl_1.pm" "L_FK_Arm_Jnt1_scaleConstraint1.tg[0].tpm";
+connectAttr "L_FK_Arm_Jnt1_scaleConstraint1.w0" "L_FK_Arm_Jnt1_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "L_ArmClav_Jnt.ro" "L_ArmClav_Jnt_parentConstraint1.cro";
+connectAttr "L_ArmClav_Jnt.pim" "L_ArmClav_Jnt_parentConstraint1.cpim";
+connectAttr "L_ArmClav_Jnt.rp" "L_ArmClav_Jnt_parentConstraint1.crp";
+connectAttr "L_ArmClav_Jnt.rpt" "L_ArmClav_Jnt_parentConstraint1.crt";
+connectAttr "L_ArmClav_Jnt.jo" "L_ArmClav_Jnt_parentConstraint1.cjo";
+connectAttr "L_Arm_Clav_Ctrl.t" "L_ArmClav_Jnt_parentConstraint1.tg[0].tt";
+connectAttr "L_Arm_Clav_Ctrl.rp" "L_ArmClav_Jnt_parentConstraint1.tg[0].trp";
+connectAttr "L_Arm_Clav_Ctrl.rpt" "L_ArmClav_Jnt_parentConstraint1.tg[0].trt";
+connectAttr "L_Arm_Clav_Ctrl.r" "L_ArmClav_Jnt_parentConstraint1.tg[0].tr";
+connectAttr "L_Arm_Clav_Ctrl.ro" "L_ArmClav_Jnt_parentConstraint1.tg[0].tro";
+connectAttr "L_Arm_Clav_Ctrl.s" "L_ArmClav_Jnt_parentConstraint1.tg[0].ts";
+connectAttr "L_Arm_Clav_Ctrl.pm" "L_ArmClav_Jnt_parentConstraint1.tg[0].tpm";
+connectAttr "L_ArmClav_Jnt_parentConstraint1.w0" "L_ArmClav_Jnt_parentConstraint1.tg[0].tw"
+		;
+connectAttr "L_ArmClav_Jnt.ssc" "L_ArmClav_Jnt_scaleConstraint1.tsc";
+connectAttr "L_ArmClav_Jnt.pim" "L_ArmClav_Jnt_scaleConstraint1.cpim";
+connectAttr "L_Arm_Clav_Ctrl.s" "L_ArmClav_Jnt_scaleConstraint1.tg[0].ts";
+connectAttr "L_Arm_Clav_Ctrl.pm" "L_ArmClav_Jnt_scaleConstraint1.tg[0].tpm";
+connectAttr "L_ArmClav_Jnt_scaleConstraint1.w0" "L_ArmClav_Jnt_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "L_IKArm_Jnt1_pointConstraint1.ctx" "L_IKArm_Jnt1.tx";
+connectAttr "L_IKArm_Jnt1_pointConstraint1.cty" "L_IKArm_Jnt1.ty";
+connectAttr "L_IKArm_Jnt1_pointConstraint1.ctz" "L_IKArm_Jnt1.tz";
+connectAttr "L_ArmClav_Jnt.s" "L_IKArm_Jnt1.is";
+connectAttr "L_IKArm_Jnt1.s" "L_IKArm_Jnt2.is";
+connectAttr "L_IKArm_Jnt2.s" "L_IKArm_Jnt3.is";
+connectAttr "L_IKArm_Jnt3_orientConstraint1.crx" "L_IKArm_Jnt3.rx";
+connectAttr "L_IKArm_Jnt3_orientConstraint1.cry" "L_IKArm_Jnt3.ry";
+connectAttr "L_IKArm_Jnt3_orientConstraint1.crz" "L_IKArm_Jnt3.rz";
+connectAttr "L_IKArm_Jnt3.ro" "L_IKArm_Jnt3_orientConstraint1.cro";
+connectAttr "L_IKArm_Jnt3.pim" "L_IKArm_Jnt3_orientConstraint1.cpim";
+connectAttr "L_IKArm_Jnt3.jo" "L_IKArm_Jnt3_orientConstraint1.cjo";
+connectAttr "L_IKArm_Jnt3.is" "L_IKArm_Jnt3_orientConstraint1.is";
+connectAttr "L_Arm_IK_CTRL.r" "L_IKArm_Jnt3_orientConstraint1.tg[0].tr";
+connectAttr "L_Arm_IK_CTRL.ro" "L_IKArm_Jnt3_orientConstraint1.tg[0].tro";
+connectAttr "L_Arm_IK_CTRL.pm" "L_IKArm_Jnt3_orientConstraint1.tg[0].tpm";
+connectAttr "L_IKArm_Jnt3_orientConstraint1.w0" "L_IKArm_Jnt3_orientConstraint1.tg[0].tw"
+		;
+connectAttr "L_IKArm_Jnt3.tx" "effector1.tx";
+connectAttr "L_IKArm_Jnt3.ty" "effector1.ty";
+connectAttr "L_IKArm_Jnt3.tz" "effector1.tz";
+connectAttr "L_IKArm_Jnt3.opm" "effector1.opm";
+connectAttr "L_IKArm_Jnt1.pim" "L_IKArm_Jnt1_pointConstraint1.cpim";
+connectAttr "L_IKArm_Jnt1.rp" "L_IKArm_Jnt1_pointConstraint1.crp";
+connectAttr "L_IKArm_Jnt1.rpt" "L_IKArm_Jnt1_pointConstraint1.crt";
+connectAttr "L_Arm_IK_Base_CTRL.t" "L_IKArm_Jnt1_pointConstraint1.tg[0].tt";
+connectAttr "L_Arm_IK_Base_CTRL.rp" "L_IKArm_Jnt1_pointConstraint1.tg[0].trp";
+connectAttr "L_Arm_IK_Base_CTRL.rpt" "L_IKArm_Jnt1_pointConstraint1.tg[0].trt";
+connectAttr "L_Arm_IK_Base_CTRL.pm" "L_IKArm_Jnt1_pointConstraint1.tg[0].tpm";
+connectAttr "L_IKArm_Jnt1_pointConstraint1.w0" "L_IKArm_Jnt1_pointConstraint1.tg[0].tw"
+		;
+connectAttr "L_RKArm_Jnt1_scaleConstraint1.csx" "L_RKArm_Jnt1.sx";
+connectAttr "L_RKArm_Jnt1_scaleConstraint1.csy" "L_RKArm_Jnt1.sy";
+connectAttr "L_RKArm_Jnt1_scaleConstraint1.csz" "L_RKArm_Jnt1.sz";
+connectAttr "L_RKArm_Jnt1_parentConstraint1.ctx" "L_RKArm_Jnt1.tx";
+connectAttr "L_RKArm_Jnt1_parentConstraint1.cty" "L_RKArm_Jnt1.ty";
+connectAttr "L_RKArm_Jnt1_parentConstraint1.ctz" "L_RKArm_Jnt1.tz";
+connectAttr "L_RKArm_Jnt1_parentConstraint1.crx" "L_RKArm_Jnt1.rx";
+connectAttr "L_RKArm_Jnt1_parentConstraint1.cry" "L_RKArm_Jnt1.ry";
+connectAttr "L_RKArm_Jnt1_parentConstraint1.crz" "L_RKArm_Jnt1.rz";
+connectAttr "L_ArmClav_Jnt.s" "L_RKArm_Jnt1.is";
+connectAttr "L_RKArm_Jnt1.s" "L_RKArm_Jnt2.is";
+connectAttr "L_RKArm_Jnt2_scaleConstraint1.csx" "L_RKArm_Jnt2.sx";
+connectAttr "L_RKArm_Jnt2_scaleConstraint1.csy" "L_RKArm_Jnt2.sy";
+connectAttr "L_RKArm_Jnt2_scaleConstraint1.csz" "L_RKArm_Jnt2.sz";
+connectAttr "L_RKArm_Jnt2_parentConstraint1.ctx" "L_RKArm_Jnt2.tx";
+connectAttr "L_RKArm_Jnt2_parentConstraint1.cty" "L_RKArm_Jnt2.ty";
+connectAttr "L_RKArm_Jnt2_parentConstraint1.ctz" "L_RKArm_Jnt2.tz";
+connectAttr "L_RKArm_Jnt2_parentConstraint1.crx" "L_RKArm_Jnt2.rx";
+connectAttr "L_RKArm_Jnt2_parentConstraint1.cry" "L_RKArm_Jnt2.ry";
+connectAttr "L_RKArm_Jnt2_parentConstraint1.crz" "L_RKArm_Jnt2.rz";
+connectAttr "L_RKArm_Jnt2.s" "L_RKArm_Jnt3.is";
+connectAttr "L_RKArm_Jnt3_parentConstraint1.ctx" "L_RKArm_Jnt3.tx";
+connectAttr "L_RKArm_Jnt3_parentConstraint1.cty" "L_RKArm_Jnt3.ty";
+connectAttr "L_RKArm_Jnt3_parentConstraint1.ctz" "L_RKArm_Jnt3.tz";
+connectAttr "L_RKArm_Jnt3_parentConstraint1.crx" "L_RKArm_Jnt3.rx";
+connectAttr "L_RKArm_Jnt3_parentConstraint1.cry" "L_RKArm_Jnt3.ry";
+connectAttr "L_RKArm_Jnt3_parentConstraint1.crz" "L_RKArm_Jnt3.rz";
+connectAttr "L_RKArm_Jnt3_scaleConstraint1.csx" "L_RKArm_Jnt3.sx";
+connectAttr "L_RKArm_Jnt3_scaleConstraint1.csy" "L_RKArm_Jnt3.sy";
+connectAttr "L_RKArm_Jnt3_scaleConstraint1.csz" "L_RKArm_Jnt3.sz";
+connectAttr "L_RKArm_Jnt3.ro" "L_RKArm_Jnt3_parentConstraint1.cro";
+connectAttr "L_RKArm_Jnt3.pim" "L_RKArm_Jnt3_parentConstraint1.cpim";
+connectAttr "L_RKArm_Jnt3.rp" "L_RKArm_Jnt3_parentConstraint1.crp";
+connectAttr "L_RKArm_Jnt3.rpt" "L_RKArm_Jnt3_parentConstraint1.crt";
+connectAttr "L_RKArm_Jnt3.jo" "L_RKArm_Jnt3_parentConstraint1.cjo";
+connectAttr "L_FK_Arm_Jnt3.t" "L_RKArm_Jnt3_parentConstraint1.tg[0].tt";
+connectAttr "L_FK_Arm_Jnt3.rp" "L_RKArm_Jnt3_parentConstraint1.tg[0].trp";
+connectAttr "L_FK_Arm_Jnt3.rpt" "L_RKArm_Jnt3_parentConstraint1.tg[0].trt";
+connectAttr "L_FK_Arm_Jnt3.r" "L_RKArm_Jnt3_parentConstraint1.tg[0].tr";
+connectAttr "L_FK_Arm_Jnt3.ro" "L_RKArm_Jnt3_parentConstraint1.tg[0].tro";
+connectAttr "L_FK_Arm_Jnt3.s" "L_RKArm_Jnt3_parentConstraint1.tg[0].ts";
+connectAttr "L_FK_Arm_Jnt3.pm" "L_RKArm_Jnt3_parentConstraint1.tg[0].tpm";
+connectAttr "L_FK_Arm_Jnt3.jo" "L_RKArm_Jnt3_parentConstraint1.tg[0].tjo";
+connectAttr "L_FK_Arm_Jnt3.ssc" "L_RKArm_Jnt3_parentConstraint1.tg[0].tsc";
+connectAttr "L_FK_Arm_Jnt3.is" "L_RKArm_Jnt3_parentConstraint1.tg[0].tis";
+connectAttr "L_RKArm_Jnt3_parentConstraint1.w0" "L_RKArm_Jnt3_parentConstraint1.tg[0].tw"
+		;
+connectAttr "L_IKArm_Jnt3.t" "L_RKArm_Jnt3_parentConstraint1.tg[1].tt";
+connectAttr "L_IKArm_Jnt3.rp" "L_RKArm_Jnt3_parentConstraint1.tg[1].trp";
+connectAttr "L_IKArm_Jnt3.rpt" "L_RKArm_Jnt3_parentConstraint1.tg[1].trt";
+connectAttr "L_IKArm_Jnt3.r" "L_RKArm_Jnt3_parentConstraint1.tg[1].tr";
+connectAttr "L_IKArm_Jnt3.ro" "L_RKArm_Jnt3_parentConstraint1.tg[1].tro";
+connectAttr "L_IKArm_Jnt3.s" "L_RKArm_Jnt3_parentConstraint1.tg[1].ts";
+connectAttr "L_IKArm_Jnt3.pm" "L_RKArm_Jnt3_parentConstraint1.tg[1].tpm";
+connectAttr "L_IKArm_Jnt3.jo" "L_RKArm_Jnt3_parentConstraint1.tg[1].tjo";
+connectAttr "L_IKArm_Jnt3.ssc" "L_RKArm_Jnt3_parentConstraint1.tg[1].tsc";
+connectAttr "L_IKArm_Jnt3.is" "L_RKArm_Jnt3_parentConstraint1.tg[1].tis";
+connectAttr "L_RKArm_Jnt3_parentConstraint1.w1" "L_RKArm_Jnt3_parentConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.L_Arm_IKFK" "L_RKArm_Jnt3_parentConstraint1.w0"
+		;
+connectAttr "L_Arm_KFK_Reverse.ox" "L_RKArm_Jnt3_parentConstraint1.w1";
+connectAttr "L_RKArm_Jnt3.ssc" "L_RKArm_Jnt3_scaleConstraint1.tsc";
+connectAttr "L_RKArm_Jnt3.pim" "L_RKArm_Jnt3_scaleConstraint1.cpim";
+connectAttr "L_FK_Arm_Jnt3.s" "L_RKArm_Jnt3_scaleConstraint1.tg[0].ts";
+connectAttr "L_FK_Arm_Jnt3.pm" "L_RKArm_Jnt3_scaleConstraint1.tg[0].tpm";
+connectAttr "L_RKArm_Jnt3_scaleConstraint1.w0" "L_RKArm_Jnt3_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "L_IKArm_Jnt3.s" "L_RKArm_Jnt3_scaleConstraint1.tg[1].ts";
+connectAttr "L_IKArm_Jnt3.pm" "L_RKArm_Jnt3_scaleConstraint1.tg[1].tpm";
+connectAttr "L_RKArm_Jnt3_scaleConstraint1.w1" "L_RKArm_Jnt3_scaleConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.L_Arm_IKFK" "L_RKArm_Jnt3_scaleConstraint1.w0";
+connectAttr "L_Arm_KFK_Reverse.ox" "L_RKArm_Jnt3_scaleConstraint1.w1";
+connectAttr "L_RKArm_Jnt3.s" "L_FK_Hand_Jnt1.is";
 connectAttr "L_FK_Hand_Jnt1_scaleConstraint1.csx" "L_FK_Hand_Jnt1.sx";
 connectAttr "L_FK_Hand_Jnt1_scaleConstraint1.csy" "L_FK_Hand_Jnt1.sy";
 connectAttr "L_FK_Hand_Jnt1_scaleConstraint1.csz" "L_FK_Hand_Jnt1.sz";
@@ -23544,105 +29224,93 @@ connectAttr "L_Hand_Ctrl.s" "L_FK_Hand_Jnt1_scaleConstraint1.tg[0].ts";
 connectAttr "L_Hand_Ctrl.pm" "L_FK_Hand_Jnt1_scaleConstraint1.tg[0].tpm";
 connectAttr "L_FK_Hand_Jnt1_scaleConstraint1.w0" "L_FK_Hand_Jnt1_scaleConstraint1.tg[0].tw"
 		;
-connectAttr "L_FK_Arm_Jnt3.ro" "L_FK_Arm_Jnt3_parentConstraint1.cro";
-connectAttr "L_FK_Arm_Jnt3.pim" "L_FK_Arm_Jnt3_parentConstraint1.cpim";
-connectAttr "L_FK_Arm_Jnt3.rp" "L_FK_Arm_Jnt3_parentConstraint1.crp";
-connectAttr "L_FK_Arm_Jnt3.rpt" "L_FK_Arm_Jnt3_parentConstraint1.crt";
-connectAttr "L_FK_Arm_Jnt3.jo" "L_FK_Arm_Jnt3_parentConstraint1.cjo";
-connectAttr "L_Arm_Ctrl_3.t" "L_FK_Arm_Jnt3_parentConstraint1.tg[0].tt";
-connectAttr "L_Arm_Ctrl_3.rp" "L_FK_Arm_Jnt3_parentConstraint1.tg[0].trp";
-connectAttr "L_Arm_Ctrl_3.rpt" "L_FK_Arm_Jnt3_parentConstraint1.tg[0].trt";
-connectAttr "L_Arm_Ctrl_3.r" "L_FK_Arm_Jnt3_parentConstraint1.tg[0].tr";
-connectAttr "L_Arm_Ctrl_3.ro" "L_FK_Arm_Jnt3_parentConstraint1.tg[0].tro";
-connectAttr "L_Arm_Ctrl_3.s" "L_FK_Arm_Jnt3_parentConstraint1.tg[0].ts";
-connectAttr "L_Arm_Ctrl_3.pm" "L_FK_Arm_Jnt3_parentConstraint1.tg[0].tpm";
-connectAttr "L_FK_Arm_Jnt3_parentConstraint1.w0" "L_FK_Arm_Jnt3_parentConstraint1.tg[0].tw"
+connectAttr "L_RKArm_Jnt2.ro" "L_RKArm_Jnt2_parentConstraint1.cro";
+connectAttr "L_RKArm_Jnt2.pim" "L_RKArm_Jnt2_parentConstraint1.cpim";
+connectAttr "L_RKArm_Jnt2.rp" "L_RKArm_Jnt2_parentConstraint1.crp";
+connectAttr "L_RKArm_Jnt2.rpt" "L_RKArm_Jnt2_parentConstraint1.crt";
+connectAttr "L_RKArm_Jnt2.jo" "L_RKArm_Jnt2_parentConstraint1.cjo";
+connectAttr "L_FK_Arm_Jnt2.t" "L_RKArm_Jnt2_parentConstraint1.tg[0].tt";
+connectAttr "L_FK_Arm_Jnt2.rp" "L_RKArm_Jnt2_parentConstraint1.tg[0].trp";
+connectAttr "L_FK_Arm_Jnt2.rpt" "L_RKArm_Jnt2_parentConstraint1.tg[0].trt";
+connectAttr "L_FK_Arm_Jnt2.r" "L_RKArm_Jnt2_parentConstraint1.tg[0].tr";
+connectAttr "L_FK_Arm_Jnt2.ro" "L_RKArm_Jnt2_parentConstraint1.tg[0].tro";
+connectAttr "L_FK_Arm_Jnt2.s" "L_RKArm_Jnt2_parentConstraint1.tg[0].ts";
+connectAttr "L_FK_Arm_Jnt2.pm" "L_RKArm_Jnt2_parentConstraint1.tg[0].tpm";
+connectAttr "L_FK_Arm_Jnt2.jo" "L_RKArm_Jnt2_parentConstraint1.tg[0].tjo";
+connectAttr "L_FK_Arm_Jnt2.ssc" "L_RKArm_Jnt2_parentConstraint1.tg[0].tsc";
+connectAttr "L_FK_Arm_Jnt2.is" "L_RKArm_Jnt2_parentConstraint1.tg[0].tis";
+connectAttr "L_RKArm_Jnt2_parentConstraint1.w0" "L_RKArm_Jnt2_parentConstraint1.tg[0].tw"
 		;
-connectAttr "L_FK_Arm_Jnt3.ssc" "L_FK_Arm_Jnt3_scaleConstraint1.tsc";
-connectAttr "L_FK_Arm_Jnt3.pim" "L_FK_Arm_Jnt3_scaleConstraint1.cpim";
-connectAttr "L_Arm_Ctrl_3.s" "L_FK_Arm_Jnt3_scaleConstraint1.tg[0].ts";
-connectAttr "L_Arm_Ctrl_3.pm" "L_FK_Arm_Jnt3_scaleConstraint1.tg[0].tpm";
-connectAttr "L_FK_Arm_Jnt3_scaleConstraint1.w0" "L_FK_Arm_Jnt3_scaleConstraint1.tg[0].tw"
+connectAttr "L_IKArm_Jnt2.t" "L_RKArm_Jnt2_parentConstraint1.tg[1].tt";
+connectAttr "L_IKArm_Jnt2.rp" "L_RKArm_Jnt2_parentConstraint1.tg[1].trp";
+connectAttr "L_IKArm_Jnt2.rpt" "L_RKArm_Jnt2_parentConstraint1.tg[1].trt";
+connectAttr "L_IKArm_Jnt2.r" "L_RKArm_Jnt2_parentConstraint1.tg[1].tr";
+connectAttr "L_IKArm_Jnt2.ro" "L_RKArm_Jnt2_parentConstraint1.tg[1].tro";
+connectAttr "L_IKArm_Jnt2.s" "L_RKArm_Jnt2_parentConstraint1.tg[1].ts";
+connectAttr "L_IKArm_Jnt2.pm" "L_RKArm_Jnt2_parentConstraint1.tg[1].tpm";
+connectAttr "L_IKArm_Jnt2.jo" "L_RKArm_Jnt2_parentConstraint1.tg[1].tjo";
+connectAttr "L_IKArm_Jnt2.ssc" "L_RKArm_Jnt2_parentConstraint1.tg[1].tsc";
+connectAttr "L_IKArm_Jnt2.is" "L_RKArm_Jnt2_parentConstraint1.tg[1].tis";
+connectAttr "L_RKArm_Jnt2_parentConstraint1.w1" "L_RKArm_Jnt2_parentConstraint1.tg[1].tw"
 		;
-connectAttr "L_FK_Arm_Jnt2.ro" "L_FK_Arm_Jnt2_parentConstraint1.cro";
-connectAttr "L_FK_Arm_Jnt2.pim" "L_FK_Arm_Jnt2_parentConstraint1.cpim";
-connectAttr "L_FK_Arm_Jnt2.rp" "L_FK_Arm_Jnt2_parentConstraint1.crp";
-connectAttr "L_FK_Arm_Jnt2.rpt" "L_FK_Arm_Jnt2_parentConstraint1.crt";
-connectAttr "L_FK_Arm_Jnt2.jo" "L_FK_Arm_Jnt2_parentConstraint1.cjo";
-connectAttr "L_Arm_Ctrl_2.t" "L_FK_Arm_Jnt2_parentConstraint1.tg[0].tt";
-connectAttr "L_Arm_Ctrl_2.rp" "L_FK_Arm_Jnt2_parentConstraint1.tg[0].trp";
-connectAttr "L_Arm_Ctrl_2.rpt" "L_FK_Arm_Jnt2_parentConstraint1.tg[0].trt";
-connectAttr "L_Arm_Ctrl_2.r" "L_FK_Arm_Jnt2_parentConstraint1.tg[0].tr";
-connectAttr "L_Arm_Ctrl_2.ro" "L_FK_Arm_Jnt2_parentConstraint1.tg[0].tro";
-connectAttr "L_Arm_Ctrl_2.s" "L_FK_Arm_Jnt2_parentConstraint1.tg[0].ts";
-connectAttr "L_Arm_Ctrl_2.pm" "L_FK_Arm_Jnt2_parentConstraint1.tg[0].tpm";
-connectAttr "L_FK_Arm_Jnt2_parentConstraint1.w0" "L_FK_Arm_Jnt2_parentConstraint1.tg[0].tw"
+connectAttr "WorldTransform_Ctrl.L_Arm_IKFK" "L_RKArm_Jnt2_parentConstraint1.w0"
 		;
-connectAttr "L_FK_Arm_Jnt2.ssc" "L_FK_Arm_Jnt2_scaleConstraint1.tsc";
-connectAttr "L_FK_Arm_Jnt2.pim" "L_FK_Arm_Jnt2_scaleConstraint1.cpim";
-connectAttr "L_Arm_Ctrl_2.s" "L_FK_Arm_Jnt2_scaleConstraint1.tg[0].ts";
-connectAttr "L_Arm_Ctrl_2.pm" "L_FK_Arm_Jnt2_scaleConstraint1.tg[0].tpm";
-connectAttr "L_FK_Arm_Jnt2_scaleConstraint1.w0" "L_FK_Arm_Jnt2_scaleConstraint1.tg[0].tw"
+connectAttr "L_Arm_KFK_Reverse.ox" "L_RKArm_Jnt2_parentConstraint1.w1";
+connectAttr "L_RKArm_Jnt2.ssc" "L_RKArm_Jnt2_scaleConstraint1.tsc";
+connectAttr "L_RKArm_Jnt2.pim" "L_RKArm_Jnt2_scaleConstraint1.cpim";
+connectAttr "L_FK_Arm_Jnt2.s" "L_RKArm_Jnt2_scaleConstraint1.tg[0].ts";
+connectAttr "L_FK_Arm_Jnt2.pm" "L_RKArm_Jnt2_scaleConstraint1.tg[0].tpm";
+connectAttr "L_RKArm_Jnt2_scaleConstraint1.w0" "L_RKArm_Jnt2_scaleConstraint1.tg[0].tw"
 		;
-connectAttr "L_FK_Arm_Jnt1.ro" "L_FK_Arm_Jnt1_parentConstraint1.cro";
-connectAttr "L_FK_Arm_Jnt1.pim" "L_FK_Arm_Jnt1_parentConstraint1.cpim";
-connectAttr "L_FK_Arm_Jnt1.rp" "L_FK_Arm_Jnt1_parentConstraint1.crp";
-connectAttr "L_FK_Arm_Jnt1.rpt" "L_FK_Arm_Jnt1_parentConstraint1.crt";
-connectAttr "L_FK_Arm_Jnt1.jo" "L_FK_Arm_Jnt1_parentConstraint1.cjo";
-connectAttr "L_Arm_Ctrl_1.t" "L_FK_Arm_Jnt1_parentConstraint1.tg[0].tt";
-connectAttr "L_Arm_Ctrl_1.rp" "L_FK_Arm_Jnt1_parentConstraint1.tg[0].trp";
-connectAttr "L_Arm_Ctrl_1.rpt" "L_FK_Arm_Jnt1_parentConstraint1.tg[0].trt";
-connectAttr "L_Arm_Ctrl_1.r" "L_FK_Arm_Jnt1_parentConstraint1.tg[0].tr";
-connectAttr "L_Arm_Ctrl_1.ro" "L_FK_Arm_Jnt1_parentConstraint1.tg[0].tro";
-connectAttr "L_Arm_Ctrl_1.s" "L_FK_Arm_Jnt1_parentConstraint1.tg[0].ts";
-connectAttr "L_Arm_Ctrl_1.pm" "L_FK_Arm_Jnt1_parentConstraint1.tg[0].tpm";
-connectAttr "L_FK_Arm_Jnt1_parentConstraint1.w0" "L_FK_Arm_Jnt1_parentConstraint1.tg[0].tw"
+connectAttr "L_IKArm_Jnt2.s" "L_RKArm_Jnt2_scaleConstraint1.tg[1].ts";
+connectAttr "L_IKArm_Jnt2.pm" "L_RKArm_Jnt2_scaleConstraint1.tg[1].tpm";
+connectAttr "L_RKArm_Jnt2_scaleConstraint1.w1" "L_RKArm_Jnt2_scaleConstraint1.tg[1].tw"
 		;
-connectAttr "L_FK_Arm_Jnt1.ssc" "L_FK_Arm_Jnt1_scaleConstraint1.tsc";
-connectAttr "L_FK_Arm_Jnt1.pim" "L_FK_Arm_Jnt1_scaleConstraint1.cpim";
-connectAttr "L_Arm_Ctrl_1.s" "L_FK_Arm_Jnt1_scaleConstraint1.tg[0].ts";
-connectAttr "L_Arm_Ctrl_1.pm" "L_FK_Arm_Jnt1_scaleConstraint1.tg[0].tpm";
-connectAttr "L_FK_Arm_Jnt1_scaleConstraint1.w0" "L_FK_Arm_Jnt1_scaleConstraint1.tg[0].tw"
+connectAttr "WorldTransform_Ctrl.L_Arm_IKFK" "L_RKArm_Jnt2_scaleConstraint1.w0";
+connectAttr "L_Arm_KFK_Reverse.ox" "L_RKArm_Jnt2_scaleConstraint1.w1";
+connectAttr "L_RKArm_Jnt1.ro" "L_RKArm_Jnt1_parentConstraint1.cro";
+connectAttr "L_RKArm_Jnt1.pim" "L_RKArm_Jnt1_parentConstraint1.cpim";
+connectAttr "L_RKArm_Jnt1.rp" "L_RKArm_Jnt1_parentConstraint1.crp";
+connectAttr "L_RKArm_Jnt1.rpt" "L_RKArm_Jnt1_parentConstraint1.crt";
+connectAttr "L_RKArm_Jnt1.jo" "L_RKArm_Jnt1_parentConstraint1.cjo";
+connectAttr "L_FK_Arm_Jnt1.t" "L_RKArm_Jnt1_parentConstraint1.tg[0].tt";
+connectAttr "L_FK_Arm_Jnt1.rp" "L_RKArm_Jnt1_parentConstraint1.tg[0].trp";
+connectAttr "L_FK_Arm_Jnt1.rpt" "L_RKArm_Jnt1_parentConstraint1.tg[0].trt";
+connectAttr "L_FK_Arm_Jnt1.r" "L_RKArm_Jnt1_parentConstraint1.tg[0].tr";
+connectAttr "L_FK_Arm_Jnt1.ro" "L_RKArm_Jnt1_parentConstraint1.tg[0].tro";
+connectAttr "L_FK_Arm_Jnt1.s" "L_RKArm_Jnt1_parentConstraint1.tg[0].ts";
+connectAttr "L_FK_Arm_Jnt1.pm" "L_RKArm_Jnt1_parentConstraint1.tg[0].tpm";
+connectAttr "L_FK_Arm_Jnt1.jo" "L_RKArm_Jnt1_parentConstraint1.tg[0].tjo";
+connectAttr "L_FK_Arm_Jnt1.ssc" "L_RKArm_Jnt1_parentConstraint1.tg[0].tsc";
+connectAttr "L_FK_Arm_Jnt1.is" "L_RKArm_Jnt1_parentConstraint1.tg[0].tis";
+connectAttr "L_RKArm_Jnt1_parentConstraint1.w0" "L_RKArm_Jnt1_parentConstraint1.tg[0].tw"
 		;
-connectAttr "L_ArmClav_Jnt.ro" "L_ArmClav_Jnt_parentConstraint1.cro";
-connectAttr "L_ArmClav_Jnt.pim" "L_ArmClav_Jnt_parentConstraint1.cpim";
-connectAttr "L_ArmClav_Jnt.rp" "L_ArmClav_Jnt_parentConstraint1.crp";
-connectAttr "L_ArmClav_Jnt.rpt" "L_ArmClav_Jnt_parentConstraint1.crt";
-connectAttr "L_ArmClav_Jnt.jo" "L_ArmClav_Jnt_parentConstraint1.cjo";
-connectAttr "L_Arm_Clav_Ctrl.t" "L_ArmClav_Jnt_parentConstraint1.tg[0].tt";
-connectAttr "L_Arm_Clav_Ctrl.rp" "L_ArmClav_Jnt_parentConstraint1.tg[0].trp";
-connectAttr "L_Arm_Clav_Ctrl.rpt" "L_ArmClav_Jnt_parentConstraint1.tg[0].trt";
-connectAttr "L_Arm_Clav_Ctrl.r" "L_ArmClav_Jnt_parentConstraint1.tg[0].tr";
-connectAttr "L_Arm_Clav_Ctrl.ro" "L_ArmClav_Jnt_parentConstraint1.tg[0].tro";
-connectAttr "L_Arm_Clav_Ctrl.s" "L_ArmClav_Jnt_parentConstraint1.tg[0].ts";
-connectAttr "L_Arm_Clav_Ctrl.pm" "L_ArmClav_Jnt_parentConstraint1.tg[0].tpm";
-connectAttr "L_ArmClav_Jnt_parentConstraint1.w0" "L_ArmClav_Jnt_parentConstraint1.tg[0].tw"
+connectAttr "L_IKArm_Jnt1.t" "L_RKArm_Jnt1_parentConstraint1.tg[1].tt";
+connectAttr "L_IKArm_Jnt1.rp" "L_RKArm_Jnt1_parentConstraint1.tg[1].trp";
+connectAttr "L_IKArm_Jnt1.rpt" "L_RKArm_Jnt1_parentConstraint1.tg[1].trt";
+connectAttr "L_IKArm_Jnt1.r" "L_RKArm_Jnt1_parentConstraint1.tg[1].tr";
+connectAttr "L_IKArm_Jnt1.ro" "L_RKArm_Jnt1_parentConstraint1.tg[1].tro";
+connectAttr "L_IKArm_Jnt1.s" "L_RKArm_Jnt1_parentConstraint1.tg[1].ts";
+connectAttr "L_IKArm_Jnt1.pm" "L_RKArm_Jnt1_parentConstraint1.tg[1].tpm";
+connectAttr "L_IKArm_Jnt1.jo" "L_RKArm_Jnt1_parentConstraint1.tg[1].tjo";
+connectAttr "L_IKArm_Jnt1.ssc" "L_RKArm_Jnt1_parentConstraint1.tg[1].tsc";
+connectAttr "L_IKArm_Jnt1.is" "L_RKArm_Jnt1_parentConstraint1.tg[1].tis";
+connectAttr "L_RKArm_Jnt1_parentConstraint1.w1" "L_RKArm_Jnt1_parentConstraint1.tg[1].tw"
 		;
-connectAttr "L_ArmClav_Jnt.ssc" "L_ArmClav_Jnt_scaleConstraint1.tsc";
-connectAttr "L_ArmClav_Jnt.pim" "L_ArmClav_Jnt_scaleConstraint1.cpim";
-connectAttr "L_Arm_Clav_Ctrl.s" "L_ArmClav_Jnt_scaleConstraint1.tg[0].ts";
-connectAttr "L_Arm_Clav_Ctrl.pm" "L_ArmClav_Jnt_scaleConstraint1.tg[0].tpm";
-connectAttr "L_ArmClav_Jnt_scaleConstraint1.w0" "L_ArmClav_Jnt_scaleConstraint1.tg[0].tw"
+connectAttr "WorldTransform_Ctrl.L_Arm_IKFK" "L_RKArm_Jnt1_parentConstraint1.w0"
 		;
-connectAttr "L_IKArm_Jnt1_pointConstraint1.ctx" "L_IKArm_Jnt1.tx";
-connectAttr "L_IKArm_Jnt1_pointConstraint1.cty" "L_IKArm_Jnt1.ty";
-connectAttr "L_IKArm_Jnt1_pointConstraint1.ctz" "L_IKArm_Jnt1.tz";
-connectAttr "L_ArmClav_Jnt.s" "L_IKArm_Jnt1.is";
-connectAttr "L_IKArm_Jnt1.s" "L_IKArm_Jnt2.is";
-connectAttr "L_IKArm_Jnt2.s" "L_IKArm_Jnt3.is";
-connectAttr "L_IKArm_Jnt3.tx" "effector2.tx";
-connectAttr "L_IKArm_Jnt3.ty" "effector2.ty";
-connectAttr "L_IKArm_Jnt3.tz" "effector2.tz";
-connectAttr "L_IKArm_Jnt3.opm" "effector2.opm";
-connectAttr "L_IKArm_Jnt1.pim" "L_IKArm_Jnt1_pointConstraint1.cpim";
-connectAttr "L_IKArm_Jnt1.rp" "L_IKArm_Jnt1_pointConstraint1.crp";
-connectAttr "L_IKArm_Jnt1.rpt" "L_IKArm_Jnt1_pointConstraint1.crt";
-connectAttr "L_Arm_Base_IK_Ctrl.t" "L_IKArm_Jnt1_pointConstraint1.tg[0].tt";
-connectAttr "L_Arm_Base_IK_Ctrl.rp" "L_IKArm_Jnt1_pointConstraint1.tg[0].trp";
-connectAttr "L_Arm_Base_IK_Ctrl.rpt" "L_IKArm_Jnt1_pointConstraint1.tg[0].trt";
-connectAttr "L_Arm_Base_IK_Ctrl.pm" "L_IKArm_Jnt1_pointConstraint1.tg[0].tpm";
-connectAttr "L_IKArm_Jnt1_pointConstraint1.w0" "L_IKArm_Jnt1_pointConstraint1.tg[0].tw"
+connectAttr "L_Arm_KFK_Reverse.ox" "L_RKArm_Jnt1_parentConstraint1.w1";
+connectAttr "L_RKArm_Jnt1.pim" "L_RKArm_Jnt1_scaleConstraint1.cpim";
+connectAttr "L_FK_Arm_Jnt1.s" "L_RKArm_Jnt1_scaleConstraint1.tg[0].ts";
+connectAttr "L_FK_Arm_Jnt1.pm" "L_RKArm_Jnt1_scaleConstraint1.tg[0].tpm";
+connectAttr "L_RKArm_Jnt1_scaleConstraint1.w0" "L_RKArm_Jnt1_scaleConstraint1.tg[0].tw"
 		;
+connectAttr "L_IKArm_Jnt1.s" "L_RKArm_Jnt1_scaleConstraint1.tg[1].ts";
+connectAttr "L_IKArm_Jnt1.pm" "L_RKArm_Jnt1_scaleConstraint1.tg[1].tpm";
+connectAttr "L_RKArm_Jnt1_scaleConstraint1.w1" "L_RKArm_Jnt1_scaleConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.L_Arm_IKFK" "L_RKArm_Jnt1_scaleConstraint1.w0";
+connectAttr "L_Arm_KFK_Reverse.ox" "L_RKArm_Jnt1_scaleConstraint1.w1";
 connectAttr "Spine_Jnt3.s" "R_Arm_Clav_Jnt.is";
 connectAttr "R_Arm_Clav_Jnt_scaleConstraint1.csx" "R_Arm_Clav_Jnt.sx";
 connectAttr "R_Arm_Clav_Jnt_scaleConstraint1.csy" "R_Arm_Clav_Jnt.sy";
@@ -23683,7 +29351,191 @@ connectAttr "R_FK_Arm_Jnt6_parentConstraint1.ctz" "R_FK_Arm_Jnt6.tz";
 connectAttr "R_FK_Arm_Jnt6_parentConstraint1.crx" "R_FK_Arm_Jnt6.rx";
 connectAttr "R_FK_Arm_Jnt6_parentConstraint1.cry" "R_FK_Arm_Jnt6.ry";
 connectAttr "R_FK_Arm_Jnt6_parentConstraint1.crz" "R_FK_Arm_Jnt6.rz";
-connectAttr "R_FK_Arm_Jnt6.s" "R_FK_Hand_Jnt2.is";
+connectAttr "R_FK_Arm_Jnt6.ro" "R_FK_Arm_Jnt6_parentConstraint1.cro";
+connectAttr "R_FK_Arm_Jnt6.pim" "R_FK_Arm_Jnt6_parentConstraint1.cpim";
+connectAttr "R_FK_Arm_Jnt6.rp" "R_FK_Arm_Jnt6_parentConstraint1.crp";
+connectAttr "R_FK_Arm_Jnt6.rpt" "R_FK_Arm_Jnt6_parentConstraint1.crt";
+connectAttr "R_FK_Arm_Jnt6.jo" "R_FK_Arm_Jnt6_parentConstraint1.cjo";
+connectAttr "R_Arm_3_Ctrl.t" "R_FK_Arm_Jnt6_parentConstraint1.tg[0].tt";
+connectAttr "R_Arm_3_Ctrl.rp" "R_FK_Arm_Jnt6_parentConstraint1.tg[0].trp";
+connectAttr "R_Arm_3_Ctrl.rpt" "R_FK_Arm_Jnt6_parentConstraint1.tg[0].trt";
+connectAttr "R_Arm_3_Ctrl.r" "R_FK_Arm_Jnt6_parentConstraint1.tg[0].tr";
+connectAttr "R_Arm_3_Ctrl.ro" "R_FK_Arm_Jnt6_parentConstraint1.tg[0].tro";
+connectAttr "R_Arm_3_Ctrl.s" "R_FK_Arm_Jnt6_parentConstraint1.tg[0].ts";
+connectAttr "R_Arm_3_Ctrl.pm" "R_FK_Arm_Jnt6_parentConstraint1.tg[0].tpm";
+connectAttr "R_FK_Arm_Jnt6_parentConstraint1.w0" "R_FK_Arm_Jnt6_parentConstraint1.tg[0].tw"
+		;
+connectAttr "R_FK_Arm_Jnt6.ssc" "R_FK_Arm_Jnt6_scaleConstraint1.tsc";
+connectAttr "R_FK_Arm_Jnt6.pim" "R_FK_Arm_Jnt6_scaleConstraint1.cpim";
+connectAttr "R_Arm_3_Ctrl.s" "R_FK_Arm_Jnt6_scaleConstraint1.tg[0].ts";
+connectAttr "R_Arm_3_Ctrl.pm" "R_FK_Arm_Jnt6_scaleConstraint1.tg[0].tpm";
+connectAttr "R_FK_Arm_Jnt6_scaleConstraint1.w0" "R_FK_Arm_Jnt6_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "R_FK_Arm_Jnt5.ro" "R_FK_Arm_Jnt5_parentConstraint1.cro";
+connectAttr "R_FK_Arm_Jnt5.pim" "R_FK_Arm_Jnt5_parentConstraint1.cpim";
+connectAttr "R_FK_Arm_Jnt5.rp" "R_FK_Arm_Jnt5_parentConstraint1.crp";
+connectAttr "R_FK_Arm_Jnt5.rpt" "R_FK_Arm_Jnt5_parentConstraint1.crt";
+connectAttr "R_FK_Arm_Jnt5.jo" "R_FK_Arm_Jnt5_parentConstraint1.cjo";
+connectAttr "R_Arm_2_Ctrl.t" "R_FK_Arm_Jnt5_parentConstraint1.tg[0].tt";
+connectAttr "R_Arm_2_Ctrl.rp" "R_FK_Arm_Jnt5_parentConstraint1.tg[0].trp";
+connectAttr "R_Arm_2_Ctrl.rpt" "R_FK_Arm_Jnt5_parentConstraint1.tg[0].trt";
+connectAttr "R_Arm_2_Ctrl.r" "R_FK_Arm_Jnt5_parentConstraint1.tg[0].tr";
+connectAttr "R_Arm_2_Ctrl.ro" "R_FK_Arm_Jnt5_parentConstraint1.tg[0].tro";
+connectAttr "R_Arm_2_Ctrl.s" "R_FK_Arm_Jnt5_parentConstraint1.tg[0].ts";
+connectAttr "R_Arm_2_Ctrl.pm" "R_FK_Arm_Jnt5_parentConstraint1.tg[0].tpm";
+connectAttr "R_FK_Arm_Jnt5_parentConstraint1.w0" "R_FK_Arm_Jnt5_parentConstraint1.tg[0].tw"
+		;
+connectAttr "R_FK_Arm_Jnt5.ssc" "R_FK_Arm_Jnt5_scaleConstraint1.tsc";
+connectAttr "R_FK_Arm_Jnt5.pim" "R_FK_Arm_Jnt5_scaleConstraint1.cpim";
+connectAttr "R_Arm_2_Ctrl.s" "R_FK_Arm_Jnt5_scaleConstraint1.tg[0].ts";
+connectAttr "R_Arm_2_Ctrl.pm" "R_FK_Arm_Jnt5_scaleConstraint1.tg[0].tpm";
+connectAttr "R_FK_Arm_Jnt5_scaleConstraint1.w0" "R_FK_Arm_Jnt5_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "R_FK_Arm_Jnt4.ro" "R_FK_Arm_Jnt4_parentConstraint1.cro";
+connectAttr "R_FK_Arm_Jnt4.pim" "R_FK_Arm_Jnt4_parentConstraint1.cpim";
+connectAttr "R_FK_Arm_Jnt4.rp" "R_FK_Arm_Jnt4_parentConstraint1.crp";
+connectAttr "R_FK_Arm_Jnt4.rpt" "R_FK_Arm_Jnt4_parentConstraint1.crt";
+connectAttr "R_FK_Arm_Jnt4.jo" "R_FK_Arm_Jnt4_parentConstraint1.cjo";
+connectAttr "R_Arm_1_Ctrl.t" "R_FK_Arm_Jnt4_parentConstraint1.tg[0].tt";
+connectAttr "R_Arm_1_Ctrl.rp" "R_FK_Arm_Jnt4_parentConstraint1.tg[0].trp";
+connectAttr "R_Arm_1_Ctrl.rpt" "R_FK_Arm_Jnt4_parentConstraint1.tg[0].trt";
+connectAttr "R_Arm_1_Ctrl.r" "R_FK_Arm_Jnt4_parentConstraint1.tg[0].tr";
+connectAttr "R_Arm_1_Ctrl.ro" "R_FK_Arm_Jnt4_parentConstraint1.tg[0].tro";
+connectAttr "R_Arm_1_Ctrl.s" "R_FK_Arm_Jnt4_parentConstraint1.tg[0].ts";
+connectAttr "R_Arm_1_Ctrl.pm" "R_FK_Arm_Jnt4_parentConstraint1.tg[0].tpm";
+connectAttr "R_FK_Arm_Jnt4_parentConstraint1.w0" "R_FK_Arm_Jnt4_parentConstraint1.tg[0].tw"
+		;
+connectAttr "R_FK_Arm_Jnt4.ssc" "R_FK_Arm_Jnt4_scaleConstraint1.tsc";
+connectAttr "R_FK_Arm_Jnt4.pim" "R_FK_Arm_Jnt4_scaleConstraint1.cpim";
+connectAttr "R_Arm_1_Ctrl.s" "R_FK_Arm_Jnt4_scaleConstraint1.tg[0].ts";
+connectAttr "R_Arm_1_Ctrl.pm" "R_FK_Arm_Jnt4_scaleConstraint1.tg[0].tpm";
+connectAttr "R_FK_Arm_Jnt4_scaleConstraint1.w0" "R_FK_Arm_Jnt4_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "R_Arm_Clav_Jnt.ro" "R_Arm_Clav_Jnt_parentConstraint1.cro";
+connectAttr "R_Arm_Clav_Jnt.pim" "R_Arm_Clav_Jnt_parentConstraint1.cpim";
+connectAttr "R_Arm_Clav_Jnt.rp" "R_Arm_Clav_Jnt_parentConstraint1.crp";
+connectAttr "R_Arm_Clav_Jnt.rpt" "R_Arm_Clav_Jnt_parentConstraint1.crt";
+connectAttr "R_Arm_Clav_Jnt.jo" "R_Arm_Clav_Jnt_parentConstraint1.cjo";
+connectAttr "R_ArmClav_Ctrl.t" "R_Arm_Clav_Jnt_parentConstraint1.tg[0].tt";
+connectAttr "R_ArmClav_Ctrl.rp" "R_Arm_Clav_Jnt_parentConstraint1.tg[0].trp";
+connectAttr "R_ArmClav_Ctrl.rpt" "R_Arm_Clav_Jnt_parentConstraint1.tg[0].trt";
+connectAttr "R_ArmClav_Ctrl.r" "R_Arm_Clav_Jnt_parentConstraint1.tg[0].tr";
+connectAttr "R_ArmClav_Ctrl.ro" "R_Arm_Clav_Jnt_parentConstraint1.tg[0].tro";
+connectAttr "R_ArmClav_Ctrl.s" "R_Arm_Clav_Jnt_parentConstraint1.tg[0].ts";
+connectAttr "R_ArmClav_Ctrl.pm" "R_Arm_Clav_Jnt_parentConstraint1.tg[0].tpm";
+connectAttr "R_Arm_Clav_Jnt_parentConstraint1.w0" "R_Arm_Clav_Jnt_parentConstraint1.tg[0].tw"
+		;
+connectAttr "R_Arm_Clav_Jnt.ssc" "R_Arm_Clav_Jnt_scaleConstraint1.tsc";
+connectAttr "R_Arm_Clav_Jnt.pim" "R_Arm_Clav_Jnt_scaleConstraint1.cpim";
+connectAttr "R_ArmClav_Ctrl.s" "R_Arm_Clav_Jnt_scaleConstraint1.tg[0].ts";
+connectAttr "R_ArmClav_Ctrl.pm" "R_Arm_Clav_Jnt_scaleConstraint1.tg[0].tpm";
+connectAttr "R_Arm_Clav_Jnt_scaleConstraint1.w0" "R_Arm_Clav_Jnt_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "R_IKArm_Jnt1_pointConstraint1.ctx" "R_IKArm_Jnt1.tx";
+connectAttr "R_IKArm_Jnt1_pointConstraint1.cty" "R_IKArm_Jnt1.ty";
+connectAttr "R_IKArm_Jnt1_pointConstraint1.ctz" "R_IKArm_Jnt1.tz";
+connectAttr "R_Arm_Clav_Jnt.s" "R_IKArm_Jnt1.is";
+connectAttr "R_IKArm_Jnt1.s" "R_IKArm_Jnt2.is";
+connectAttr "R_IKArm_Jnt2.s" "R_IKArm_Jnt3.is";
+connectAttr "R_IKArm_Jnt3_orientConstraint1.crx" "R_IKArm_Jnt3.rx";
+connectAttr "R_IKArm_Jnt3_orientConstraint1.cry" "R_IKArm_Jnt3.ry";
+connectAttr "R_IKArm_Jnt3_orientConstraint1.crz" "R_IKArm_Jnt3.rz";
+connectAttr "R_IKArm_Jnt3.ro" "R_IKArm_Jnt3_orientConstraint1.cro";
+connectAttr "R_IKArm_Jnt3.pim" "R_IKArm_Jnt3_orientConstraint1.cpim";
+connectAttr "R_IKArm_Jnt3.jo" "R_IKArm_Jnt3_orientConstraint1.cjo";
+connectAttr "R_IKArm_Jnt3.is" "R_IKArm_Jnt3_orientConstraint1.is";
+connectAttr "R_Arm_IK_CTRL.r" "R_IKArm_Jnt3_orientConstraint1.tg[0].tr";
+connectAttr "R_Arm_IK_CTRL.ro" "R_IKArm_Jnt3_orientConstraint1.tg[0].tro";
+connectAttr "R_Arm_IK_CTRL.pm" "R_IKArm_Jnt3_orientConstraint1.tg[0].tpm";
+connectAttr "R_IKArm_Jnt3_orientConstraint1.w0" "R_IKArm_Jnt3_orientConstraint1.tg[0].tw"
+		;
+connectAttr "R_IKArm_Jnt3.tx" "effector2.tx";
+connectAttr "R_IKArm_Jnt3.ty" "effector2.ty";
+connectAttr "R_IKArm_Jnt3.tz" "effector2.tz";
+connectAttr "R_IKArm_Jnt3.opm" "effector2.opm";
+connectAttr "R_IKArm_Jnt1.pim" "R_IKArm_Jnt1_pointConstraint1.cpim";
+connectAttr "R_IKArm_Jnt1.rp" "R_IKArm_Jnt1_pointConstraint1.crp";
+connectAttr "R_IKArm_Jnt1.rpt" "R_IKArm_Jnt1_pointConstraint1.crt";
+connectAttr "R_Arm_IK_Base_CTRL.t" "R_IKArm_Jnt1_pointConstraint1.tg[0].tt";
+connectAttr "R_Arm_IK_Base_CTRL.rp" "R_IKArm_Jnt1_pointConstraint1.tg[0].trp";
+connectAttr "R_Arm_IK_Base_CTRL.rpt" "R_IKArm_Jnt1_pointConstraint1.tg[0].trt";
+connectAttr "R_Arm_IK_Base_CTRL.pm" "R_IKArm_Jnt1_pointConstraint1.tg[0].tpm";
+connectAttr "R_IKArm_Jnt1_pointConstraint1.w0" "R_IKArm_Jnt1_pointConstraint1.tg[0].tw"
+		;
+connectAttr "R_RKArm_Jnt1_scaleConstraint1.csx" "R_RKArm_Jnt1.sx";
+connectAttr "R_RKArm_Jnt1_scaleConstraint1.csy" "R_RKArm_Jnt1.sy";
+connectAttr "R_RKArm_Jnt1_scaleConstraint1.csz" "R_RKArm_Jnt1.sz";
+connectAttr "R_Arm_Clav_Jnt.s" "R_RKArm_Jnt1.is";
+connectAttr "R_RKArm_Jnt1_parentConstraint1.ctx" "R_RKArm_Jnt1.tx";
+connectAttr "R_RKArm_Jnt1_parentConstraint1.cty" "R_RKArm_Jnt1.ty";
+connectAttr "R_RKArm_Jnt1_parentConstraint1.ctz" "R_RKArm_Jnt1.tz";
+connectAttr "R_RKArm_Jnt1_parentConstraint1.crx" "R_RKArm_Jnt1.rx";
+connectAttr "R_RKArm_Jnt1_parentConstraint1.cry" "R_RKArm_Jnt1.ry";
+connectAttr "R_RKArm_Jnt1_parentConstraint1.crz" "R_RKArm_Jnt1.rz";
+connectAttr "R_RKArm_Jnt1.s" "R_RKArm_Jnt2.is";
+connectAttr "R_RKArm_Jnt2_scaleConstraint1.csx" "R_RKArm_Jnt2.sx";
+connectAttr "R_RKArm_Jnt2_scaleConstraint1.csy" "R_RKArm_Jnt2.sy";
+connectAttr "R_RKArm_Jnt2_scaleConstraint1.csz" "R_RKArm_Jnt2.sz";
+connectAttr "R_RKArm_Jnt2_parentConstraint1.ctx" "R_RKArm_Jnt2.tx";
+connectAttr "R_RKArm_Jnt2_parentConstraint1.cty" "R_RKArm_Jnt2.ty";
+connectAttr "R_RKArm_Jnt2_parentConstraint1.ctz" "R_RKArm_Jnt2.tz";
+connectAttr "R_RKArm_Jnt2_parentConstraint1.crx" "R_RKArm_Jnt2.rx";
+connectAttr "R_RKArm_Jnt2_parentConstraint1.cry" "R_RKArm_Jnt2.ry";
+connectAttr "R_RKArm_Jnt2_parentConstraint1.crz" "R_RKArm_Jnt2.rz";
+connectAttr "R_RKArm_Jnt2.s" "R_RKArm_Jnt3.is";
+connectAttr "R_RKArm_Jnt3_parentConstraint1.ctx" "R_RKArm_Jnt3.tx";
+connectAttr "R_RKArm_Jnt3_parentConstraint1.cty" "R_RKArm_Jnt3.ty";
+connectAttr "R_RKArm_Jnt3_parentConstraint1.ctz" "R_RKArm_Jnt3.tz";
+connectAttr "R_RKArm_Jnt3_parentConstraint1.crx" "R_RKArm_Jnt3.rx";
+connectAttr "R_RKArm_Jnt3_parentConstraint1.cry" "R_RKArm_Jnt3.ry";
+connectAttr "R_RKArm_Jnt3_parentConstraint1.crz" "R_RKArm_Jnt3.rz";
+connectAttr "R_RKArm_Jnt3_scaleConstraint1.csx" "R_RKArm_Jnt3.sx";
+connectAttr "R_RKArm_Jnt3_scaleConstraint1.csy" "R_RKArm_Jnt3.sy";
+connectAttr "R_RKArm_Jnt3_scaleConstraint1.csz" "R_RKArm_Jnt3.sz";
+connectAttr "R_RKArm_Jnt3.ro" "R_RKArm_Jnt3_parentConstraint1.cro";
+connectAttr "R_RKArm_Jnt3.pim" "R_RKArm_Jnt3_parentConstraint1.cpim";
+connectAttr "R_RKArm_Jnt3.rp" "R_RKArm_Jnt3_parentConstraint1.crp";
+connectAttr "R_RKArm_Jnt3.rpt" "R_RKArm_Jnt3_parentConstraint1.crt";
+connectAttr "R_RKArm_Jnt3.jo" "R_RKArm_Jnt3_parentConstraint1.cjo";
+connectAttr "R_FK_Arm_Jnt6.t" "R_RKArm_Jnt3_parentConstraint1.tg[0].tt";
+connectAttr "R_FK_Arm_Jnt6.rp" "R_RKArm_Jnt3_parentConstraint1.tg[0].trp";
+connectAttr "R_FK_Arm_Jnt6.rpt" "R_RKArm_Jnt3_parentConstraint1.tg[0].trt";
+connectAttr "R_FK_Arm_Jnt6.r" "R_RKArm_Jnt3_parentConstraint1.tg[0].tr";
+connectAttr "R_FK_Arm_Jnt6.ro" "R_RKArm_Jnt3_parentConstraint1.tg[0].tro";
+connectAttr "R_FK_Arm_Jnt6.s" "R_RKArm_Jnt3_parentConstraint1.tg[0].ts";
+connectAttr "R_FK_Arm_Jnt6.pm" "R_RKArm_Jnt3_parentConstraint1.tg[0].tpm";
+connectAttr "R_FK_Arm_Jnt6.jo" "R_RKArm_Jnt3_parentConstraint1.tg[0].tjo";
+connectAttr "R_FK_Arm_Jnt6.ssc" "R_RKArm_Jnt3_parentConstraint1.tg[0].tsc";
+connectAttr "R_FK_Arm_Jnt6.is" "R_RKArm_Jnt3_parentConstraint1.tg[0].tis";
+connectAttr "R_RKArm_Jnt3_parentConstraint1.w0" "R_RKArm_Jnt3_parentConstraint1.tg[0].tw"
+		;
+connectAttr "R_IKArm_Jnt3.t" "R_RKArm_Jnt3_parentConstraint1.tg[1].tt";
+connectAttr "R_IKArm_Jnt3.rp" "R_RKArm_Jnt3_parentConstraint1.tg[1].trp";
+connectAttr "R_IKArm_Jnt3.rpt" "R_RKArm_Jnt3_parentConstraint1.tg[1].trt";
+connectAttr "R_IKArm_Jnt3.r" "R_RKArm_Jnt3_parentConstraint1.tg[1].tr";
+connectAttr "R_IKArm_Jnt3.ro" "R_RKArm_Jnt3_parentConstraint1.tg[1].tro";
+connectAttr "R_IKArm_Jnt3.s" "R_RKArm_Jnt3_parentConstraint1.tg[1].ts";
+connectAttr "R_IKArm_Jnt3.pm" "R_RKArm_Jnt3_parentConstraint1.tg[1].tpm";
+connectAttr "R_IKArm_Jnt3.jo" "R_RKArm_Jnt3_parentConstraint1.tg[1].tjo";
+connectAttr "R_IKArm_Jnt3.ssc" "R_RKArm_Jnt3_parentConstraint1.tg[1].tsc";
+connectAttr "R_IKArm_Jnt3.is" "R_RKArm_Jnt3_parentConstraint1.tg[1].tis";
+connectAttr "R_RKArm_Jnt3_parentConstraint1.w1" "R_RKArm_Jnt3_parentConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.RArmIKFK" "R_RKArm_Jnt3_parentConstraint1.w0";
+connectAttr "reverse1.ox" "R_RKArm_Jnt3_parentConstraint1.w1";
+connectAttr "R_RKArm_Jnt3.ssc" "R_RKArm_Jnt3_scaleConstraint1.tsc";
+connectAttr "R_RKArm_Jnt3.pim" "R_RKArm_Jnt3_scaleConstraint1.cpim";
+connectAttr "R_FK_Arm_Jnt6.s" "R_RKArm_Jnt3_scaleConstraint1.tg[0].ts";
+connectAttr "R_FK_Arm_Jnt6.pm" "R_RKArm_Jnt3_scaleConstraint1.tg[0].tpm";
+connectAttr "R_RKArm_Jnt3_scaleConstraint1.w0" "R_RKArm_Jnt3_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "R_IKArm_Jnt3.s" "R_RKArm_Jnt3_scaleConstraint1.tg[1].ts";
+connectAttr "R_IKArm_Jnt3.pm" "R_RKArm_Jnt3_scaleConstraint1.tg[1].tpm";
+connectAttr "R_RKArm_Jnt3_scaleConstraint1.w1" "R_RKArm_Jnt3_scaleConstraint1.tg[1].tw"
+		;
+connectAttr "WorldTransform_Ctrl.RArmIKFK" "R_RKArm_Jnt3_scaleConstraint1.w0";
+connectAttr "reverse1.ox" "R_RKArm_Jnt3_scaleConstraint1.w1";
+connectAttr "R_RKArm_Jnt3.s" "R_FK_Hand_Jnt2.is";
 connectAttr "R_FK_Hand_Jnt2_scaleConstraint1.csx" "R_FK_Hand_Jnt2.sx";
 connectAttr "R_FK_Hand_Jnt2_scaleConstraint1.csy" "R_FK_Hand_Jnt2.sy";
 connectAttr "R_FK_Hand_Jnt2_scaleConstraint1.csz" "R_FK_Hand_Jnt2.sz";
@@ -23806,105 +29658,92 @@ connectAttr "R_Hand_Ctrl.s" "R_FK_Hand_Jnt2_scaleConstraint1.tg[0].ts";
 connectAttr "R_Hand_Ctrl.pm" "R_FK_Hand_Jnt2_scaleConstraint1.tg[0].tpm";
 connectAttr "R_FK_Hand_Jnt2_scaleConstraint1.w0" "R_FK_Hand_Jnt2_scaleConstraint1.tg[0].tw"
 		;
-connectAttr "R_FK_Arm_Jnt6.ro" "R_FK_Arm_Jnt6_parentConstraint1.cro";
-connectAttr "R_FK_Arm_Jnt6.pim" "R_FK_Arm_Jnt6_parentConstraint1.cpim";
-connectAttr "R_FK_Arm_Jnt6.rp" "R_FK_Arm_Jnt6_parentConstraint1.crp";
-connectAttr "R_FK_Arm_Jnt6.rpt" "R_FK_Arm_Jnt6_parentConstraint1.crt";
-connectAttr "R_FK_Arm_Jnt6.jo" "R_FK_Arm_Jnt6_parentConstraint1.cjo";
-connectAttr "R_Arm_3_Ctrl.t" "R_FK_Arm_Jnt6_parentConstraint1.tg[0].tt";
-connectAttr "R_Arm_3_Ctrl.rp" "R_FK_Arm_Jnt6_parentConstraint1.tg[0].trp";
-connectAttr "R_Arm_3_Ctrl.rpt" "R_FK_Arm_Jnt6_parentConstraint1.tg[0].trt";
-connectAttr "R_Arm_3_Ctrl.r" "R_FK_Arm_Jnt6_parentConstraint1.tg[0].tr";
-connectAttr "R_Arm_3_Ctrl.ro" "R_FK_Arm_Jnt6_parentConstraint1.tg[0].tro";
-connectAttr "R_Arm_3_Ctrl.s" "R_FK_Arm_Jnt6_parentConstraint1.tg[0].ts";
-connectAttr "R_Arm_3_Ctrl.pm" "R_FK_Arm_Jnt6_parentConstraint1.tg[0].tpm";
-connectAttr "R_FK_Arm_Jnt6_parentConstraint1.w0" "R_FK_Arm_Jnt6_parentConstraint1.tg[0].tw"
+connectAttr "R_RKArm_Jnt2.ro" "R_RKArm_Jnt2_parentConstraint1.cro";
+connectAttr "R_RKArm_Jnt2.pim" "R_RKArm_Jnt2_parentConstraint1.cpim";
+connectAttr "R_RKArm_Jnt2.rp" "R_RKArm_Jnt2_parentConstraint1.crp";
+connectAttr "R_RKArm_Jnt2.rpt" "R_RKArm_Jnt2_parentConstraint1.crt";
+connectAttr "R_RKArm_Jnt2.jo" "R_RKArm_Jnt2_parentConstraint1.cjo";
+connectAttr "R_FK_Arm_Jnt5.t" "R_RKArm_Jnt2_parentConstraint1.tg[0].tt";
+connectAttr "R_FK_Arm_Jnt5.rp" "R_RKArm_Jnt2_parentConstraint1.tg[0].trp";
+connectAttr "R_FK_Arm_Jnt5.rpt" "R_RKArm_Jnt2_parentConstraint1.tg[0].trt";
+connectAttr "R_FK_Arm_Jnt5.r" "R_RKArm_Jnt2_parentConstraint1.tg[0].tr";
+connectAttr "R_FK_Arm_Jnt5.ro" "R_RKArm_Jnt2_parentConstraint1.tg[0].tro";
+connectAttr "R_FK_Arm_Jnt5.s" "R_RKArm_Jnt2_parentConstraint1.tg[0].ts";
+connectAttr "R_FK_Arm_Jnt5.pm" "R_RKArm_Jnt2_parentConstraint1.tg[0].tpm";
+connectAttr "R_FK_Arm_Jnt5.jo" "R_RKArm_Jnt2_parentConstraint1.tg[0].tjo";
+connectAttr "R_FK_Arm_Jnt5.ssc" "R_RKArm_Jnt2_parentConstraint1.tg[0].tsc";
+connectAttr "R_FK_Arm_Jnt5.is" "R_RKArm_Jnt2_parentConstraint1.tg[0].tis";
+connectAttr "R_RKArm_Jnt2_parentConstraint1.w0" "R_RKArm_Jnt2_parentConstraint1.tg[0].tw"
 		;
-connectAttr "R_FK_Arm_Jnt6.ssc" "R_FK_Arm_Jnt6_scaleConstraint1.tsc";
-connectAttr "R_FK_Arm_Jnt6.pim" "R_FK_Arm_Jnt6_scaleConstraint1.cpim";
-connectAttr "R_Arm_3_Ctrl.s" "R_FK_Arm_Jnt6_scaleConstraint1.tg[0].ts";
-connectAttr "R_Arm_3_Ctrl.pm" "R_FK_Arm_Jnt6_scaleConstraint1.tg[0].tpm";
-connectAttr "R_FK_Arm_Jnt6_scaleConstraint1.w0" "R_FK_Arm_Jnt6_scaleConstraint1.tg[0].tw"
+connectAttr "R_IKArm_Jnt2.t" "R_RKArm_Jnt2_parentConstraint1.tg[1].tt";
+connectAttr "R_IKArm_Jnt2.rp" "R_RKArm_Jnt2_parentConstraint1.tg[1].trp";
+connectAttr "R_IKArm_Jnt2.rpt" "R_RKArm_Jnt2_parentConstraint1.tg[1].trt";
+connectAttr "R_IKArm_Jnt2.r" "R_RKArm_Jnt2_parentConstraint1.tg[1].tr";
+connectAttr "R_IKArm_Jnt2.ro" "R_RKArm_Jnt2_parentConstraint1.tg[1].tro";
+connectAttr "R_IKArm_Jnt2.s" "R_RKArm_Jnt2_parentConstraint1.tg[1].ts";
+connectAttr "R_IKArm_Jnt2.pm" "R_RKArm_Jnt2_parentConstraint1.tg[1].tpm";
+connectAttr "R_IKArm_Jnt2.jo" "R_RKArm_Jnt2_parentConstraint1.tg[1].tjo";
+connectAttr "R_IKArm_Jnt2.ssc" "R_RKArm_Jnt2_parentConstraint1.tg[1].tsc";
+connectAttr "R_IKArm_Jnt2.is" "R_RKArm_Jnt2_parentConstraint1.tg[1].tis";
+connectAttr "R_RKArm_Jnt2_parentConstraint1.w1" "R_RKArm_Jnt2_parentConstraint1.tg[1].tw"
 		;
-connectAttr "R_FK_Arm_Jnt5.ro" "R_FK_Arm_Jnt5_parentConstraint1.cro";
-connectAttr "R_FK_Arm_Jnt5.pim" "R_FK_Arm_Jnt5_parentConstraint1.cpim";
-connectAttr "R_FK_Arm_Jnt5.rp" "R_FK_Arm_Jnt5_parentConstraint1.crp";
-connectAttr "R_FK_Arm_Jnt5.rpt" "R_FK_Arm_Jnt5_parentConstraint1.crt";
-connectAttr "R_FK_Arm_Jnt5.jo" "R_FK_Arm_Jnt5_parentConstraint1.cjo";
-connectAttr "R_Arm_2_Ctrl.t" "R_FK_Arm_Jnt5_parentConstraint1.tg[0].tt";
-connectAttr "R_Arm_2_Ctrl.rp" "R_FK_Arm_Jnt5_parentConstraint1.tg[0].trp";
-connectAttr "R_Arm_2_Ctrl.rpt" "R_FK_Arm_Jnt5_parentConstraint1.tg[0].trt";
-connectAttr "R_Arm_2_Ctrl.r" "R_FK_Arm_Jnt5_parentConstraint1.tg[0].tr";
-connectAttr "R_Arm_2_Ctrl.ro" "R_FK_Arm_Jnt5_parentConstraint1.tg[0].tro";
-connectAttr "R_Arm_2_Ctrl.s" "R_FK_Arm_Jnt5_parentConstraint1.tg[0].ts";
-connectAttr "R_Arm_2_Ctrl.pm" "R_FK_Arm_Jnt5_parentConstraint1.tg[0].tpm";
-connectAttr "R_FK_Arm_Jnt5_parentConstraint1.w0" "R_FK_Arm_Jnt5_parentConstraint1.tg[0].tw"
+connectAttr "WorldTransform_Ctrl.RArmIKFK" "R_RKArm_Jnt2_parentConstraint1.w0";
+connectAttr "reverse1.ox" "R_RKArm_Jnt2_parentConstraint1.w1";
+connectAttr "R_RKArm_Jnt2.ssc" "R_RKArm_Jnt2_scaleConstraint1.tsc";
+connectAttr "R_RKArm_Jnt2.pim" "R_RKArm_Jnt2_scaleConstraint1.cpim";
+connectAttr "R_FK_Arm_Jnt5.s" "R_RKArm_Jnt2_scaleConstraint1.tg[0].ts";
+connectAttr "R_FK_Arm_Jnt5.pm" "R_RKArm_Jnt2_scaleConstraint1.tg[0].tpm";
+connectAttr "R_RKArm_Jnt2_scaleConstraint1.w0" "R_RKArm_Jnt2_scaleConstraint1.tg[0].tw"
 		;
-connectAttr "R_FK_Arm_Jnt5.ssc" "R_FK_Arm_Jnt5_scaleConstraint1.tsc";
-connectAttr "R_FK_Arm_Jnt5.pim" "R_FK_Arm_Jnt5_scaleConstraint1.cpim";
-connectAttr "R_Arm_2_Ctrl.s" "R_FK_Arm_Jnt5_scaleConstraint1.tg[0].ts";
-connectAttr "R_Arm_2_Ctrl.pm" "R_FK_Arm_Jnt5_scaleConstraint1.tg[0].tpm";
-connectAttr "R_FK_Arm_Jnt5_scaleConstraint1.w0" "R_FK_Arm_Jnt5_scaleConstraint1.tg[0].tw"
+connectAttr "R_IKArm_Jnt2.s" "R_RKArm_Jnt2_scaleConstraint1.tg[1].ts";
+connectAttr "R_IKArm_Jnt2.pm" "R_RKArm_Jnt2_scaleConstraint1.tg[1].tpm";
+connectAttr "R_RKArm_Jnt2_scaleConstraint1.w1" "R_RKArm_Jnt2_scaleConstraint1.tg[1].tw"
 		;
-connectAttr "R_FK_Arm_Jnt4.ro" "R_FK_Arm_Jnt4_parentConstraint1.cro";
-connectAttr "R_FK_Arm_Jnt4.pim" "R_FK_Arm_Jnt4_parentConstraint1.cpim";
-connectAttr "R_FK_Arm_Jnt4.rp" "R_FK_Arm_Jnt4_parentConstraint1.crp";
-connectAttr "R_FK_Arm_Jnt4.rpt" "R_FK_Arm_Jnt4_parentConstraint1.crt";
-connectAttr "R_FK_Arm_Jnt4.jo" "R_FK_Arm_Jnt4_parentConstraint1.cjo";
-connectAttr "R_Arm_1_Ctrl.t" "R_FK_Arm_Jnt4_parentConstraint1.tg[0].tt";
-connectAttr "R_Arm_1_Ctrl.rp" "R_FK_Arm_Jnt4_parentConstraint1.tg[0].trp";
-connectAttr "R_Arm_1_Ctrl.rpt" "R_FK_Arm_Jnt4_parentConstraint1.tg[0].trt";
-connectAttr "R_Arm_1_Ctrl.r" "R_FK_Arm_Jnt4_parentConstraint1.tg[0].tr";
-connectAttr "R_Arm_1_Ctrl.ro" "R_FK_Arm_Jnt4_parentConstraint1.tg[0].tro";
-connectAttr "R_Arm_1_Ctrl.s" "R_FK_Arm_Jnt4_parentConstraint1.tg[0].ts";
-connectAttr "R_Arm_1_Ctrl.pm" "R_FK_Arm_Jnt4_parentConstraint1.tg[0].tpm";
-connectAttr "R_FK_Arm_Jnt4_parentConstraint1.w0" "R_FK_Arm_Jnt4_parentConstraint1.tg[0].tw"
+connectAttr "WorldTransform_Ctrl.RArmIKFK" "R_RKArm_Jnt2_scaleConstraint1.w0";
+connectAttr "reverse1.ox" "R_RKArm_Jnt2_scaleConstraint1.w1";
+connectAttr "R_RKArm_Jnt1.ro" "R_RKArm_Jnt1_parentConstraint1.cro";
+connectAttr "R_RKArm_Jnt1.pim" "R_RKArm_Jnt1_parentConstraint1.cpim";
+connectAttr "R_RKArm_Jnt1.rp" "R_RKArm_Jnt1_parentConstraint1.crp";
+connectAttr "R_RKArm_Jnt1.rpt" "R_RKArm_Jnt1_parentConstraint1.crt";
+connectAttr "R_RKArm_Jnt1.jo" "R_RKArm_Jnt1_parentConstraint1.cjo";
+connectAttr "R_FK_Arm_Jnt4.t" "R_RKArm_Jnt1_parentConstraint1.tg[0].tt";
+connectAttr "R_FK_Arm_Jnt4.rp" "R_RKArm_Jnt1_parentConstraint1.tg[0].trp";
+connectAttr "R_FK_Arm_Jnt4.rpt" "R_RKArm_Jnt1_parentConstraint1.tg[0].trt";
+connectAttr "R_FK_Arm_Jnt4.r" "R_RKArm_Jnt1_parentConstraint1.tg[0].tr";
+connectAttr "R_FK_Arm_Jnt4.ro" "R_RKArm_Jnt1_parentConstraint1.tg[0].tro";
+connectAttr "R_FK_Arm_Jnt4.s" "R_RKArm_Jnt1_parentConstraint1.tg[0].ts";
+connectAttr "R_FK_Arm_Jnt4.pm" "R_RKArm_Jnt1_parentConstraint1.tg[0].tpm";
+connectAttr "R_FK_Arm_Jnt4.jo" "R_RKArm_Jnt1_parentConstraint1.tg[0].tjo";
+connectAttr "R_FK_Arm_Jnt4.ssc" "R_RKArm_Jnt1_parentConstraint1.tg[0].tsc";
+connectAttr "R_FK_Arm_Jnt4.is" "R_RKArm_Jnt1_parentConstraint1.tg[0].tis";
+connectAttr "R_RKArm_Jnt1_parentConstraint1.w0" "R_RKArm_Jnt1_parentConstraint1.tg[0].tw"
 		;
-connectAttr "R_FK_Arm_Jnt4.ssc" "R_FK_Arm_Jnt4_scaleConstraint1.tsc";
-connectAttr "R_FK_Arm_Jnt4.pim" "R_FK_Arm_Jnt4_scaleConstraint1.cpim";
-connectAttr "R_Arm_1_Ctrl.s" "R_FK_Arm_Jnt4_scaleConstraint1.tg[0].ts";
-connectAttr "R_Arm_1_Ctrl.pm" "R_FK_Arm_Jnt4_scaleConstraint1.tg[0].tpm";
-connectAttr "R_FK_Arm_Jnt4_scaleConstraint1.w0" "R_FK_Arm_Jnt4_scaleConstraint1.tg[0].tw"
+connectAttr "R_IKArm_Jnt1.t" "R_RKArm_Jnt1_parentConstraint1.tg[1].tt";
+connectAttr "R_IKArm_Jnt1.rp" "R_RKArm_Jnt1_parentConstraint1.tg[1].trp";
+connectAttr "R_IKArm_Jnt1.rpt" "R_RKArm_Jnt1_parentConstraint1.tg[1].trt";
+connectAttr "R_IKArm_Jnt1.r" "R_RKArm_Jnt1_parentConstraint1.tg[1].tr";
+connectAttr "R_IKArm_Jnt1.ro" "R_RKArm_Jnt1_parentConstraint1.tg[1].tro";
+connectAttr "R_IKArm_Jnt1.s" "R_RKArm_Jnt1_parentConstraint1.tg[1].ts";
+connectAttr "R_IKArm_Jnt1.pm" "R_RKArm_Jnt1_parentConstraint1.tg[1].tpm";
+connectAttr "R_IKArm_Jnt1.jo" "R_RKArm_Jnt1_parentConstraint1.tg[1].tjo";
+connectAttr "R_IKArm_Jnt1.ssc" "R_RKArm_Jnt1_parentConstraint1.tg[1].tsc";
+connectAttr "R_IKArm_Jnt1.is" "R_RKArm_Jnt1_parentConstraint1.tg[1].tis";
+connectAttr "R_RKArm_Jnt1_parentConstraint1.w1" "R_RKArm_Jnt1_parentConstraint1.tg[1].tw"
 		;
-connectAttr "R_Arm_Clav_Jnt.ro" "R_Arm_Clav_Jnt_parentConstraint1.cro";
-connectAttr "R_Arm_Clav_Jnt.pim" "R_Arm_Clav_Jnt_parentConstraint1.cpim";
-connectAttr "R_Arm_Clav_Jnt.rp" "R_Arm_Clav_Jnt_parentConstraint1.crp";
-connectAttr "R_Arm_Clav_Jnt.rpt" "R_Arm_Clav_Jnt_parentConstraint1.crt";
-connectAttr "R_Arm_Clav_Jnt.jo" "R_Arm_Clav_Jnt_parentConstraint1.cjo";
-connectAttr "R_ArmClav_Ctrl.t" "R_Arm_Clav_Jnt_parentConstraint1.tg[0].tt";
-connectAttr "R_ArmClav_Ctrl.rp" "R_Arm_Clav_Jnt_parentConstraint1.tg[0].trp";
-connectAttr "R_ArmClav_Ctrl.rpt" "R_Arm_Clav_Jnt_parentConstraint1.tg[0].trt";
-connectAttr "R_ArmClav_Ctrl.r" "R_Arm_Clav_Jnt_parentConstraint1.tg[0].tr";
-connectAttr "R_ArmClav_Ctrl.ro" "R_Arm_Clav_Jnt_parentConstraint1.tg[0].tro";
-connectAttr "R_ArmClav_Ctrl.s" "R_Arm_Clav_Jnt_parentConstraint1.tg[0].ts";
-connectAttr "R_ArmClav_Ctrl.pm" "R_Arm_Clav_Jnt_parentConstraint1.tg[0].tpm";
-connectAttr "R_Arm_Clav_Jnt_parentConstraint1.w0" "R_Arm_Clav_Jnt_parentConstraint1.tg[0].tw"
+connectAttr "WorldTransform_Ctrl.RArmIKFK" "R_RKArm_Jnt1_parentConstraint1.w0";
+connectAttr "reverse1.ox" "R_RKArm_Jnt1_parentConstraint1.w1";
+connectAttr "R_RKArm_Jnt1.ssc" "R_RKArm_Jnt1_scaleConstraint1.tsc";
+connectAttr "R_RKArm_Jnt1.pim" "R_RKArm_Jnt1_scaleConstraint1.cpim";
+connectAttr "R_FK_Arm_Jnt4.s" "R_RKArm_Jnt1_scaleConstraint1.tg[0].ts";
+connectAttr "R_FK_Arm_Jnt4.pm" "R_RKArm_Jnt1_scaleConstraint1.tg[0].tpm";
+connectAttr "R_RKArm_Jnt1_scaleConstraint1.w0" "R_RKArm_Jnt1_scaleConstraint1.tg[0].tw"
 		;
-connectAttr "R_Arm_Clav_Jnt.ssc" "R_Arm_Clav_Jnt_scaleConstraint1.tsc";
-connectAttr "R_Arm_Clav_Jnt.pim" "R_Arm_Clav_Jnt_scaleConstraint1.cpim";
-connectAttr "R_ArmClav_Ctrl.s" "R_Arm_Clav_Jnt_scaleConstraint1.tg[0].ts";
-connectAttr "R_ArmClav_Ctrl.pm" "R_Arm_Clav_Jnt_scaleConstraint1.tg[0].tpm";
-connectAttr "R_Arm_Clav_Jnt_scaleConstraint1.w0" "R_Arm_Clav_Jnt_scaleConstraint1.tg[0].tw"
+connectAttr "R_IKArm_Jnt1.s" "R_RKArm_Jnt1_scaleConstraint1.tg[1].ts";
+connectAttr "R_IKArm_Jnt1.pm" "R_RKArm_Jnt1_scaleConstraint1.tg[1].tpm";
+connectAttr "R_RKArm_Jnt1_scaleConstraint1.w1" "R_RKArm_Jnt1_scaleConstraint1.tg[1].tw"
 		;
-connectAttr "R_IKArm_Jnt1_pointConstraint1.ctx" "R_IKArm_Jnt1.tx";
-connectAttr "R_IKArm_Jnt1_pointConstraint1.cty" "R_IKArm_Jnt1.ty";
-connectAttr "R_IKArm_Jnt1_pointConstraint1.ctz" "R_IKArm_Jnt1.tz";
-connectAttr "R_Arm_Clav_Jnt.s" "R_IKArm_Jnt1.is";
-connectAttr "R_IKArm_Jnt1.s" "R_IKArm_Jnt2.is";
-connectAttr "R_IKArm_Jnt2.s" "R_IKArm_Jnt3.is";
-connectAttr "R_IKArm_Jnt3.tx" "effector1.tx";
-connectAttr "R_IKArm_Jnt3.ty" "effector1.ty";
-connectAttr "R_IKArm_Jnt3.tz" "effector1.tz";
-connectAttr "R_IKArm_Jnt3.opm" "effector1.opm";
-connectAttr "R_IKArm_Jnt1.pim" "R_IKArm_Jnt1_pointConstraint1.cpim";
-connectAttr "R_IKArm_Jnt1.rp" "R_IKArm_Jnt1_pointConstraint1.crp";
-connectAttr "R_IKArm_Jnt1.rpt" "R_IKArm_Jnt1_pointConstraint1.crt";
-connectAttr "R_Arm_Base_IK_Ctrl.t" "R_IKArm_Jnt1_pointConstraint1.tg[0].tt";
-connectAttr "R_Arm_Base_IK_Ctrl.rp" "R_IKArm_Jnt1_pointConstraint1.tg[0].trp";
-connectAttr "R_Arm_Base_IK_Ctrl.rpt" "R_IKArm_Jnt1_pointConstraint1.tg[0].trt";
-connectAttr "R_Arm_Base_IK_Ctrl.pm" "R_IKArm_Jnt1_pointConstraint1.tg[0].tpm";
-connectAttr "R_IKArm_Jnt1_pointConstraint1.w0" "R_IKArm_Jnt1_pointConstraint1.tg[0].tw"
-		;
+connectAttr "WorldTransform_Ctrl.RArmIKFK" "R_RKArm_Jnt1_scaleConstraint1.w0";
+connectAttr "reverse1.ox" "R_RKArm_Jnt1_scaleConstraint1.w1";
 connectAttr "Spine_Jnt3.ro" "Spine_Jnt3_parentConstraint1.cro";
 connectAttr "Spine_Jnt3.pim" "Spine_Jnt3_parentConstraint1.cpim";
 connectAttr "Spine_Jnt3.rp" "Spine_Jnt3_parentConstraint1.crp";
@@ -24008,18 +29847,11 @@ connectAttr "Cog_Jnt.pim" "Cog_Jnt_scaleConstraint1.cpim";
 connectAttr "Cog_Ctrl.s" "Cog_Jnt_scaleConstraint1.tg[0].ts";
 connectAttr "Cog_Ctrl.pm" "Cog_Jnt_scaleConstraint1.tg[0].tpm";
 connectAttr "Cog_Jnt_scaleConstraint1.w0" "Cog_Jnt_scaleConstraint1.tg[0].tw";
-connectAttr "R_RKLeg_Jnt1.s" "R_RKLeg_Jnt2.is";
-connectAttr "R_RKLeg_Jnt2.s" "R_RKLeg_Jnt3.is";
-connectAttr "L_RKLeg_Jnt1.s" "L_RKLeg_Jnt2.is";
-connectAttr "L_RKLeg_Jnt2.s" "L_RKLeg_Jnt3.is";
-connectAttr "L_RKArm_Jnt1.s" "L_RKArm_Jnt2.is";
-connectAttr "L_RKArm_Jnt2.s" "L_RKArm_Jnt3.is";
-connectAttr "R_RKArm_Jnt1.s" "R_RKArm_Jnt2.is";
-connectAttr "R_RKArm_Jnt2.s" "R_RKArm_Jnt3.is";
 connectAttr "groupId1.id" "Bear_ModelShapeDeformed.iog.og[1].gid";
 connectAttr "groupId2.id" "Bear_ModelShapeDeformed.iog.og[2].gid";
 connectAttr "groupId3.id" "Bear_ModelShapeDeformed.iog.og[3].gid";
 connectAttr "groupId4.id" "Bear_ModelShapeDeformed.iog.og[4].gid";
+connectAttr "groupParts4.og" "Bear_ModelShapeDeformed.i";
 relationship "link" ":lightLinker1" ":initialShadingGroup.message" ":defaultLightSet.message";
 relationship "link" ":lightLinker1" ":initialParticleSE.message" ":defaultLightSet.message";
 relationship "shadowLink" ":lightLinker1" ":initialShadingGroup.message" ":defaultLightSet.message";
@@ -24027,705 +29859,449 @@ relationship "shadowLink" ":lightLinker1" ":initialParticleSE.message" ":default
 connectAttr "layerManager.dli[0]" "defaultLayer.id";
 connectAttr "renderLayerManager.rlmi[0]" "defaultRenderLayer.rlid";
 connectAttr "Bear_EnemieRNfosterParent1.msg" "Bear_EnemieRN.fp";
-connectAttr "L_Arm_Base_IK_Ctrl.Follow" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1_WorldTransform_CtrlW0.i"
+connectAttr "Bear_ModelShapeDeformedOrig.w" "groupParts1.ig";
+connectAttr "groupId1.id" "groupParts1.gi";
+connectAttr "groupParts1.og" "groupParts2.ig";
+connectAttr "groupId2.id" "groupParts2.gi";
+connectAttr "groupParts2.og" "groupParts3.ig";
+connectAttr "groupId3.id" "groupParts3.gi";
+connectAttr "groupParts3.og" "groupParts4.ig";
+connectAttr "groupId4.id" "groupParts4.gi";
+connectAttr "WorldTransform_Ctrl.RArmIKFK" "reverse1.ix";
+connectAttr "WorldTransform_Ctrl.RLegIKFK" "reverse3.ix";
+connectAttr "WorldTransform_Ctrl.LLegIKFK" "reverse2.ix";
+connectAttr "WorldTransform_Ctrl.L_Arm_IKFK" "L_Arm_KFK_Reverse.ix";
+connectAttr "L_Arm_IK_Base_CTRL.Follow" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1_L_Arm_Clav_CtrlW3.i"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl.Follow" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1_Cog_CtrlW1.i"
+connectAttr "L_Arm_IK_Base_CTRL.Follow" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1_Bear_ModelW2.i"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl.Follow" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1_GeoW2.i"
+connectAttr "L_Arm_IK_Base_CTRL.Follow" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1_Cog_CtrlW1.i"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl.Follow" "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1_L_Arm_Clav_CtrlW3.i"
+connectAttr "L_Arm_IK_Base_CTRL.Follow" "L_Arm_IK_Base_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0.i"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl.Follow" "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1_WorldTransform_CtrlW0.i"
+connectAttr "L_Arm_IK_Base_CTRL.Follow" "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1_offsetY.i"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl.Follow" "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1_Cog_CtrlW1.i"
+connectAttr "L_Arm_IK_Base_CTRL.Follow" "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1_offsetZ.i"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl.Follow" "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1_GeoW2.i"
+connectAttr "L_Arm_IK_Base_CTRL.Follow" "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1_offsetX.i"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl.Follow" "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1_L_Arm_Clav_CtrlW3.i"
+connectAttr "L_Arm_IK_Base_CTRL.Follow" "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1_Cog_CtrlW1.i"
 		;
-connectAttr "L_Arm_IK_Ctrl_GRP.Follow" "L_Arm_IK_Ctrl_GRP_parentConstraint1_WorldTransform_CtrlW0.i"
+connectAttr "L_Arm_IK_Base_CTRL.Follow" "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1_Bear_ModelW2.i"
 		;
-connectAttr "L_Arm_IK_Ctrl_GRP.Follow" "L_Arm_IK_Ctrl_GRP_parentConstraint1_Cog_CtrlW1.i"
+connectAttr "L_Arm_IK_Base_CTRL.Follow" "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0.i"
 		;
-connectAttr "L_Arm_IK_Ctrl_GRP.Follow" "L_Arm_IK_Ctrl_GRP_parentConstraint1_GeoW2.i"
+connectAttr "L_Arm_IK_Base_CTRL.Follow" "L_Arm_IK_Base_CTRL_GRP_scaleConstraint1_L_Arm_Clav_CtrlW3.i"
 		;
-connectAttr "L_Arm_IK_Ctrl_GRP.Follow" "L_Arm_IK_Ctrl_GRP_parentConstraint1_L_Arm_Clav_CtrlW3.i"
+connectAttr "L_Arm_IK_CTRL.Follow" "L_Arm_IK_CTRL_GRP_parentConstraint1_Cog_CtrlW1.i"
 		;
-connectAttr "L_Arm_IK_Ctrl_GRP.Follow" "L_Arm_IK_Ctrl_GRP_scaleConstraint1_WorldTransform_CtrlW0.i"
+connectAttr "L_Arm_IK_CTRL.Follow" "L_Arm_IK_CTRL_GRP_parentConstraint1_Bear_ModelW2.i"
 		;
-connectAttr "L_Arm_IK_Ctrl_GRP.Follow" "L_Arm_IK_Ctrl_GRP_scaleConstraint1_Cog_CtrlW1.i"
+connectAttr "L_Arm_IK_CTRL.Follow" "L_Arm_IK_CTRL_GRP_parentConstraint1_L_Arm_Clav_CtrlW3.i"
 		;
-connectAttr "L_Arm_IK_Ctrl_GRP.Follow" "L_Arm_IK_Ctrl_GRP_scaleConstraint1_GeoW2.i"
+connectAttr "L_Arm_IK_CTRL.Follow" "L_Arm_IK_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0.i"
 		;
-connectAttr "L_Arm_IK_Ctrl_GRP.Follow" "L_Arm_IK_Ctrl_GRP_scaleConstraint1_L_Arm_Clav_CtrlW3.i"
+connectAttr "L_Arm_IK_CTRL.Follow" "L_Arm_IK_CTRL_GRP_scaleConstraint1_offsetZ.i"
 		;
-connectAttr "L_Arm_IK_PV_Ctrl.Follow" "L_Arm_IK_PV_GRP_parentConstraint1_WorldTransform_CtrlW0.i"
+connectAttr "L_Arm_IK_CTRL.Follow" "L_Arm_IK_CTRL_GRP_scaleConstraint1_offsetY.i"
 		;
-connectAttr "L_Arm_IK_PV_Ctrl.Follow" "L_Arm_IK_PV_GRP_parentConstraint1_Cog_CtrlW1.i"
+connectAttr "L_Arm_IK_CTRL.Follow" "L_Arm_IK_CTRL_GRP_scaleConstraint1_offsetX.i"
 		;
-connectAttr "L_Arm_IK_PV_Ctrl.Follow" "L_Arm_IK_PV_GRP_parentConstraint1_GeoW2.i"
+connectAttr "L_Arm_IK_CTRL.Follow" "L_Arm_IK_CTRL_GRP_scaleConstraint1_L_Arm_Clav_CtrlW3.i"
 		;
-connectAttr "L_Arm_IK_PV_Ctrl.Follow" "L_Arm_IK_PV_GRP_parentConstraint1_L_Arm_Clav_CtrlW3.i"
+connectAttr "L_Arm_IK_CTRL.Follow" "L_Arm_IK_CTRL_GRP_scaleConstraint1_Cog_CtrlW1.i"
 		;
-connectAttr "L_Arm_IK_PV_Ctrl.Follow" "L_Arm_IK_PV_GRP_parentConstraint1_L_Arm_IK_CtrlW4.i"
+connectAttr "L_Arm_IK_CTRL.Follow" "L_Arm_IK_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0.i"
 		;
-connectAttr "R_Leg_ikHandle3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[0].dn";
-connectAttr "Spine_Ctrl_GRP_2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[1].dn"
+connectAttr "L_Arm_IK_CTRL.Follow" "L_Arm_IK_CTRL_GRP_scaleConstraint1_Bear_ModelW2.i"
 		;
-connectAttr "R_FK_Leg_Jnt2_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[2].dn"
+connectAttr "L_Arm_PV_CTRL.Follow" "L_Arm_PV_CTRL_GRP_parentConstraint1_Bear_ModelW2.i"
 		;
-connectAttr "R_Arm_IK_PV_Ctrl.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[3].dn"
+connectAttr "L_Arm_PV_CTRL.Follow" "L_Arm_PV_CTRL_GRP_parentConstraint1_L_Arm_Clav_CtrlW3.i"
 		;
-connectAttr "Cog_CtrlShape.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[4].dn";
-connectAttr "R_Leg_FK_Ctrl_GRP_2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[5].dn"
+connectAttr "L_Arm_PV_CTRL.Follow" "L_Arm_PV_CTRL_GRP_parentConstraint1_Cog_CtrlW1.i"
 		;
-connectAttr "R_RKArm_Jnt1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[6].dn";
-connectAttr "R_RKArm_Jnt2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[7].dn";
-connectAttr "R_RKArm_Jnt3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[8].dn";
-connectAttr "R_RKLeg_Jnt1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[9].dn";
-connectAttr "R_RKLeg_Jnt2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[10].dn";
-connectAttr "R_Leg_FK_Ctrl_1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[11].dn"
+connectAttr "L_Arm_PV_CTRL.Follow" "L_Arm_PV_CTRL_GRP_parentConstraint1_L_Arm_IK_CTRLW4.i"
 		;
-connectAttr "L_FK_Claw_Jnt3_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[12].dn"
+connectAttr "L_Arm_PV_CTRL.Follow" "L_Arm_PV_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0.i"
 		;
-connectAttr "Joints.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[13].dn";
-connectAttr "effector3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[14].dn";
-connectAttr "L_FK_Leg_Jnt1_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[15].dn"
+connectAttr "L_Arm_PV_CTRL.Follow" "L_Arm_PV_CTRL_GRP_scaleConstraint1_offsetZ.i"
 		;
-connectAttr "Spine_Jnt1_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[16].dn"
+connectAttr "L_Arm_PV_CTRL.Follow" "L_Arm_PV_CTRL_GRP_scaleConstraint1_offsetY.i"
 		;
-connectAttr "R_FK_Foot_Jnt2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[17].dn";
-connectAttr "L_Foot_Ctrl_GRP_1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[18].dn"
+connectAttr "L_Arm_PV_CTRL.Follow" "L_Arm_PV_CTRL_GRP_scaleConstraint1_offsetX.i"
 		;
-connectAttr "R_Leg_IK_Ctrl_GRP.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[19].dn"
+connectAttr "L_Arm_PV_CTRL.Follow" "L_Arm_PV_CTRL_GRP_scaleConstraint1_L_Arm_Clav_CtrlW3.i"
 		;
-connectAttr "R_Hand_Ctrl_GRP.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[20].dn"
+connectAttr "L_Arm_PV_CTRL.Follow" "L_Arm_PV_CTRL_GRP_scaleConstraint1_Cog_CtrlW1.i"
 		;
-connectAttr "R_FK_Leg_Jnt1_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[21].dn"
+connectAttr "L_Arm_PV_CTRL.Follow" "L_Arm_PV_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0.i"
 		;
-connectAttr "WorldTransform_Ctrl.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[22].dn"
+connectAttr "L_Arm_PV_CTRL.Follow" "L_Arm_PV_CTRL_GRP_scaleConstraint1_L_Arm_IK_CTRLW4.i"
 		;
-connectAttr "ikHandle3_poleVectorConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[23].dn"
+connectAttr "L_Arm_PV_CTRL.Follow" "L_Arm_PV_CTRL_GRP_scaleConstraint1_Bear_ModelW2.i"
 		;
-connectAttr "L_Leg_ikHandle4_poleVectorConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[24].dn"
+connectAttr "R_Arm_PV_CTRL.Follow" "R_Arm_PV_CTRL_GRP_parentConstraint1_Cog_CtrlW1.i"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1_GeoW2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[25].dn"
+connectAttr "R_Arm_PV_CTRL.Follow" "R_Arm_PV_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0.i"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1_Cog_CtrlW1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[26].dn"
+connectAttr "R_Arm_PV_CTRL.Follow" "R_Arm_PV_CTRL_GRP_parentConstraint1_R_Arm_IK_CTRLW4.i"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1_WorldTransform_CtrlW0.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[27].dn"
+connectAttr "R_Arm_PV_CTRL.Follow" "R_Arm_PV_CTRL_GRP_parentConstraint1_R_ArmClav_CtrlW3.i"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1_WorldTransform_CtrlW0.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[28].dn"
+connectAttr "R_Arm_PV_CTRL.Follow" "R_Arm_PV_CTRL_GRP_parentConstraint1_Bear_ModelW2.i"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1_L_Arm_Clav_CtrlW3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[29].dn"
+connectAttr "R_Arm_PV_CTRL.Follow" "R_Arm_PV_CTRL_GRP_scaleConstraint1_offsetZ.i"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1_GeoW2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[30].dn"
+connectAttr "R_Arm_PV_CTRL.Follow" "R_Arm_PV_CTRL_GRP_scaleConstraint1_offsetY.i"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1_Cog_CtrlW1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[31].dn"
+connectAttr "R_Arm_PV_CTRL.Follow" "R_Arm_PV_CTRL_GRP_scaleConstraint1_R_Arm_IK_CTRLW4.i"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1_L_Arm_Clav_CtrlW3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[32].dn"
+connectAttr "R_Arm_PV_CTRL.Follow" "R_Arm_PV_CTRL_GRP_scaleConstraint1_offsetX.i"
 		;
-connectAttr "L_Arm_ikHandle2_poleVectorConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[33].dn"
+connectAttr "R_Arm_PV_CTRL.Follow" "R_Arm_PV_CTRL_GRP_scaleConstraint1_Cog_CtrlW1.i"
 		;
-connectAttr "L_RKArm_Jnt1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[34].dn";
-connectAttr "L_RKArm_Jnt2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[35].dn";
-connectAttr "L_RKArm_Jnt3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[36].dn";
-connectAttr "Tail_Jnt_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[37].dn"
+connectAttr "R_Arm_PV_CTRL.Follow" "R_Arm_PV_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0.i"
 		;
-connectAttr "Tail_Jnt_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[38].dn"
+connectAttr "R_Arm_PV_CTRL.Follow" "R_Arm_PV_CTRL_GRP_scaleConstraint1_R_ArmClav_CtrlW3.i"
 		;
-connectAttr "R_IKLeg_Jnt1_pointConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[39].dn"
+connectAttr "R_Arm_PV_CTRL.Follow" "R_Arm_PV_CTRL_GRP_scaleConstraint1_Bear_ModelW2.i"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[40].dn"
+connectAttr "R_Arm_IK_CTRL.Follow" "R_Arm_IK_CTRL_GRP_parentConstraint1_Bear_ModelW2.i"
 		;
-connectAttr "L_IKLeg_Jnt1_pointConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[41].dn"
+connectAttr "R_Arm_IK_CTRL.Follow" "R_Arm_IK_CTRL_GRP_parentConstraint1_Cog_CtrlW1.i"
 		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[42].dn"
+connectAttr "R_Arm_IK_CTRL.Follow" "R_Arm_IK_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0.i"
 		;
-connectAttr "L_IKArm_Jnt1_pointConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[43].dn"
+connectAttr "R_Arm_IK_CTRL.Follow" "R_Arm_IK_CTRL_GRP_parentConstraint1_R_ArmClav_CtrlW3.i"
 		;
-connectAttr "R_Arm_Offset_GrP.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[44].dn"
+connectAttr "R_Arm_IK_CTRL.Follow" "R_Arm_IK_CTRL_GRP_scaleConstraint1_offsetY.i"
 		;
-connectAttr "R_IKArm_Jnt2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[45].dn";
-connectAttr "R_FK_Leg_Jnt2_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[46].dn"
+connectAttr "R_Arm_IK_CTRL.Follow" "R_Arm_IK_CTRL_GRP_scaleConstraint1_offsetZ.i"
 		;
-connectAttr "R_FootClaw_Ctrl_Shape2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[47].dn"
+connectAttr "R_Arm_IK_CTRL.Follow" "R_Arm_IK_CTRL_GRP_scaleConstraint1_offsetX.i"
 		;
-connectAttr "Head_CtrlShape.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[48].dn";
-connectAttr "R_FootClaw_Ctrl_Shape1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[49].dn"
+connectAttr "R_Arm_IK_CTRL.Follow" "R_Arm_IK_CTRL_GRP_scaleConstraint1_Cog_CtrlW1.i"
 		;
-connectAttr "L_Arm_IK_Ctrl.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[50].dn";
-connectAttr "R_Leg_IK_Base_CtrlShape.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[51].dn"
+connectAttr "R_Arm_IK_CTRL.Follow" "R_Arm_IK_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0.i"
 		;
-connectAttr "L_ArmClav_Jnt_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[52].dn"
+connectAttr "R_Arm_IK_CTRL.Follow" "R_Arm_IK_CTRL_GRP_scaleConstraint1_Bear_ModelW2.i"
 		;
-connectAttr "R_ClawHand_Ctrl_2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[53].dn"
+connectAttr "R_Arm_IK_CTRL.Follow" "R_Arm_IK_CTRL_GRP_scaleConstraint1_R_ArmClav_CtrlW3.i"
 		;
-connectAttr "R_IKLeg_Jnt2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[54].dn";
-connectAttr "L_Leg_FK_Ctrl_GRP_2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[55].dn"
+connectAttr "R_Arm_IK_Base_CTRL.Follow" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1_R_ArmClav_CtrlW3.i"
 		;
-connectAttr "L_Leg_Clav_Jnt_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[56].dn"
+connectAttr "R_Arm_IK_Base_CTRL.Follow" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1_Bear_ModelW2.i"
 		;
-connectAttr "L_Leg_IK_Base_Ctrl_GRP.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[57].dn"
+connectAttr "R_Arm_IK_Base_CTRL.Follow" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0.i"
 		;
-connectAttr "L_FK_Hand_Jnt1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[58].dn";
-connectAttr "effector1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[59].dn";
-connectAttr "R_ClawHand_Ctrl_GRP_3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[60].dn"
+connectAttr "R_Arm_IK_Base_CTRL.Follow" "R_Arm_IK_Base_CTRL_GRP_parentConstraint1_Cog_CtrlW1.i"
 		;
-connectAttr "L_HandClaw_Ctrl_Shape1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[61].dn"
+connectAttr "R_Arm_IK_Base_CTRL.Follow" "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1_offsetY.i"
 		;
-connectAttr "L_FootClaw_Ctrl_Shape1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[62].dn"
+connectAttr "R_Arm_IK_Base_CTRL.Follow" "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0.i"
 		;
-connectAttr "R_FK_Claw_Jnt4.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[63].dn";
-connectAttr "R_IKArm_Jnt1_pointConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[64].dn"
+connectAttr "R_Arm_IK_Base_CTRL.Follow" "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1_offsetX.i"
 		;
-connectAttr "L_RKLeg_Jnt1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[65].dn";
-connectAttr "L_RKLeg_Jnt3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[66].dn";
-connectAttr "L_RKLeg_Jnt2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[67].dn";
-connectAttr "WorldTransform_CtrlShape.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[68].dn"
+connectAttr "R_Arm_IK_Base_CTRL.Follow" "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1_offsetZ.i"
 		;
-connectAttr "R_Leg_FK_Ctrl_3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[69].dn"
+connectAttr "R_Arm_IK_Base_CTRL.Follow" "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1_R_ArmClav_CtrlW3.i"
 		;
-connectAttr "R_Arm_Base_IK_CtrlShape.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[70].dn"
+connectAttr "R_Arm_IK_Base_CTRL.Follow" "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1_Cog_CtrlW1.i"
 		;
-connectAttr "R_Ear_CtrlShape.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[71].dn"
+connectAttr "R_Arm_IK_Base_CTRL.Follow" "R_Arm_IK_Base_CTRL_GRP_scaleConstraint1_Bear_ModelW2.i"
 		;
-connectAttr "R_Ear_Ctrl.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[72].dn";
-connectAttr "R_FK_Claw_Jnt6_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[73].dn"
+connectAttr "L_Leg_IK_Base_CTRL.Follow" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1_Cog_CtrlW1.i"
 		;
-connectAttr "L_FootClaw_Ctrl_GRP_1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[74].dn"
+connectAttr "L_Leg_IK_Base_CTRL.Follow" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1_L_Leg_Clav_CtrlW3.i"
 		;
-connectAttr "R_FK_Leg_Jnt2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[75].dn";
-connectAttr "R_Arm_2_CtrlShape.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[76].dn"
+connectAttr "L_Leg_IK_Base_CTRL.Follow" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0.i"
 		;
-connectAttr "L_IKLeg_Jnt1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[77].dn";
-connectAttr "R_Foot_Ctrl_Shape1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[78].dn"
+connectAttr "L_Leg_IK_Base_CTRL.Follow" "L_Leg_IK_Base_CTRL_GRP_parentConstraint1_Bear_ModelW2.i"
 		;
-connectAttr "Spine_Ctrl_2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[79].dn";
-connectAttr "L_FK_Arm_Jnt3_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[80].dn"
+connectAttr "L_Leg_IK_Base_CTRL.Follow" "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1_Cog_CtrlW1.i"
 		;
-connectAttr "Spine_Ctrl_Shape2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[81].dn"
+connectAttr "L_Leg_IK_Base_CTRL.Follow" "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1_offsetY.i"
 		;
-connectAttr "Cog_Jnt_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[82].dn"
+connectAttr "L_Leg_IK_Base_CTRL.Follow" "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1_Bear_ModelW2.i"
 		;
-connectAttr "R_Arm_Ctrl_GRP.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[83].dn";
-connectAttr "L_FK_Leg_Jnt2_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[84].dn"
+connectAttr "L_Leg_IK_Base_CTRL.Follow" "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1_offsetX.i"
 		;
-connectAttr "R_Leg_IK_Base_Ctrl_GRP.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[85].dn"
+connectAttr "L_Leg_IK_Base_CTRL.Follow" "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0.i"
 		;
-connectAttr "R_Hand_Ctrl.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[86].dn";
-connectAttr "L_Foot_Ctrl_GRP_2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[87].dn"
+connectAttr "L_Leg_IK_Base_CTRL.Follow" "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1_L_Leg_Clav_CtrlW3.i"
 		;
-connectAttr "L_FootClaw_Ctrl_Shape2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[88].dn"
+connectAttr "L_Leg_IK_Base_CTRL.Follow" "L_Leg_IK_Base_CTRL_GRP_scaleConstraint1_offsetZ.i"
 		;
-connectAttr "R_Leg_IK_PV_Ctrl_Grp.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[89].dn"
+connectAttr "L_Leg_IK_CTRL.ToeTwist" "Foot_IK_Toe_Ctrl_Offset_GRP_rotateZ.i";
+connectAttr "Foot_IK_Toe_Ctrl_Offset_GRP_rotateZ.o" "unitConversion5.i";
+connectAttr "L_Leg_IK_CTRL.ToeRotate" "animCurveUA3.i";
+connectAttr "animCurveUA3.o" "unitConversion9.i";
+connectAttr "L_Leg_IK_CTRL.ToeTwist" "Foot_IK_Toe_Ctrl_Offset_GRP_rotateZ1.i";
+connectAttr "Foot_IK_Toe_Ctrl_Offset_GRP_rotateZ1.o" "unitConversion8.i";
+connectAttr "L_Leg_IK_CTRL.ToeRotate" "animCurveUA2.i";
+connectAttr "animCurveUA2.o" "unitConversion6.i";
+connectAttr "L_Leg_IK_CTRL.HeelPivot" "animCurveUA1.i";
+connectAttr "animCurveUA1.o" "unitConversion3.i";
+connectAttr "L_Leg_IK_CTRL.HeelTwist" "Foot_IK_Heel_Ctrl_Offset_GRP_rotateZ.i";
+connectAttr "Foot_IK_Heel_Ctrl_Offset_GRP_rotateZ.o" "unitConversion2.i";
+connectAttr "L_Leg_IK_CTRL.RockFoot" "Foot_IK_Out_CTRL_Offset_GRP_rotateZ.i";
+connectAttr "L_Leg_IK_CTRL.RockFoot" "Foot_IK_In_CTRL_Offset_GRP_rotateZ.i";
+connectAttr "L_Leg_IK_CTRL.HeelTwist" "Foot_IK_Heel_Ctrl_Offset_GRP_rotateZ1.i";
+connectAttr "L_Leg_IK_CTRL.HeelRotate" "Foot_IK_Heel_Ctrl_Offset_GRP_rotateX.i";
+connectAttr "L_Leg_IK_CTRL.HeelPivot" "Foot_IK_Heel_Ctrl_Offset_GRP_rotateY.i";
+connectAttr "L_Leg_IK_CTRL.FootRoll" "Foot_IK_Heel_Ctrl_Offset_02_GRP_rotateX.i"
 		;
-connectAttr "R_Arm_1_CtrlShape.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[90].dn"
+connectAttr "L_Leg_IK_CTRL.ToePivot" "Foot_IK_Toe_Ctrl_Offset_GRP_rotateY.i";
+connectAttr "L_Leg_IK_CTRL.ToeTwist" "Foot_IK_Toe_Ctrl_Offset_GRP_rotateZ2.i";
+connectAttr "L_Leg_IK_CTRL.ToeRotate" "Foot_IK_Toe_Ctrl_Offset_GRP_rotateX.i";
+connectAttr "L_Leg_IK_CTRL.FootRoll" "Foot_IK_Toe_Ctrl_Offset_02_GRP_rotateX.i";
+connectAttr "L_Leg_IK_CTRL.BallRotate" "Foot_IK_Ball_Ctr_Offsetl_GRP_rotateX.i";
+connectAttr "L_Leg_IK_CTRL.BallTwist" "Foot_IK_Ball_Ctr_Offsetl_GRP_rotateZ.i";
+connectAttr "L_Leg_IK_CTRL.BallPivot" "Foot_IK_Ball_Ctr_Offsetl_GRP_rotateY.i";
+connectAttr "L_Leg_IK_CTRL.FootRoll" "Foot_IK_Ball_Ctr_Offsetl_02_GRP_rotateX.i"
 		;
-connectAttr "L_FK_Foot_Jnt2_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[91].dn"
+connectAttr "L_Leg_IK_CTRL.ToeClawPivot1" "Foot_IK_Claw_Ctrl_01_Offset_GRP_rotateX.i"
 		;
-connectAttr "L_FK_Arm_Jnt2_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[92].dn"
+connectAttr "L_Leg_IK_CTRL.ToeClawTwist1" "Foot_IK_Claw_Ctrl_01_Offset_GRP_rotateZ.i"
 		;
-connectAttr "effector4.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[93].dn";
-connectAttr "L_FK_Foot_Jnt1_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[94].dn"
+connectAttr "L_Leg_IK_CTRL.ToeClawRotate1" "Foot_IK_Claw_Ctrl_01_Offset_GRP_rotateY.i"
 		;
-connectAttr "L_FK_Foot_Claw_Jnt2_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[95].dn"
+connectAttr "L_Leg_IK_CTRL.ToeClawRotate2" "Foot_IK_Claw_Ctrl_02_Offset_GRP_rotateX.i"
 		;
-connectAttr "L_Arm_IK_Ctrl_GRP.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[96].dn"
+connectAttr "L_Leg_IK_CTRL.ToeClawPivot2" "Foot_IK_Claw_Ctrl_02_Offset_GRP_rotateY.i"
 		;
-connectAttr "L_Leg_IK_PV_GRP.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[97].dn"
+connectAttr "L_Leg_IK_CTRL.ToeClawTwist2" "Foot_IK_Claw_Ctrl_02_Offset_GRP_rotateZ.i"
 		;
-connectAttr "L_Arm_Ctrl_3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[98].dn";
-connectAttr "Controls.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[99].dn";
-connectAttr "Geo.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[100].dn";
-connectAttr "Bear_ModelShapeDeformed.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[101].dn"
+connectAttr "L_Leg_IK_CTRL.ToeClawRotate3" "Foot_IK_Claw_Ctrl_03_Offset_GRP_rotateX.i"
 		;
-connectAttr "R_FK_Foot_Jnt1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[102].dn"
+connectAttr "L_Leg_IK_CTRL.ToeClawPivot3" "Foot_IK_Claw_Ctrl_03_Offset_GRP_rotateY.i"
 		;
-connectAttr "L_Ear_CtrlShape.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[103].dn"
+connectAttr "L_Leg_IK_CTRL.ToeClawTwist3" "Foot_IK_Claw_Ctrl_03_Offset_GRP_rotateZ.i"
 		;
-connectAttr "L_FK_Claw_Jnt1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[104].dn"
+connectAttr "L_Leg_IK_CTRL.Follow" "L_Leg_IK_CTRL_GRP_parentConstraint1_Bear_ModelW2.i"
 		;
-connectAttr "L_HandClaw_Ctrl_3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[105].dn"
+connectAttr "L_Leg_IK_CTRL.Follow" "L_Leg_IK_CTRL_GRP_parentConstraint1_L_Leg_Clav_CtrlW3.i"
 		;
-connectAttr "R_FK_Foot_Jnt1_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[106].dn"
+connectAttr "L_Leg_IK_CTRL.Follow" "L_Leg_IK_CTRL_GRP_parentConstraint1_Cog_CtrlW1.i"
 		;
-connectAttr "L_Leg_FK_Ctrl_1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[107].dn"
+connectAttr "L_Leg_IK_CTRL.Follow" "L_Leg_IK_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0.i"
 		;
-connectAttr "R_FootClaw_Ctrl_2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[108].dn"
+connectAttr "L_Leg_IK_CTRL.Follow" "L_Leg_IK_CTRL_GRP_scaleConstraint1_Bear_ModelW2.i"
 		;
-connectAttr "L_FK_Leg_Jnt1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[109].dn";
-connectAttr "L_Leg__IKPV_Ctrl.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[110].dn"
+connectAttr "L_Leg_IK_CTRL.Follow" "L_Leg_IK_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0.i"
 		;
-connectAttr "L_Ear_jnt_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[111].dn"
+connectAttr "L_Leg_IK_CTRL.Follow" "L_Leg_IK_CTRL_GRP_scaleConstraint1_L_Leg_Clav_CtrlW3.i"
 		;
-connectAttr "R_FK_Arm_Jnt5.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[112].dn";
-connectAttr "Pelvis_Jnt_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[113].dn"
+connectAttr "L_Leg_IK_CTRL.Follow" "L_Leg_IK_CTRL_GRP_scaleConstraint1_offsetZ.i"
 		;
-connectAttr "L_Leg_CtrlShape.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[114].dn"
+connectAttr "L_Leg_IK_CTRL.Follow" "L_Leg_IK_CTRL_GRP_scaleConstraint1_offsetX.i"
 		;
-connectAttr "R_Arm_2_Ctrl_GRP.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[115].dn"
+connectAttr "L_Leg_IK_CTRL.Follow" "L_Leg_IK_CTRL_GRP_scaleConstraint1_Cog_CtrlW1.i"
 		;
-connectAttr "R_Leg_IK_PV_CtrlShape.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[116].dn"
+connectAttr "L_Leg_IK_CTRL.Follow" "L_Leg_IK_CTRL_GRP_scaleConstraint1_offsetY.i"
 		;
-connectAttr "R_ClawHand_Ctrl_GRP_2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[117].dn"
+connectAttr "L_Leg_PV_CTRL.Follow" "L_Leg_PV_CTRL_GRP_parentConstraint1_Cog_CtrlW1.i"
 		;
-connectAttr "L_FK_Arm_Jnt1_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[118].dn"
+connectAttr "L_Leg_PV_CTRL.Follow" "L_Leg_PV_CTRL_GRP_parentConstraint1_L_Leg_IK_CTRLW4.i"
 		;
-connectAttr "Head_Jnt_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[119].dn"
+connectAttr "L_Leg_PV_CTRL.Follow" "L_Leg_PV_CTRL_GRP_parentConstraint1_L_Leg_Clav_CtrlW3.i"
 		;
-connectAttr "L_FK_Leg_Jnt3_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[120].dn"
+connectAttr "L_Leg_PV_CTRL.Follow" "L_Leg_PV_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0.i"
 		;
-connectAttr "R_FootClaw_Ctrl_1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[121].dn"
+connectAttr "L_Leg_PV_CTRL.Follow" "L_Leg_PV_CTRL_GRP_parentConstraint1_Bear_ModelW2.i"
 		;
-connectAttr "L_FK_Leg_Jnt3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[122].dn";
-connectAttr "R_ClawHand_Ctrl_Shape1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[123].dn"
+connectAttr "L_Leg_PV_CTRL.Follow" "L_Leg_PV_CTRL_GRP_scaleConstraint1_Bear_ModelW2.i"
 		;
-connectAttr "L_Arm_Ctrl_GRP_1_FK.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[124].dn"
+connectAttr "L_Leg_PV_CTRL.Follow" "L_Leg_PV_CTRL_GRP_scaleConstraint1_L_Leg_IK_CTRLW4.i"
 		;
-connectAttr "Spine_Jnt1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[125].dn";
-connectAttr "R_FK_Arm_Jnt5_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[126].dn"
+connectAttr "L_Leg_PV_CTRL.Follow" "L_Leg_PV_CTRL_GRP_scaleConstraint1_offsetZ.i"
 		;
-connectAttr "R_FK_Claw_Jnt4_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[127].dn"
+connectAttr "L_Leg_PV_CTRL.Follow" "L_Leg_PV_CTRL_GRP_scaleConstraint1_L_Leg_Clav_CtrlW3.i"
 		;
-connectAttr "Spine_Jnt1_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[128].dn"
+connectAttr "L_Leg_PV_CTRL.Follow" "L_Leg_PV_CTRL_GRP_scaleConstraint1_Cog_CtrlW1.i"
 		;
-connectAttr "R_FK_Claw_Jnt5_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[129].dn"
+connectAttr "L_Leg_PV_CTRL.Follow" "L_Leg_PV_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0.i"
 		;
-connectAttr "L_Leg_Clav_CtrlShape.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[130].dn"
+connectAttr "L_Leg_PV_CTRL.Follow" "L_Leg_PV_CTRL_GRP_scaleConstraint1_offsetX.i"
 		;
-connectAttr "R_Leg_Clav_Jnt_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[131].dn"
+connectAttr "L_Leg_PV_CTRL.Follow" "L_Leg_PV_CTRL_GRP_scaleConstraint1_offsetY.i"
 		;
-connectAttr "R_FK_Foot_Claw_Jnt2_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[132].dn"
+connectAttr "R_Leg_IK_Base_CTRL.Follow" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1_Bear_ModelW2.i"
 		;
-connectAttr "L_FK_Arm_Jnt2_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[133].dn"
+connectAttr "R_Leg_IK_Base_CTRL.Follow" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1_R_Leg_Clav_CtrlW3.i"
 		;
-connectAttr "L_Leg_Clav_Jnt.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[134].dn"
+connectAttr "R_Leg_IK_Base_CTRL.Follow" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1_Cog_CtrlW1.i"
 		;
-connectAttr "R_FK_Foot_Claw_Jnt2_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[135].dn"
+connectAttr "R_Leg_IK_Base_CTRL.Follow" "R_Leg_IK_Base_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0.i"
 		;
-connectAttr "L_HandClaw_Ctrl_Shape2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[136].dn"
+connectAttr "R_Leg_IK_Base_CTRL.Follow" "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1_R_Leg_Clav_CtrlW3.i"
 		;
-connectAttr "Spine_Jnt3_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[137].dn"
+connectAttr "R_Leg_IK_Base_CTRL.Follow" "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1_offsetZ.i"
 		;
-connectAttr "R_Leg_IK_CtrlShape.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[138].dn"
+connectAttr "R_Leg_IK_Base_CTRL.Follow" "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0.i"
 		;
-connectAttr "R_IKArm_Jnt1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[139].dn";
-connectAttr "R_FK_Arm_Jnt4_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[140].dn"
+connectAttr "R_Leg_IK_Base_CTRL.Follow" "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1_Cog_CtrlW1.i"
 		;
-connectAttr "L_IKArm_Jnt1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[141].dn";
-connectAttr "R_Foot_Ctrl_GRP_2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[142].dn"
+connectAttr "R_Leg_IK_Base_CTRL.Follow" "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1_offsetY.i"
 		;
-connectAttr "effector2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[143].dn";
-connectAttr "R_ClawHand_Ctrl_3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[144].dn"
+connectAttr "R_Leg_IK_Base_CTRL.Follow" "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1_offsetX.i"
 		;
-connectAttr "Spine_Jnt2_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[145].dn"
+connectAttr "R_Leg_IK_Base_CTRL.Follow" "R_Leg_IK_Base_CTRL_GRP_scaleConstraint1_Bear_ModelW2.i"
 		;
-connectAttr "L_Arm_IK_CtrlShape.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[146].dn"
+connectAttr "R_Leg_IK_CTRL.RockFoot" "R_Foot_IK_Out_CTRL_Offset_GRP_rotateZ.i";
+connectAttr "R_Leg_IK_CTRL.RockFoot" "R_Foot_IK_In__OffsetCTRL_GRP_rotateZ.i";
+connectAttr "R_Leg_IK_CTRL.HeelRotate" "R_Foot_IK_Heel_Ctrl_Offset_GRP_rotateX.i"
 		;
-connectAttr "L_Arm_Clav_Ctrl_GRP.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[147].dn"
+connectAttr "R_Leg_IK_CTRL.HeelTwist" "R_Foot_IK_Heel_Ctrl_Offset_GRP_rotateZ.i"
 		;
-connectAttr "L_FK_Claw_Jnt2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[148].dn"
+connectAttr "R_Leg_IK_CTRL.HeelPivot" "R_Foot_IK_Heel_Ctrl_Offset_GRP_rotateY.i"
 		;
-connectAttr "L_FK_Foot_Claw_Jnt1_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[149].dn"
+connectAttr "R_Leg_IK_CTRL.FootRoll" "R_Foot_IK_Heel_Ctrl_Offset__2_GRP_rotateX.i"
 		;
-connectAttr "L_ArmClav_Jnt.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[150].dn";
-connectAttr "L_IKLeg_Jnt2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[151].dn";
-connectAttr "L_Arm_IK_PV_Ctrl.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[152].dn"
+connectAttr "R_Leg_IK_CTRL.ToePivot" "R_Foot_IK_Toe_Ctrl_Offset_GRP_rotateY.i";
+connectAttr "R_Leg_IK_CTRL.ToeRotate" "R_Foot_IK_Toe_Ctrl_Offset_GRP_rotateX.i";
+connectAttr "R_Leg_IK_CTRL.ToeTwist" "R_Foot_IK_Toe_Ctrl_Offset_GRP_rotateZ.i";
+connectAttr "R_Leg_IK_CTRL.FootRoll" "R_Foot_IK_Toe_Ctrl_Offset_2_GRP_rotateX.i"
 		;
-connectAttr "L_HandClaw_Ctrl_Shape3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[153].dn"
+connectAttr "R_Leg_IK_CTRL.BallPivot" "R_Foot_IK_Ball__Offset_Ctrl_GRP_rotateY.i"
 		;
-connectAttr "L_Arm_IK_PV_CtrlShape.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[154].dn"
+connectAttr "R_Leg_IK_CTRL.BallTwist" "R_Foot_IK_Ball__Offset_Ctrl_GRP_rotateZ.i"
 		;
-connectAttr "L_Foot_Ctrl_1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[155].dn";
-connectAttr "L_FootClaw_Ctrl_GRP_2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[156].dn"
+connectAttr "R_Leg_IK_CTRL.BallRotate" "R_Foot_IK_Ball__Offset_Ctrl_GRP_rotateX.i"
 		;
-connectAttr "R_Foot_Ctrl_2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[157].dn";
-connectAttr "R_Leg_Clav_CtrlShape.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[158].dn"
+connectAttr "R_Leg_IK_CTRL.FootRoll" "R_Foot_IK_Ball__Offset_2_Ctrl_GRP_rotateX.i"
 		;
-connectAttr "R_Arm_ikHandle1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[159].dn"
+connectAttr "R_Leg_IK_CTRL.ToeClawPivot1" "R_Foot_IK_Claw_Ctrl__offset_01_GRP_rotateX.i"
 		;
-connectAttr "Bear_Enemy.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[160].dn";
-connectAttr "L_IKArm_Jnt2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[161].dn";
-connectAttr "Cog_Ctrl.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[162].dn";
-connectAttr "L_FK_Leg_Jnt3_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[163].dn"
+connectAttr "R_Leg_IK_CTRL.ToeClawRotate1" "R_Foot_IK_Claw_Ctrl__offset_01_GRP_rotateY.i"
 		;
-connectAttr "Pelvis_Jnt_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[164].dn"
+connectAttr "R_Leg_IK_CTRL.ToeClawTwist1" "R_Foot_IK_Claw_Ctrl__offset_01_GRP_rotateZ.i"
 		;
-connectAttr "Spine_Jnt2_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[165].dn"
+connectAttr "blendWeighted2.o" "unitConversion13.i";
+connectAttr "unitConversion14.o" "blendWeighted2.i[0]";
+connectAttr "unitConversion15.o" "blendWeighted2.i[1]";
+connectAttr "R_Foot_IK_Claw_Ctrl_Offset_02_GRP_rotateY.o" "unitConversion14.i";
+connectAttr "R_Leg_IK_CTRL.ToeClawPivot2" "R_Foot_IK_Claw_Ctrl_Offset_02_GRP_rotateY.i"
 		;
-connectAttr "L_Arm_Ctrl_1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[166].dn";
-connectAttr "L_FootClaw_Ctrl_GRP_3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[167].dn"
+connectAttr "animCurveUA5.o" "unitConversion15.i";
+connectAttr "R_Leg_IK_CTRL.ToeClawPivot3" "animCurveUA5.i";
+connectAttr "blendWeighted1.o" "unitConversion10.i";
+connectAttr "unitConversion11.o" "blendWeighted1.i[0]";
+connectAttr "unitConversion12.o" "blendWeighted1.i[1]";
+connectAttr "R_Foot_IK_Claw_Ctrl_Offset_02_GRP_rotateX.o" "unitConversion11.i";
+connectAttr "R_Leg_IK_CTRL.ToeClawRotate2" "R_Foot_IK_Claw_Ctrl_Offset_02_GRP_rotateX.i"
 		;
-connectAttr "R_FK_Foot_Claw_Jnt3_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[168].dn"
+connectAttr "animCurveUA4.o" "unitConversion12.i";
+connectAttr "R_Leg_IK_CTRL.ToeClawRotate3" "animCurveUA4.i";
+connectAttr "blendWeighted3.o" "unitConversion16.i";
+connectAttr "unitConversion17.o" "blendWeighted3.i[0]";
+connectAttr "unitConversion18.o" "blendWeighted3.i[1]";
+connectAttr "R_Foot_IK_Claw_Ctrl_Offset_02_GRP_rotateZ.o" "unitConversion17.i";
+connectAttr "R_Leg_IK_CTRL.ToeClawTwist2" "R_Foot_IK_Claw_Ctrl_Offset_02_GRP_rotateZ.i"
 		;
-connectAttr "L_FK_Foot_Jnt1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[169].dn"
+connectAttr "animCurveUA6.o" "unitConversion18.i";
+connectAttr "R_Leg_IK_CTRL.ToeClawTwist3" "animCurveUA6.i";
+connectAttr "R_Leg_IK_CTRL.ToeClawRotate3" "R_Foot_IK_Claw_Ctrl__Offset_03_GRP_rotateX.i"
 		;
-connectAttr "L_Ear_jnt.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[170].dn";
-connectAttr "L_Arm_IK_PV_GRP.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[171].dn"
+connectAttr "R_Leg_IK_CTRL.ToeClawPivot3" "R_Foot_IK_Claw_Ctrl__Offset_03_GRP_rotateY.i"
 		;
-connectAttr "R_Foot_Ctrl_1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[172].dn";
-connectAttr "L_Arm_Base_IK_Ctrl.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[173].dn"
+connectAttr "R_Leg_IK_CTRL.ToeClawTwist3" "R_Foot_IK_Claw_Ctrl__Offset_03_GRP_rotateZ.i"
 		;
-connectAttr "R_Ear_jnt_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[174].dn"
+connectAttr "R_Leg_IK_CTRL.Follow" "R_Leg_IK_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0.i"
 		;
-connectAttr "R_FK_Claw_Jnt6.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[175].dn"
+connectAttr "R_Leg_IK_CTRL.Follow" "R_Leg_IK_CTRL_GRP_parentConstraint1_R_Leg_Clav_CtrlW3.i"
 		;
-connectAttr "R_FK_Foot_Jnt1_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[176].dn"
+connectAttr "R_Leg_IK_CTRL.Follow" "R_Leg_IK_CTRL_GRP_parentConstraint1_Cog_CtrlW1.i"
 		;
-connectAttr "R_FK_Foot_Claw_Jnt3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[177].dn"
+connectAttr "R_Leg_IK_CTRL.Follow" "R_Leg_IK_CTRL_GRP_parentConstraint1_Bear_ModelW2.i"
 		;
-connectAttr "R_Leg_IK_Base_Ctrl.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[178].dn"
+connectAttr "R_Leg_IK_CTRL.Follow" "R_Leg_IK_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0.i"
 		;
-connectAttr "R_Arm_3_Ctrl_GRP.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[179].dn"
+connectAttr "R_Leg_IK_CTRL.Follow" "R_Leg_IK_CTRL_GRP_scaleConstraint1_Bear_ModelW2.i"
 		;
-connectAttr "R_Leg_IK_PV_Ctrl.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[180].dn"
+connectAttr "R_Leg_IK_CTRL.Follow" "R_Leg_IK_CTRL_GRP_scaleConstraint1_Cog_CtrlW1.i"
 		;
-connectAttr "L_Foot_Ctrl_Shape1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[181].dn"
+connectAttr "R_Leg_IK_CTRL.Follow" "R_Leg_IK_CTRL_GRP_scaleConstraint1_offsetX.i"
 		;
-connectAttr "Head_Ctrl.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[182].dn";
-connectAttr "Spine_Jnt3_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[183].dn"
+connectAttr "R_Leg_IK_CTRL.Follow" "R_Leg_IK_CTRL_GRP_scaleConstraint1_offsetY.i"
 		;
-connectAttr "R_Arm_1_Ctrl.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[184].dn";
-connectAttr "L_Arm_Ctrl_2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[185].dn";
-connectAttr "L_Hand_CtrlShape.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[186].dn"
+connectAttr "R_Leg_IK_CTRL.Follow" "R_Leg_IK_CTRL_GRP_scaleConstraint1_offsetZ.i"
 		;
-connectAttr "Spine_Jnt3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[187].dn";
-connectAttr "L_FK_Foot_Claw_Jnt2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[188].dn"
+connectAttr "R_Leg_IK_CTRL.Follow" "R_Leg_IK_CTRL_GRP_scaleConstraint1_R_Leg_Clav_CtrlW3.i"
 		;
-connectAttr "R_FK_Arm_Jnt5_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[189].dn"
+connectAttr "R_Leg_PV_CTRL.Follow" "R_Leg_PV_CTRL_GRP_parentConstraint1_R_Leg_IK_CTRLW4.i"
 		;
-connectAttr "R_Ear_jnt.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[190].dn";
-connectAttr "R_ArmClav_Ctrl_GRP.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[191].dn"
+connectAttr "R_Leg_PV_CTRL.Follow" "R_Leg_PV_CTRL_GRP_parentConstraint1_R_Leg_Clav_CtrlW3.i"
 		;
-connectAttr "R_Arm_Clav_Jnt_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[192].dn"
+connectAttr "R_Leg_PV_CTRL.Follow" "R_Leg_PV_CTRL_GRP_parentConstraint1_Bear_ModelW2.i"
 		;
-connectAttr "L_Hand_Ctrl.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[193].dn";
-connectAttr "R_ArmClav_Ctrl.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[194].dn"
+connectAttr "R_Leg_PV_CTRL.Follow" "R_Leg_PV_CTRL_GRP_parentConstraint1_Cog_CtrlW1.i"
 		;
-connectAttr "L_ArmClav_Jnt_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[195].dn"
+connectAttr "R_Leg_PV_CTRL.Follow" "R_Leg_PV_CTRL_GRP_parentConstraint1_WorldTransform_CtrlW0.i"
 		;
-connectAttr "L_FK_Leg_Jnt1_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[196].dn"
+connectAttr "R_Leg_PV_CTRL.Follow" "R_Leg_PV_CTRL_GRP_scaleConstraint1_R_Leg_IK_CTRLW4.i"
 		;
-connectAttr "Spine_Ctrl_Shape3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[197].dn"
+connectAttr "R_Leg_PV_CTRL.Follow" "R_Leg_PV_CTRL_GRP_scaleConstraint1_Bear_ModelW2.i"
 		;
-connectAttr "Cog_Jnt.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[198].dn";
-connectAttr "L_Arm_Base_IK_CtrlShape.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[199].dn"
+connectAttr "R_Leg_PV_CTRL.Follow" "R_Leg_PV_CTRL_GRP_scaleConstraint1_WorldTransform_CtrlW0.i"
 		;
-connectAttr "L_FK_Leg_Jnt2_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[200].dn"
+connectAttr "R_Leg_PV_CTRL.Follow" "R_Leg_PV_CTRL_GRP_scaleConstraint1_offsetY.i"
 		;
-connectAttr "L_Leg_Ctrl_GRP.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[201].dn"
+connectAttr "R_Leg_PV_CTRL.Follow" "R_Leg_PV_CTRL_GRP_scaleConstraint1_offsetX.i"
 		;
-connectAttr "L_Arm_Ctrl_GRP_3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[202].dn"
+connectAttr "R_Leg_PV_CTRL.Follow" "R_Leg_PV_CTRL_GRP_scaleConstraint1_R_Leg_Clav_CtrlW3.i"
 		;
-connectAttr "L_Leg_IK_Base_CtrlShape.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[203].dn"
+connectAttr "R_Leg_PV_CTRL.Follow" "R_Leg_PV_CTRL_GRP_scaleConstraint1_Cog_CtrlW1.i"
 		;
-connectAttr "L_FK_Claw_Jnt1_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[204].dn"
+connectAttr "R_Leg_PV_CTRL.Follow" "R_Leg_PV_CTRL_GRP_scaleConstraint1_offsetZ.i"
 		;
-connectAttr "R_FK_Foot_Claw_Jnt1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[205].dn"
+connectAttr "WorldTransform_Ctrl.LLegIKFK" "l_Leg_Reverse_Foot.ix";
+connectAttr "WorldTransform_Ctrl.RLegIKFK" "R_Foot_Reverse.ix";
+connectAttr "Tail_Jnt_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[0].dn"
 		;
-connectAttr "R_FK_Hand_Jnt2_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[206].dn"
+connectAttr "WorldTransform_Ctrl.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[1].dn"
 		;
-connectAttr "L_Ear_Ctrl_GRP.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[207].dn"
+connectAttr "R_Foot_Reverse.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[2].dn";
+connectAttr "Tail_Jnt_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[3].dn"
 		;
-connectAttr "R_FK_Foot_Jnt2_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[208].dn"
+connectAttr "R_IKArm_Jnt3_orientConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[4].dn"
 		;
-connectAttr "R_Arm_Base_IK_Ctrl.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[209].dn"
+connectAttr "L_IKArm_Jnt3_orientConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[5].dn"
 		;
-connectAttr "R_FootClaw_Ctrl_GRP_1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[210].dn"
+connectAttr "R_RK_Foot_Jnt1_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[6].dn"
 		;
-connectAttr "L_Leg_Ctrl.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[211].dn";
-connectAttr "R_Leg_FK_Ctrl_Shape2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[212].dn"
+connectAttr "R_RK_Foot_Jnt2_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[7].dn"
 		;
-connectAttr "L_Leg_FK_Ctrl_3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[213].dn"
+connectAttr "R_RK_Foot_Claw_Jnt1_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[8].dn"
 		;
-connectAttr "R_Arm_Clav_Jnt.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[214].dn"
+connectAttr "R_RK_Foot_Claw_Jnt2_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[9].dn"
 		;
-connectAttr "L_FK_Foot_Claw_Jnt2_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[215].dn"
+connectAttr "R_RK_Foot_Claw_Jnt3_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[10].dn"
 		;
-connectAttr "Pelvise_Ctrl_GRP.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[216].dn"
+connectAttr "R_RK_Foot_Jnt2_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[11].dn"
 		;
-connectAttr "R_Leg_Clav_Jnt.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[217].dn"
+connectAttr "R_RK_Foot_Jnt1_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[12].dn"
 		;
-connectAttr "L_Arm_IK_Offset_GRP.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[218].dn"
+connectAttr "R_RK_Foot_Claw_Jnt3_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[13].dn"
 		;
-connectAttr "L_Foot_Ctrl_Shape2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[219].dn"
+connectAttr "R_RK_Foot_Claw_Jnt1_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[14].dn"
 		;
-connectAttr "R_ClawHand_Ctrl_Shape2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[220].dn"
+connectAttr "R_RK_Foot_Claw_Jnt2_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[15].dn"
 		;
-connectAttr "L_FK_Claw_Jnt2_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[221].dn"
+connectAttr "L_FK_Hand_Jnt1_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[16].dn"
 		;
-connectAttr "R_FK_Arm_Jnt4_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[222].dn"
+connectAttr "L_FK_Hand_Jnt1_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[17].dn"
 		;
-connectAttr "R_FK_Leg_Jnt3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[223].dn";
-connectAttr "L_FK_Hand_Jnt1_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[224].dn"
+connectAttr "L_FK_Claw_Jnt3_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[18].dn"
 		;
-connectAttr "L_Leg_ikHandle4.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[225].dn"
-		;
-connectAttr "Tail_Ctrl.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[226].dn";
-connectAttr "L_Hand_Ctrl_GRP.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[227].dn"
-		;
-connectAttr "L_FK_Foot_Claw_Jnt1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[228].dn"
-		;
-connectAttr "R_Arm_Base_IK_Ctrl_GRP.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[229].dn"
-		;
-connectAttr "L_Leg_FK_Ctrl_2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[230].dn"
-		;
-connectAttr "L_HandClaw_Ctrl_GRP_3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[231].dn"
-		;
-connectAttr "R_FK_Foot_Claw_Jnt1_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[232].dn"
-		;
-connectAttr "R_Foot_Ctrl_GRP_1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[233].dn"
-		;
-connectAttr "Spine_Jnt2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[234].dn";
-connectAttr "R_Leg_FK_Ctrl_Shape1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[235].dn"
-		;
-connectAttr "Head_Jnt_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[236].dn"
-		;
-connectAttr "R_Arm_Ctrl.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[237].dn";
-connectAttr "R_FK_Leg_Jnt3_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[238].dn"
-		;
-connectAttr "R_FK_Arm_Jnt6_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[239].dn"
-		;
-connectAttr "L_FK_Claw_Jnt1_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[240].dn"
-		;
-connectAttr "R_FK_Foot_Jnt2_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[241].dn"
-		;
-connectAttr "Cog_Ctrl_GRP.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[242].dn";
-connectAttr "L_Leg_IK_Base_Ctrl.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[243].dn"
-		;
-connectAttr "L_HandClaw_Ctrl_1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[244].dn"
-		;
-connectAttr "L_Ear_Ctrl.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[245].dn";
-connectAttr "L_FK_Leg_Jnt2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[246].dn";
-connectAttr "R_Arm_PV_GRP.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[247].dn";
-connectAttr "R_Arm_1_Ctrl_GRP_FK.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[248].dn"
-		;
-connectAttr "L_Leg_FK_Ctrl_Shape1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[249].dn"
-		;
-connectAttr "R_Leg_FK_Ctrl_Shape3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[250].dn"
-		;
-connectAttr "Head_Ctrl_GRP.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[251].dn";
-connectAttr "R_Leg_FK_Ctrl_GRP_1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[252].dn"
-		;
-connectAttr "L_FootClaw_Ctrl_Shape3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[253].dn"
-		;
-connectAttr "L_Leg_FK_Ctrl_GRP_1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[254].dn"
-		;
-connectAttr "L_FK_Arm_Jnt3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[255].dn";
-connectAttr "R_FK_Leg_Jnt3_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[256].dn"
-		;
-connectAttr "L_FK_Foot_Jnt2_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[257].dn"
-		;
-connectAttr "R_Arm_IK_PV_CtrlShape.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[258].dn"
-		;
-connectAttr "R_FK_Claw_Jnt5_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[259].dn"
-		;
-connectAttr "L_FK_Foot_Claw_Jnt3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[260].dn"
-		;
-connectAttr "R_Leg_Clav_Ctrl.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[261].dn"
-		;
-connectAttr "R_ClawHand_Ctrl_Shape3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[262].dn"
-		;
-connectAttr "L_HandClaw_Ctrl_GRP_2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[263].dn"
-		;
-connectAttr "R_FK_Hand_Jnt2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[264].dn"
-		;
-connectAttr "R_IKLeg_Jnt1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[265].dn";
-connectAttr "L_Arm_Ctrl_Shape3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[266].dn"
-		;
-connectAttr "L_Arm_Clav_Ctrl.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[267].dn"
-		;
-connectAttr "L_FootClaw_Ctrl_1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[268].dn"
-		;
-connectAttr "L_Foot_Ctrl_2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[269].dn";
-connectAttr "L_Leg__IKPV_CtrlShape.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[270].dn"
-		;
-connectAttr "R_Leg_Offset_GRP.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[271].dn"
-		;
-connectAttr "R_IKArm_Jnt3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[272].dn";
-connectAttr "R_Arm_3_Ctrl.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[273].dn";
-connectAttr "L_Leg_Clav_Ctrl_GRP.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[274].dn"
-		;
-connectAttr "R_FK_Leg_Jnt1_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[275].dn"
-		;
-connectAttr "R_ClawHand_Ctrl_1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[276].dn"
-		;
-connectAttr "R_FootClaw_Ctrl_Shape3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[277].dn"
-		;
-connectAttr "L_FK_Hand_Jnt1_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[278].dn"
-		;
-connectAttr "R_Hand_CtrlShape.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[279].dn"
-		;
-connectAttr "R_Arm_Clav_Jnt_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[280].dn"
-		;
-connectAttr "L_FK_Claw_Jnt3_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[281].dn"
-		;
-connectAttr "L_FK_Arm_Jnt1_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[282].dn"
-		;
-connectAttr "R_IKLeg_Jnt3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[283].dn";
-connectAttr "R_Leg_IK_Ctrl.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[284].dn";
-connectAttr "R_FK_Leg_Jnt1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[285].dn";
-connectAttr "L_Leg_Clav_Ctrl.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[286].dn"
-		;
-connectAttr "WorldTransform_Ctrl_GRP.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[287].dn"
-		;
-connectAttr "L_Leg_FK_Ctrl_GRP_3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[288].dn"
-		;
-connectAttr "L_Arm_ikHandle2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[289].dn"
-		;
-connectAttr "R_Arm_2_Ctrl.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[290].dn";
-connectAttr "L_FK_Claw_Jnt3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[291].dn"
-		;
-connectAttr "Tail_CtrlShape.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[292].dn"
-		;
-connectAttr "L_FK_Foot_Claw_Jnt1_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[293].dn"
-		;
-connectAttr "makeNurbCircle1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[294].dn"
-		;
-connectAttr "L_HandClaw_Ctrl_2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[295].dn"
-		;
-connectAttr "L_FK_Claw_Jnt2_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[296].dn"
-		;
-connectAttr "L_Ear_jnt_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[297].dn"
-		;
-connectAttr "R_FK_Foot_Claw_Jnt2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[298].dn"
-		;
-connectAttr "L_IKArm_Jnt3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[299].dn";
-connectAttr "R_Leg_FK_Ctrl_2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[300].dn"
-		;
-connectAttr "L_FootClaw_Ctrl_3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[301].dn"
-		;
-connectAttr "Head_Jnt.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[302].dn";
-connectAttr "R_Ear_Ctrl_GRP.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[303].dn"
-		;
-connectAttr "Spine_Ctrl_1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[304].dn";
-connectAttr "Pelvise_Ctrl.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[305].dn";
-connectAttr "Spine_Ctrl_GRP_3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[306].dn"
-		;
-connectAttr "L_IKLeg_Jnt3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[307].dn";
-connectAttr "L_FK_Foot_Jnt1_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[308].dn"
-		;
-connectAttr "R_FootClaw_Ctrl_GRP_3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[309].dn"
-		;
-connectAttr "L_Arm_Clav_CtrlShape.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[310].dn"
-		;
-connectAttr "L_FK_Arm_Jnt2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[311].dn";
-connectAttr "L_Arm_Ctrl_Shape1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[312].dn"
-		;
-connectAttr "R_FK_Arm_Jnt4.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[313].dn";
-connectAttr "Pelvis_Jnt.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[314].dn";
-connectAttr "L_FK_Foot_Claw_Jnt3_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[315].dn"
-		;
-connectAttr "Tail_Ctrl_GRP.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[316].dn";
-connectAttr "R_FK_Claw_Jnt5.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[317].dn"
-		;
-connectAttr "R_Leg_Clav_Jnt_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[318].dn"
-		;
-connectAttr "R_FK_Arm_Jnt6.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[319].dn";
-connectAttr "R_FK_Hand_Jnt2_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[320].dn"
-		;
-connectAttr "L_Leg_FK_Ctrl_Shape2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[321].dn"
-		;
-connectAttr "Spine_Ctrl_Shape1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[322].dn"
-		;
-connectAttr "R_FK_Claw_Jnt6_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[323].dn"
-		;
-connectAttr "R_FootClaw_Ctrl_3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[324].dn"
-		;
-connectAttr "L_FK_Foot_Jnt2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[325].dn"
-		;
-connectAttr "Tail_Jnt.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[326].dn";
-connectAttr "R_Arm_3_CtrlShape.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[327].dn"
-		;
-connectAttr "L_FootClaw_Ctrl_2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[328].dn"
-		;
-connectAttr "R_Arm_CtrlShape.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[329].dn"
-		;
-connectAttr "R_Leg_FK_Ctrl_GRP_3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[330].dn"
-		;
-connectAttr "L_FK_Foot_Claw_Jnt3_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[331].dn"
-		;
-connectAttr "Spine_Ctrl_GRP_1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[332].dn"
-		;
-connectAttr "L_Leg_FK_Ctrl_Shape3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[333].dn"
-		;
-connectAttr "Cog_Jnt_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[334].dn"
-		;
-connectAttr "L_Leg_Clav_Jnt_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[335].dn"
-		;
-connectAttr "R_Foot_Ctrl_Shape2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[336].dn"
-		;
-connectAttr "R_Leg_Clav_Ctrl_GRP.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[337].dn"
-		;
-connectAttr "R_FK_Arm_Jnt6_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[338].dn"
-		;
-connectAttr "Spine_Ctrl_3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[339].dn";
-connectAttr "L_HandClaw_Ctrl_GRP_1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[340].dn"
-		;
-connectAttr "R_Ear_jnt_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[341].dn"
-		;
-connectAttr "R_FK_Claw_Jnt4_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[342].dn"
-		;
-connectAttr "R_FK_Foot_Claw_Jnt3_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[343].dn"
-		;
-connectAttr "L_FK_Arm_Jnt1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[344].dn";
-connectAttr "R_FootClaw_Ctrl_GRP_2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[345].dn"
-		;
-connectAttr "L_Arm_Base_IK_Ctrl_GRP.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[346].dn"
-		;
-connectAttr "R_ArmClav_CtrlShape.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[347].dn"
-		;
-connectAttr "R_ClawHand_Ctrl_GRP_1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[348].dn"
-		;
-connectAttr "Pelvise_CtrlShape.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[349].dn"
-		;
-connectAttr "L_Arm_Ctrl_GRP_2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[350].dn"
-		;
-connectAttr "R_FK_Foot_Claw_Jnt1_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[351].dn"
-		;
-connectAttr "L_Arm_Ctrl_Shape2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[352].dn"
-		;
-connectAttr "L_FK_Arm_Jnt3_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[353].dn"
-		;
-connectAttr "L_Arm_IK_Ctrl_GRP_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[354].dn"
-		;
-connectAttr "L_Leg_Offset.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[355].dn";
-connectAttr "L_Arm_IK_Ctrl_GRP_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[356].dn"
-		;
-connectAttr "L_Arm_IK_PV_GRP_parentConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[357].dn"
-		;
-connectAttr "L_Arm_IK_PV_GRP_scaleConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[358].dn"
-		;
-connectAttr "R_RKLeg_Jnt3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[359].dn";
-connectAttr "R_Arm_ikHandle1_poleVectorConstraint1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[360].dn"
-		;
-connectAttr "L_Arm_IK_Ctrl_GRP_parentConstraint1_WorldTransform_CtrlW0.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[361].dn"
-		;
-connectAttr "L_Arm_IK_Ctrl_GRP_parentConstraint1_Cog_CtrlW1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[362].dn"
-		;
-connectAttr "L_Arm_IK_Ctrl_GRP_parentConstraint1_GeoW2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[363].dn"
-		;
-connectAttr "L_Arm_IK_Ctrl_GRP_parentConstraint1_L_Arm_Clav_CtrlW3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[364].dn"
-		;
-connectAttr "L_Arm_IK_Ctrl_GRP_scaleConstraint1_WorldTransform_CtrlW0.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[365].dn"
-		;
-connectAttr "L_Arm_IK_Ctrl_GRP_scaleConstraint1_Cog_CtrlW1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[366].dn"
-		;
-connectAttr "L_Arm_IK_Ctrl_GRP_scaleConstraint1_GeoW2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[367].dn"
-		;
-connectAttr "L_Arm_IK_Ctrl_GRP_scaleConstraint1_L_Arm_Clav_CtrlW3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[368].dn"
-		;
-connectAttr "L_Arm_IK_PV_GRP_parentConstraint1_WorldTransform_CtrlW0.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[369].dn"
-		;
-connectAttr "L_Arm_IK_PV_GRP_parentConstraint1_Cog_CtrlW1.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[370].dn"
-		;
-connectAttr "L_Arm_IK_PV_GRP_parentConstraint1_GeoW2.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[371].dn"
-		;
-connectAttr "L_Arm_IK_PV_GRP_parentConstraint1_L_Arm_Clav_CtrlW3.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[372].dn"
-		;
-connectAttr "L_Arm_IK_PV_GRP_parentConstraint1_L_Arm_IK_CtrlW4.msg" "MayaNodeEditorSavedTabsInfo.tgi[0].ni[373].dn"
-		;
+connectAttr "L_Arm_KFK_Reverse.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "reverse1.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "reverse2.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "reverse3.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "l_Leg_Reverse_Foot.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "R_Foot_Reverse.msg" ":defaultRenderUtilityList1.u" -na;
 connectAttr "defaultRenderLayer.msg" ":defaultRenderingList1.r" -na;
 connectAttr "ikRPsolver.msg" ":ikSystem.sol" -na;
+connectAttr "ikSCsolver.msg" ":ikSystem.sol" -na;
 // End of Bear Rig.ma
